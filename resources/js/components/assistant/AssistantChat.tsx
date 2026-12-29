@@ -1,16 +1,24 @@
 import { ArrowUp, PanelLeftOpen, PanelRightOpen, Plus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
+import { CandidateAttachmentCard } from '@/components/assistant/CandidateAttachmentCard';
 import { ChatMessage } from '@/components/assistant/ChatMessage';
 import { IconButton } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
-import type { AppUser, Brief, Message } from '@/types/models';
+import type {
+    AppUser,
+    Brief,
+    CandidateAttachment,
+    Message,
+} from '@/types/models';
 
 type AssistantChatProps = {
     brief: Brief;
     messages: Message[];
     currentUser: AppUser;
     usersById: Map<string, AppUser>;
+    attachments: Map<string, CandidateAttachment>;
+    attachment: CandidateAttachment | null;
     isSidebarCollapsed: boolean;
     isPanelCollapsed: boolean;
     onExpandSidebar: () => void;
@@ -23,6 +31,8 @@ export function AssistantChat({
     messages,
     currentUser,
     usersById,
+    attachments,
+    attachment,
     isSidebarCollapsed,
     isPanelCollapsed,
     onExpandSidebar,
@@ -48,6 +58,12 @@ export function AssistantChat({
     useEffect(() => {
         endRef.current?.scrollIntoView({ block: 'end' });
     }, [messages.length]);
+
+    useEffect(() => {
+        if (attachment) {
+            textareaRef.current?.focus();
+        }
+    }, [attachment]);
 
     const canSend = text.trim().length > 0 && !sending;
 
@@ -128,6 +144,11 @@ export function AssistantChat({
                                     ? usersById.get(message.senderId)
                                     : undefined
                             }
+                            attachment={
+                                message.candidateId
+                                    ? attachments.get(message.candidateId)
+                                    : undefined
+                            }
                         />
                     ))}
                     <div ref={endRef} />
@@ -138,41 +159,46 @@ export function AssistantChat({
                 onSubmit={(event) => void handleSubmit(event)}
                 className="shrink-0 px-6 pt-2 pb-10"
             >
-                <div className="flex min-h-chat-input items-end gap-2 rounded-chat-input bg-surface-raised px-3 py-2">
-                    <IconButton
-                        aria-label="Tambah lampiran"
-                        size="sm"
-                        className="text-text-secondary hover:bg-surface-overlay"
-                    >
-                        <Plus aria-hidden="true" className="size-5" />
-                    </IconButton>
-                    <textarea
-                        ref={textareaRef}
-                        rows={1}
-                        value={text}
-                        onChange={(event) => setText(event.target.value)}
-                        onKeyDown={handleKeyDown}
-                        placeholder="Deskripsikan proyek anda"
-                        aria-label="Deskripsikan proyek anda"
-                        className="max-h-40 min-h-8 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent py-1 text-small leading-6 text-text-primary placeholder:text-text-muted focus:outline-none"
-                    />
-                    <button
-                        type="submit"
-                        aria-label="Kirim"
-                        disabled={!canSend}
-                        className={cn(
-                            'inline-flex size-8 shrink-0 items-center justify-center rounded-pill transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised focus-visible:outline-none disabled:cursor-not-allowed',
-                            canSend
-                                ? 'bg-base-turquoise text-text-on-primary hover:bg-turquoise-400'
-                                : 'bg-neutral-500 text-text-on-primary',
-                        )}
-                    >
-                        <ArrowUp
-                            aria-hidden="true"
-                            className="size-5"
-                            strokeWidth={2}
+                <div className="flex min-h-chat-input flex-col gap-2 rounded-chat-input bg-surface-raised px-3 py-2">
+                    {attachment && (
+                        <CandidateAttachmentCard attachment={attachment} />
+                    )}
+                    <div className="flex items-end gap-2">
+                        <IconButton
+                            aria-label="Tambah lampiran"
+                            size="sm"
+                            className="text-text-secondary hover:bg-surface-overlay"
+                        >
+                            <Plus aria-hidden="true" className="size-5" />
+                        </IconButton>
+                        <textarea
+                            ref={textareaRef}
+                            rows={1}
+                            value={text}
+                            onChange={(event) => setText(event.target.value)}
+                            onKeyDown={handleKeyDown}
+                            placeholder="Deskripsikan proyek anda"
+                            aria-label="Deskripsikan proyek anda"
+                            className="max-h-40 min-h-8 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent py-1 text-small leading-6 text-text-primary placeholder:text-text-muted focus:outline-none"
                         />
-                    </button>
+                        <button
+                            type="submit"
+                            aria-label="Kirim"
+                            disabled={!canSend}
+                            className={cn(
+                                'inline-flex size-8 shrink-0 items-center justify-center rounded-pill transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised focus-visible:outline-none disabled:cursor-not-allowed',
+                                canSend
+                                    ? 'bg-base-turquoise text-text-on-primary hover:bg-turquoise-400'
+                                    : 'bg-neutral-500 text-text-on-primary',
+                            )}
+                        >
+                            <ArrowUp
+                                aria-hidden="true"
+                                className="size-5"
+                                strokeWidth={2}
+                            />
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>

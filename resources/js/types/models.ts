@@ -50,6 +50,16 @@ export type Candidate = {
     status: CandidateStatus;
 };
 
+export type CandidateAttachment = {
+    candidateId: string;
+    fullName: string;
+    avatarUrl: string;
+    title: string;
+    rating: number;
+    priceFrom: number;
+    bio: string;
+};
+
 export type OfferStatus = 'Menunggu' | 'Ditolak' | 'Diterima';
 
 export type Offer = {
@@ -113,6 +123,7 @@ export type Message = {
     senderId: string | null;
     content: string;
     imageUrl: string | null;
+    candidateId?: string | null;
     createdAt: string;
 };
 

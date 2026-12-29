@@ -322,6 +322,7 @@ export async function sendMessage(input: {
     senderId: string | null;
     content: string;
     imageUrl?: string | null;
+    candidateId?: string | null;
 }): Promise<Message> {
     const createdAt = new Date().toISOString();
     const message: Message = {
@@ -332,6 +333,7 @@ export async function sendMessage(input: {
         senderId: input.senderId,
         content: input.content,
         imageUrl: input.imageUrl ?? null,
+        candidateId: input.candidateId ?? null,
         createdAt,
     };
 

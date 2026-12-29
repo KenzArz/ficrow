@@ -4,6 +4,8 @@ import { AssistantChat } from '@/components/assistant/AssistantChat';
 import { AssistantPanel } from '@/components/assistant/AssistantPanel';
 import type { AssistantPanelTab } from '@/components/assistant/AssistantPanel';
 import { AssistantSidebar } from '@/components/assistant/AssistantSidebar';
+import { BriefDraftPanel } from '@/components/assistant/BriefDraftPanel';
+import { CandidatePanel } from '@/components/assistant/CandidatePanel';
 import { useAuth } from '@/context/AuthContext';
 import WorkspaceLayout from '@/layouts/WorkspaceLayout';
 import { assistant } from '@/routes';
@@ -11,11 +13,20 @@ import {
     DEFAULT_BRIEF_ID,
     getBriefById,
     getBriefs,
+    getCandidates,
+    getFreelancers,
     getMessages,
     getUsers,
     sendMessage,
 } from '@/services/dataService';
-import type { AppUser, Brief, Message } from '@/types/models';
+import type {
+    AppUser,
+    Brief,
+    Candidate,
+    CandidateAttachment,
+    Freelancer,
+    Message,
+} from '@/types/models';
 
 export default function Assistant() {
     const { url } = usePage();
@@ -30,12 +41,18 @@ export default function Assistant() {
     const [brief, setBrief] = useState<Brief | null>(null);
     const [messages, setMessages] = useState<Message[]>([]);
     const [users, setUsers] = useState<AppUser[]>([]);
+    const [freelancers, setFreelancers] = useState<Freelancer[]>([]);
+    const [candidates, setCandidates] = useState<Candidate[]>([]);
+    const [attachment, setAttachment] = useState<CandidateAttachment | null>(
+        null,
+    );
     const [activeTab, setActiveTab] = useState<AssistantPanelTab>(initialTab);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isPanelCollapsed, setIsPanelCollapsed] = useState(false);
 
     useEffect(() => {
         setActiveTab(initialTab);
+        setAttachment(null);
     }, [briefId]);
 
     useEffect(() => {
@@ -58,16 +75,29 @@ export default function Assistant() {
             getBriefs(),
             getMessages({ briefId }),
             getUsers(),
-        ]).then(([briefItem, briefItems, messageItems, userItems]) => {
-            if (!active) {
-                return;
-            }
+            getFreelancers(),
+            getCandidates(briefId),
+        ]).then(
+            ([
+                briefItem,
+                briefItems,
+                messageItems,
+                userItems,
+                freelancerItems,
+                candidateItems,
+            ]) => {
+                if (!active) {
+                    return;
+                }
 
-            setBrief(briefItem);
-            setBriefs(briefItems);
-            setMessages(messageItems);
-            setUsers(userItems);
-        });
+                setBrief(briefItem);
+                setBriefs(briefItems);
+                setMessages(messageItems);
+                setUsers(userItems);
+                setFreelancers(freelancerItems);
+                setCandidates(candidateItems);
+            },
+        );
 
         return () => {
             active = false;
@@ -91,6 +121,34 @@ export default function Assistant() {
     }
 
     const usersById = new Map(users.map((item) => [item.id, item] as const));
+    const freelancersById = new Map(
+        freelancers.map((item) => [item.id, item] as const),
+    );
+    const attachments = new Map<string, CandidateAttachment>();
+
+    for (const candidate of candidates) {
+        const freelancer = freelancersById.get(candidate.freelancerId);
+        const freelancerUser = usersById.get(candidate.freelancerId);
+
+        if (freelancer && freelancerUser) {
+            attachments.set(candidate.id, {
+                candidateId: candidate.id,
+                fullName: freelancerUser.fullName,
+                avatarUrl: freelancerUser.avatarUrl,
+                title: freelancer.title,
+                rating: freelancer.rating,
+                priceFrom: freelancer.priceFrom,
+                bio: freelancer.bio,
+            });
+        }
+    }
+
+    function handleBriefChange(updated: Brief): void {
+        setBrief(updated);
+        setBriefs((current) =>
+            current.map((item) => (item.id === updated.id ? updated : item)),
+        );
+    }
 
     async function handleSend(content: string): Promise<void> {
         if (!brief || !user) {
@@ -103,9 +161,11 @@ export default function Assistant() {
             senderType: 'user',
             senderId: user.id,
             content,
+            candidateId: attachment?.candidateId ?? null,
         });
 
         setMessages((current) => [...current, message]);
+        setAttachment(null);
     }
 
     return (
@@ -124,7 +184,26 @@ export default function Assistant() {
                         activeTab={activeTab}
                         onTabChange={setActiveTab}
                         onCollapse={() => setIsPanelCollapsed(true)}
-                    />
+                    >
+                        {brief && activeTab === 'draft' && (
+                            <BriefDraftPanel
+                                brief={brief}
+                                onBriefChange={handleBriefChange}
+                            />
+                        )}
+                        {brief && activeTab === 'kandidat' && (
+                            <CandidatePanel
+                                brief={brief}
+                                candidates={candidates}
+                                freelancersById={freelancersById}
+                                usersById={usersById}
+                                onAskAI={(nextAttachment) =>
+                                    setAttachment(nextAttachment)
+                                }
+                                onCandidatesChange={setCandidates}
+                            />
+                        )}
+                    </AssistantPanel>
                 }
                 isSidebarCollapsed={isSidebarCollapsed}
                 isPanelCollapsed={isPanelCollapsed}
@@ -135,6 +214,8 @@ export default function Assistant() {
                         messages={messages}
                         currentUser={user}
                         usersById={usersById}
+                        attachments={attachments}
+                        attachment={attachment}
                         isSidebarCollapsed={isSidebarCollapsed}
                         isPanelCollapsed={isPanelCollapsed}
                         onExpandSidebar={() => setIsSidebarCollapsed(false)}

@@ -1,15 +1,22 @@
 import { AiAvatar } from '@/components/assistant/AiAvatar';
+import { CandidateAttachmentCard } from '@/components/assistant/CandidateAttachmentCard';
 import { Avatar } from '@/components/ui/Avatar';
 import { cn } from '@/lib/utils';
-import type { AppUser, Message } from '@/types/models';
+import type { AppUser, CandidateAttachment, Message } from '@/types/models';
 
 type ChatMessageProps = {
     message: Message;
     isOwn: boolean;
     sender?: AppUser;
+    attachment?: CandidateAttachment;
 };
 
-export function ChatMessage({ message, isOwn, sender }: ChatMessageProps) {
+export function ChatMessage({
+    message,
+    isOwn,
+    sender,
+    attachment,
+}: ChatMessageProps) {
     if (message.senderType === 'ai') {
         return (
             <div className="flex items-start gap-3">
@@ -35,10 +42,17 @@ export function ChatMessage({ message, isOwn, sender }: ChatMessageProps) {
             )}
             <div
                 className={cn(
-                    'max-w-[80%] rounded-card px-4 py-2.5 text-small text-text-primary',
+                    'max-w-[80%] rounded-card text-small text-text-primary',
                     isOwn ? 'bg-surface-raised' : 'bg-surface-elevated',
+                    attachment ? 'px-3 py-3' : 'px-4 py-2.5',
                 )}
             >
+                {attachment && (
+                    <CandidateAttachmentCard
+                        attachment={attachment}
+                        className="mb-2"
+                    />
+                )}
                 <p className="whitespace-pre-wrap">{message.content}</p>
             </div>
         </div>
