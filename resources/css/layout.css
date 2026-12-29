@@ -4,9 +4,10 @@
     --layout-page-margin-x: 60px;
     --layout-navbar-height: 82px;
     --layout-border-width: 1px;
-    --layout-workspace-sidebar-width: 225px;
+    --layout-workspace-header-height: 75px;
+    --layout-workspace-sidebar-width: clamp(200px, 17.578125vw, 225px);
     --layout-workspace-chat-width: 527px;
-    --layout-workspace-panel-width: 528px;
+    --layout-workspace-panel-width: clamp(440px, 41.25vw, 528px);
     --layout-project-grid-columns: 3;
     --layout-project-card-width: 360px;
     --layout-project-grid-gap: 40px;

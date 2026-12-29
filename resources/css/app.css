@@ -48,6 +48,7 @@
     --spacing-page-x: var(--layout-page-margin-x);
     --spacing-navbar: var(--layout-navbar-height);
     --spacing-border: var(--layout-border-width);
+    --spacing-workspace-header: var(--layout-workspace-header-height);
     --spacing-workspace-sidebar: var(--layout-workspace-sidebar-width);
     --spacing-workspace-chat: var(--layout-workspace-chat-width);
     --spacing-workspace-panel: var(--layout-workspace-panel-width);
