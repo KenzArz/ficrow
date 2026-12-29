@@ -104,12 +104,18 @@ export function RoomSidebar({
                                             {counterpart.fullName}
                                         </span>
                                         {room.unreadCount > 0 && (
-                                            <CountBadge
-                                                tone="turquoise"
-                                                className="ml-auto shrink-0"
-                                            >
-                                                {room.unreadCount}
-                                            </CountBadge>
+                                            <>
+                                                <CountBadge
+                                                    tone="turquoise"
+                                                    className="ml-auto shrink-0"
+                                                >
+                                                    {room.unreadCount}
+                                                </CountBadge>
+                                                <span className="sr-only">
+                                                    , {room.unreadCount} pesan
+                                                    belum dibaca
+                                                </span>
+                                            </>
                                         )}
                                     </span>
                                     <span className="block truncate text-caption text-text-secondary">

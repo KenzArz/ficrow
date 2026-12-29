@@ -179,7 +179,7 @@ export function BriefDraftPanel({
                         onChange={(event) => setCategory(event.target.value)}
                         onBlur={saveCategory}
                         aria-label="Kategori brief"
-                        className="w-full bg-transparent text-small text-text-secondary focus:outline-none"
+                        className="w-full rounded-sm bg-transparent text-small text-text-secondary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised focus-visible:outline-none"
                     />
                 ) : (
                     <span className="text-small text-text-secondary">
@@ -194,7 +194,7 @@ export function BriefDraftPanel({
                         onChange={(event) => setTitle(event.target.value)}
                         onBlur={saveTitle}
                         aria-label="Judul brief"
-                        className="w-full bg-transparent font-heading text-h4 font-semibold text-text-primary focus:outline-none"
+                        className="w-full rounded-sm bg-transparent font-heading text-h4 font-semibold text-text-primary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised focus-visible:outline-none"
                     />
                 ) : (
                     <h2 className="font-heading text-h4 font-semibold text-text-primary">
@@ -248,7 +248,7 @@ export function BriefDraftPanel({
                                         2,
                                         Math.ceil((value?.length ?? 0) / 48),
                                     )}
-                                    className="w-full resize-none bg-transparent text-small leading-relaxed text-text-primary placeholder:text-text-secondary focus:outline-none"
+                                    className="w-full resize-none rounded-sm bg-transparent text-small leading-relaxed text-text-primary placeholder:text-text-secondary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised focus-visible:outline-none"
                                 />
                             ) : (
                                 <p

@@ -170,7 +170,7 @@ export function RoomChat({
                 </div>
 
                 <form onSubmit={(event) => void handleSubmit(event)}>
-                    <div className="flex min-h-chat-input items-end gap-2 rounded-chat-input bg-surface-raised px-3 py-2">
+                    <div className="flex min-h-chat-input items-end gap-2 rounded-chat-input bg-surface-raised px-3 py-2 focus-within:ring-2 focus-within:ring-base-turquoise focus-within:ring-offset-2 focus-within:ring-offset-surface-page">
                         <IconButton
                             aria-label="Tambah lampiran"
                             size="sm"

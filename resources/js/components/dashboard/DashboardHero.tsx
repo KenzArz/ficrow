@@ -61,7 +61,7 @@ export function DashboardHero({ userId }: { userId: string }) {
 
                 <form
                     onSubmit={handleSubmit}
-                    className="mt-10 flex h-14 w-full max-w-hero-input items-center gap-2 rounded-pill bg-surface-inverse pr-1.5 pl-3"
+                    className="mt-10 flex h-14 w-full max-w-hero-input items-center gap-2 rounded-pill bg-surface-inverse pr-1.5 pl-3 focus-within:ring-2 focus-within:ring-base-turquoise focus-within:ring-offset-2 focus-within:ring-offset-surface-page"
                 >
                     <IconButton
                         aria-label="Tambah lampiran"

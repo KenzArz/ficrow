@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { IconButton } from '@/components/ui/IconButton';
 import {
@@ -6,6 +6,7 @@ import {
     heroImages,
     projectCoverImage,
 } from '@/lib/media';
+import { useFocusTrap } from '@/lib/useFocusTrap';
 
 const credits = Array.from(
     new Set([
@@ -21,6 +22,10 @@ type CreditsDialogProps = {
 };
 
 export function CreditsDialog({ open, onClose }: CreditsDialogProps) {
+    const dialogRef = useRef<HTMLDivElement>(null);
+
+    useFocusTrap(dialogRef, open);
+
     useEffect(() => {
         if (!open) {
             return;
@@ -54,6 +59,7 @@ export function CreditsDialog({ open, onClose }: CreditsDialogProps) {
             }}
         >
             <div
+                ref={dialogRef}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="credits-title"

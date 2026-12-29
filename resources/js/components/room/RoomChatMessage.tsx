@@ -34,7 +34,7 @@ export function RoomChatMessage({
                 {message.imageUrl && (
                     <img
                         src={message.imageUrl}
-                        alt=""
+                        alt="Lampiran gambar"
                         className="mb-2 max-h-64 w-full rounded-sm object-cover"
                     />
                 )}
