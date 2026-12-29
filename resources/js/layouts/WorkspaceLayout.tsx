@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useRequireAuth } from '@/context/AuthContext';
 
 type WorkspaceLayoutProps = {
     sidebar?: ReactNode;
@@ -15,6 +16,12 @@ export default function WorkspaceLayout({
     isSidebarCollapsed = false,
     isPanelCollapsed = false,
 }: WorkspaceLayoutProps) {
+    const user = useRequireAuth();
+
+    if (!user) {
+        return null;
+    }
+
     return (
         <div className="flex h-screen w-full overflow-hidden bg-surface-page text-text-primary">
             {!isSidebarCollapsed && (
