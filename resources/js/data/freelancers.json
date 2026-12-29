@@ -1,0 +1,70 @@
+[
+    {
+        "id": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "title": "Web Developer",
+        "priceFrom": 500000,
+        "rating": 4.8,
+        "reviewCount": 24,
+        "projectCount": 18,
+        "skills": [
+            "Next.js",
+            "Laravel",
+            "Tailwind CSS",
+            "PostgreSQL",
+            "TypeScript",
+            "REST API"
+        ],
+        "bio": "Membangun website dokumentasi, katalog, dan profil UMKM yang cepat, responsif, serta mudah dikelola."
+    },
+    {
+        "id": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "title": "Web Developer",
+        "priceFrom": 500000,
+        "rating": 4.5,
+        "reviewCount": 12,
+        "projectCount": 12,
+        "skills": [
+            "Next.js",
+            "Laravel",
+            "MongoDB",
+            "Express.js",
+            "React",
+            "REST API"
+        ],
+        "bio": "Berpengalaman mengembangkan aplikasi web full-stack untuk kebutuhan bisnis dan katalog produk."
+    },
+    {
+        "id": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "title": "UI/UX Designer",
+        "priceFrom": 450000,
+        "rating": 4.9,
+        "reviewCount": 31,
+        "projectCount": 27,
+        "skills": [
+            "Figma",
+            "Design System",
+            "Prototyping",
+            "User Research",
+            "Wireframing",
+            "Illustrator"
+        ],
+        "bio": "Merancang antarmuka yang jelas dan konsisten untuk website serta aplikasi digital."
+    },
+    {
+        "id": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "title": "Video Editor",
+        "priceFrom": 400000,
+        "rating": 4.7,
+        "reviewCount": 19,
+        "projectCount": 15,
+        "skills": [
+            "Premiere Pro",
+            "After Effects",
+            "Color Grading",
+            "Motion Graphics",
+            "Sound Design",
+            "Storyboard"
+        ],
+        "bio": "Membuat video branding dan konten promosi yang rapi, informatif, serta sesuai identitas merek."
+    }
+]

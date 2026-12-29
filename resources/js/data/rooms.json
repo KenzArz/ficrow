@@ -1,0 +1,52 @@
+[
+    {
+        "id": "fca293fd-e3fc-4ebf-9e28-a18c00692504",
+        "projectId": "d53cca87-6540-45bd-ba67-5473fa47de71",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "projectTitle": "Website Dokumentasi UMKM Kerajinan",
+        "unreadCount": 2,
+        "createdAt": "2026-12-28T11:00:00+07:00",
+        "lastMessageAt": "2026-12-29T15:12:00+07:00"
+    },
+    {
+        "id": "ddd5cd36-a6e5-4b2b-aaa3-f827ceff224d",
+        "projectId": "2b67fa85-ad5d-488d-a735-dd87171fb83f",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "projectTitle": "Website Profil Restoran Nusantara",
+        "unreadCount": 8,
+        "createdAt": "2026-12-29T09:00:00+07:00",
+        "lastMessageAt": "2026-12-29T16:30:00+07:00"
+    },
+    {
+        "id": "4965c3b6-c343-4515-a248-321c682b611b",
+        "projectId": "c8a993a9-6f1e-4257-8d16-c291078522c4",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "projectTitle": "Video Branding UMKM",
+        "unreadCount": 0,
+        "createdAt": "2026-12-29T10:00:00+07:00",
+        "lastMessageAt": "2026-12-29T17:00:00+07:00"
+    },
+    {
+        "id": "74099959-1408-4833-9a29-05967aa6ab4b",
+        "projectId": "08a98dd5-8c3b-4230-87af-f92afefa9ce5",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "projectTitle": "Company Profile UMKM Batik",
+        "unreadCount": 0,
+        "createdAt": "2026-12-27T16:00:00+07:00",
+        "lastMessageAt": "2026-12-29T18:30:00+07:00"
+    },
+    {
+        "id": "61ab2590-72fd-4cf7-8bcd-a7055aa45e65",
+        "projectId": "81237801-2866-4078-b7ce-ae213fd5d316",
+        "clientId": "9baabd7e-1f14-4d30-8364-a537f970992b",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "projectTitle": "Redesain UI/UX Portfolio",
+        "unreadCount": 1,
+        "createdAt": "2026-12-28T11:00:00+07:00",
+        "lastMessageAt": "2026-12-29T19:15:00+07:00"
+    }
+]

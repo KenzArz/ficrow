@@ -1,0 +1,47 @@
+[
+    {
+        "id": "977050d0-8d74-4a4c-b7f0-55781c3f9606",
+        "briefId": "4c8e128f-57b3-450c-9356-f590aadfca77",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "title": "Website Dokumentasi UMKM Kerajinan",
+        "description": "Pembuatan website dokumentasi dan galeri UMKM kerajinan dengan katalog produk serta halaman profil pengrajin.",
+        "category": "Web Development",
+        "amount": 2000000,
+        "durationDays": 21,
+        "status": "Menunggu",
+        "sentAt": "2026-12-30T08:00:00+07:00",
+        "respondedAt": null,
+        "roomId": null
+    },
+    {
+        "id": "74c94a0e-c6b0-41b5-95e6-cb062cba8af8",
+        "briefId": "b341d0a0-73bb-43bc-a0ec-281ac9904866",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "title": "Video Branding UMKM",
+        "description": "Produksi video profil singkat untuk memperkenalkan proses dan produk unggulan UMKM.",
+        "category": "Video Production",
+        "amount": 500000,
+        "durationDays": 14,
+        "status": "Ditolak",
+        "sentAt": "2026-12-30T07:00:00+07:00",
+        "respondedAt": "2026-12-30T07:30:00+07:00",
+        "roomId": null
+    },
+    {
+        "id": "f5149871-e711-433c-8322-9e9894ec794d",
+        "briefId": "20f14535-cf2c-491a-a2d8-fbced1e839e5",
+        "clientId": "9baabd7e-1f14-4d30-8364-a537f970992b",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "title": "Redesain UI/UX Portfolio",
+        "description": "Perancangan ulang tampilan portfolio agar lebih mudah dipindai dan konsisten di berbagai perangkat.",
+        "category": "UI/UX Design",
+        "amount": 1800000,
+        "durationDays": 14,
+        "status": "Diterima",
+        "sentAt": "2026-12-28T10:00:00+07:00",
+        "respondedAt": "2026-12-28T11:00:00+07:00",
+        "roomId": "61ab2590-72fd-4cf7-8bcd-a7055aa45e65"
+    }
+]
