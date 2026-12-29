@@ -1,0 +1,33 @@
+{
+    "default": {
+        "message": "Baik, saya bantu susun kebutuhan proyek Anda. Lengkapi detail ruang lingkup, target audiens, dan estimasi anggaran agar draft brief semakin siap.",
+        "toolCalls": []
+    },
+    "responses": [
+        {
+            "keywords": ["brief", "ringkasan", "ruang lingkup", "tujuan"],
+            "message": "Baik, saya bantu rapikan draft brief. Periksa kembali bagian ringkasan, ruang lingkup, dan kriteria selesai di panel Draft brief.",
+            "toolCalls": []
+        },
+        {
+            "keywords": ["rekomendasi", "freelancer", "kandidat", "cocok"],
+            "message": "Saya dapat merekomendasikan freelancer dari data yang tersedia. Buka tab Kandidat untuk melihat kecocokan dan mengirim tawaran setelah Anda memilih.",
+            "toolCalls": [
+                {
+                    "name": "recommend_freelancers",
+                    "arguments": {}
+                }
+            ]
+        },
+        {
+            "keywords": ["tawaran", "penawaran", "kirim"],
+            "message": "Pengiriman tawaran membutuhkan persetujuan Anda sebagai klien. Pilih kandidat di tab Kandidat, lalu konfirmasi melalui dialog Kirim Tawaran.",
+            "toolCalls": [
+                {
+                    "name": "send_offer",
+                    "arguments": {}
+                }
+            ]
+        }
+    ]
+}

@@ -9,6 +9,7 @@ import { CandidatePanel } from '@/components/assistant/CandidatePanel';
 import { useAuth } from '@/context/AuthContext';
 import WorkspaceLayout from '@/layouts/WorkspaceLayout';
 import { assistant } from '@/routes';
+import { sendAssistantMessage } from '@/services/aiService';
 import {
     DEFAULT_BRIEF_ID,
     getBriefById,
@@ -155,17 +156,33 @@ export default function Assistant() {
             return;
         }
 
+        const candidateId = attachment?.candidateId ?? null;
         const message = await sendMessage({
             roomId: null,
             briefId: brief.id,
             senderType: 'user',
             senderId: user.id,
             content,
-            candidateId: attachment?.candidateId ?? null,
+            candidateId,
         });
 
         setMessages((current) => [...current, message]);
         setAttachment(null);
+
+        const response = await sendAssistantMessage({
+            briefId: brief.id,
+            message: content,
+            candidateId,
+        });
+        const aiMessage = await sendMessage({
+            roomId: null,
+            briefId: brief.id,
+            senderType: 'ai',
+            senderId: null,
+            content: response.message,
+        });
+
+        setMessages((current) => [...current, aiMessage]);
     }
 
     return (

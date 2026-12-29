@@ -1,0 +1,31 @@
+export type AiToolName =
+    | 'update_brief_draft'
+    | 'recommend_freelancers'
+    | 'send_offer';
+
+export type AiToolCall = {
+    id: string;
+    name: AiToolName;
+    arguments: Record<string, unknown>;
+};
+
+export type AiChatResponse = {
+    message: string;
+    toolCalls: AiToolCall[];
+};
+
+export type AiToolError = {
+    code: string;
+    message: string;
+    details?: Record<string, string>;
+};
+
+export type AiToolResponse<T> =
+    | {
+          success: true;
+          data: T;
+      }
+    | {
+          success: false;
+          error: AiToolError;
+      };
