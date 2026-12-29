@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { briefFilename, briefToMarkdown, getBriefProgress } from './brief';
+import {
+    briefAwalToMarkdown,
+    briefFilename,
+    briefToMarkdown,
+    getBriefAwalSections,
+    getBriefProgress,
+    splitBriefItems,
+} from './brief';
 import type { Brief } from '@/types/models';
 
 const baseBrief: Brief = {
@@ -54,5 +61,27 @@ describe('brief utilities', () => {
         expect(markdown).toContain('## Ringkasan & Tujuan');
         expect(markdown).toContain('Ringkasan proyek.');
         expect(briefFilename(baseBrief)).toBe('website-dokumentasi-umkm.md');
+    });
+
+    it('builds initial brief sections for room panel', () => {
+        const brief = {
+            ...baseBrief,
+            draft: {
+                ...baseBrief.draft,
+                scope: 'Halaman beranda, katalog produk, serta form kontak.',
+                outOfScope: 'Hosting berbayar, dan pengambilan foto.',
+                deliverables: 'Kode sumber, deployment staging.',
+            },
+        };
+
+        expect(splitBriefItems(brief.draft.scope)).toEqual([
+            'Halaman beranda',
+            'Katalog produk',
+            'Form kontak.',
+        ]);
+        expect(getBriefAwalSections(brief)).toHaveLength(5);
+        expect(briefAwalToMarkdown(brief)).toContain(
+            '## 4. Kriteria Serah Terima (Selesai)',
+        );
     });
 });

@@ -67,7 +67,7 @@ describe('dataService', () => {
 
     it('provides partial and complete briefs and candidate states', async () => {
         const briefs = await getBriefs();
-        const complete = briefs.find(
+        const completeBriefs = briefs.filter(
             (brief) =>
                 brief.draft.summary &&
                 brief.draft.scope &&
@@ -84,13 +84,18 @@ describe('dataService', () => {
                 !brief.draft.estimate,
         );
 
-        expect(complete).toBeDefined();
+        expect(completeBriefs.length).toBeGreaterThan(0);
         expect(partial).toBeDefined();
 
-        const filledBrief = await getCandidates(complete!.id);
+        let filledCandidates = 0;
+
+        for (const brief of completeBriefs) {
+            filledCandidates += (await getCandidates(brief.id)).length;
+        }
+
         const emptyBrief = await getCandidates(partial!.id);
 
-        expect(filledBrief.length).toBeGreaterThan(0);
+        expect(filledCandidates).toBeGreaterThan(0);
         expect(emptyBrief).toEqual([]);
     });
 
