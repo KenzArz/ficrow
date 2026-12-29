@@ -1,4 +1,5 @@
 import { PanelRightClose } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { IconButton } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
 
@@ -13,12 +14,14 @@ type AssistantPanelProps = {
     activeTab: AssistantPanelTab;
     onTabChange: (tab: AssistantPanelTab) => void;
     onCollapse: () => void;
+    children?: ReactNode;
 };
 
 export function AssistantPanel({
     activeTab,
     onTabChange,
     onCollapse,
+    children,
 }: AssistantPanelProps) {
     return (
         <div className="flex h-full min-h-0 flex-col">
@@ -60,7 +63,9 @@ export function AssistantPanel({
                 </IconButton>
             </header>
 
-            <div role="tabpanel" className="min-h-0 flex-1 overflow-y-auto" />
+            <div role="tabpanel" className="min-h-0 flex-1 overflow-y-auto">
+                {children}
+            </div>
         </div>
     );
 }
