@@ -19,6 +19,7 @@ type AssistantChatProps = {
     usersById: Map<string, AppUser>;
     attachments: Map<string, CandidateAttachment>;
     attachment: CandidateAttachment | null;
+    initialPrompt?: string;
     isSidebarCollapsed: boolean;
     isPanelCollapsed: boolean;
     onExpandSidebar: () => void;
@@ -33,13 +34,14 @@ export function AssistantChat({
     usersById,
     attachments,
     attachment,
+    initialPrompt = '',
     isSidebarCollapsed,
     isPanelCollapsed,
     onExpandSidebar,
     onExpandPanel,
     onSend,
 }: AssistantChatProps) {
-    const [text, setText] = useState('');
+    const [text, setText] = useState(initialPrompt);
     const [sending, setSending] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const endRef = useRef<HTMLDivElement>(null);
@@ -159,7 +161,7 @@ export function AssistantChat({
                 onSubmit={(event) => void handleSubmit(event)}
                 className="shrink-0 px-6 pt-2 pb-10"
             >
-                <div className="flex min-h-chat-input flex-col gap-2 rounded-chat-input bg-surface-raised px-3 py-2">
+                <div className="flex min-h-chat-input flex-col gap-2 rounded-chat-input bg-surface-raised px-3 py-2 focus-within:ring-2 focus-within:ring-base-turquoise focus-within:ring-offset-2 focus-within:ring-offset-surface-page">
                     {attachment && (
                         <CandidateAttachmentCard attachment={attachment} />
                     )}
