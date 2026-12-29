@@ -21,6 +21,8 @@ import type {
     Room,
 } from '@/types/models';
 
+export const DEFAULT_BRIEF_ID = '4c8e128f-57b3-450c-9356-f590aadfca77';
+
 let users = usersJson as unknown as AppUser[];
 let freelancers = freelancersJson as unknown as Freelancer[];
 let briefs = briefsJson as unknown as Brief[];

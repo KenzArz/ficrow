@@ -56,12 +56,14 @@
     --spacing-dashboard-hero: var(--layout-dashboard-hero-height);
     --spacing-offer-card: var(--layout-offer-card-height);
     --spacing-filter: var(--layout-filter-height);
+    --spacing-chat-input: var(--layout-chat-input-min-height);
     --spacing-project-card: var(--layout-project-card-width);
     --spacing-project-grid-gap: var(--layout-project-grid-gap);
     --spacing-project-row-gap: var(--layout-project-row-gap);
     --radius-sm: var(--layout-radius-sm);
     --radius-card: var(--layout-radius-card);
     --radius-hero: var(--layout-radius-hero);
+    --radius-chat-input: var(--layout-radius-chat-input);
     --radius-pill: var(--layout-radius-pill);
 
     --color-base-charcoal: var(--color-base-charcoal);
