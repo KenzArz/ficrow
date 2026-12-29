@@ -37,6 +37,7 @@ export default function Assistant() {
     const briefId = pathParts[0] === 'asisten' ? (pathParts[1] ?? null) : null;
     const initialTab: AssistantPanelTab =
         parsedUrl.searchParams.get('tab') === 'kandidat' ? 'kandidat' : 'draft';
+    const initialPrompt = parsedUrl.searchParams.get('prompt') ?? '';
 
     const [briefs, setBriefs] = useState<Brief[]>([]);
     const [brief, setBrief] = useState<Brief | null>(null);
@@ -58,9 +59,12 @@ export default function Assistant() {
 
     useEffect(() => {
         if (user && !briefId) {
-            router.visit(assistant.url(DEFAULT_BRIEF_ID), {
-                replace: true,
-            });
+            const prompt = parsedUrl.searchParams.get('prompt');
+            const target = prompt
+                ? `${assistant.url(DEFAULT_BRIEF_ID)}?prompt=${encodeURIComponent(prompt)}`
+                : assistant.url(DEFAULT_BRIEF_ID);
+
+            router.visit(target, { replace: true });
         }
     }, [briefId, user]);
 
@@ -227,12 +231,14 @@ export default function Assistant() {
             >
                 {brief ? (
                     <AssistantChat
+                        key={brief.id}
                         brief={brief}
                         messages={messages}
                         currentUser={user}
                         usersById={usersById}
                         attachments={attachments}
                         attachment={attachment}
+                        initialPrompt={initialPrompt}
                         isSidebarCollapsed={isSidebarCollapsed}
                         isPanelCollapsed={isPanelCollapsed}
                         onExpandSidebar={() => setIsSidebarCollapsed(false)}
