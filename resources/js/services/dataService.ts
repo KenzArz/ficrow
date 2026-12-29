@@ -107,6 +107,10 @@ export async function getProjects(filters?: {
     );
 }
 
+export async function getRoomById(roomId: string): Promise<Room | null> {
+    return copy(rooms.find((room) => room.id === roomId) ?? null);
+}
+
 export async function getRooms(filters?: { userId?: string }): Promise<Room[]> {
     return copy(
         rooms.filter((room) => {
