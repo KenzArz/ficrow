@@ -3,6 +3,7 @@ export type UserRole = 'Klien' | 'Freelancer';
 export type AppUser = {
     id: string;
     fullName: string;
+    preferredName: string;
     role: UserRole;
     avatarUrl: string;
 };

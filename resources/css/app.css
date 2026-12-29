@@ -45,6 +45,7 @@
 
     --container-page: var(--layout-max-width);
     --container-content: var(--layout-content-width);
+    --container-hero-input: var(--layout-hero-input-width);
     --spacing-page-x: var(--layout-page-margin-x);
     --spacing-navbar: var(--layout-navbar-height);
     --spacing-border: var(--layout-border-width);
@@ -52,6 +53,8 @@
     --spacing-workspace-sidebar: var(--layout-workspace-sidebar-width);
     --spacing-workspace-chat: var(--layout-workspace-chat-width);
     --spacing-workspace-panel: var(--layout-workspace-panel-width);
+    --spacing-dashboard-hero: var(--layout-dashboard-hero-height);
+    --spacing-offer-card: var(--layout-offer-card-height);
     --spacing-project-card: var(--layout-project-card-width);
     --spacing-project-grid-gap: var(--layout-project-grid-gap);
     --radius-sm: var(--layout-radius-sm);

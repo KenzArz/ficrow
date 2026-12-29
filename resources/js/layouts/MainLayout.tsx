@@ -55,6 +55,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
     return (
         <div className="min-h-screen bg-surface-page text-text-primary">
             <Navbar
+                avatarUrl={user.avatarUrl}
                 avatarName={user.fullName}
                 notificationCount={notificationCount}
                 chatCount={chatCount}

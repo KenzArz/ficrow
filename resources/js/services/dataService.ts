@@ -262,6 +262,57 @@ export async function updateOfferStatus(
     return copy(updated);
 }
 
+export async function acceptOffer(
+    offerId: string,
+): Promise<{ offer: Offer; room: Room } | null> {
+    const offer = offers.find((item) => item.id === offerId);
+
+    if (!offer) {
+        return null;
+    }
+
+    const now = new Date().toISOString();
+    const project = projects.find(
+        (item) =>
+            item.briefId === offer.briefId &&
+            item.clientId === offer.clientId &&
+            item.freelancerId === offer.freelancerId,
+    );
+    let room = rooms.find(
+        (item) =>
+            item.id === offer.roomId ||
+            (project && item.projectId === project.id) ||
+            (item.clientId === offer.clientId &&
+                item.freelancerId === offer.freelancerId &&
+                item.projectTitle === offer.title),
+    );
+
+    if (!room) {
+        room = {
+            id: crypto.randomUUID(),
+            projectId: project?.id ?? null,
+            clientId: offer.clientId,
+            freelancerId: offer.freelancerId,
+            projectTitle: offer.title,
+            unreadCount: 0,
+            createdAt: now,
+            lastMessageAt: now,
+        };
+        rooms = [...rooms, room];
+    }
+
+    const updated: Offer = {
+        ...offer,
+        status: 'Diterima',
+        respondedAt: now,
+        roomId: room.id,
+    };
+
+    offers = offers.map((item) => (item.id === offerId ? updated : item));
+
+    return copy({ offer: updated, room });
+}
+
 export async function sendMessage(input: {
     roomId?: string | null;
     briefId?: string | null;

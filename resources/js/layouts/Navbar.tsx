@@ -1,8 +1,10 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { Bell, ChevronDown, MessagesSquare, Sparkles } from 'lucide-react';
+import { useState } from 'react';
 import { Avatar } from '@/components/ui/Avatar';
 import { Brand } from '@/components/ui/Brand';
 import { CountBadge } from '@/components/ui/CountBadge';
+import { CreditsDialog } from '@/components/ui/CreditsDialog';
 import { DropdownMenu } from '@/components/ui/DropdownMenu';
 import { IconButton } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
@@ -26,6 +28,7 @@ export default function Navbar({
     onLogout,
 }: NavbarProps) {
     const { url } = usePage();
+    const [creditsOpen, setCreditsOpen] = useState(false);
     const path = url.split('?')[0];
     const dashboardUrl = dashboard.url();
     const assistantUrl = assistant.url();
@@ -160,10 +163,18 @@ export default function Navbar({
                                 onSelect:
                                     onLogout ?? (() => router.visit(loginUrl)),
                             },
+                            {
+                                label: 'Kredit foto',
+                                onSelect: () => setCreditsOpen(true),
+                            },
                         ]}
                     />
                 </div>
             </div>
+            <CreditsDialog
+                open={creditsOpen}
+                onClose={() => setCreditsOpen(false)}
+            />
         </header>
     );
 }
