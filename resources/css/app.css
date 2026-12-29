@@ -1,11 +1,121 @@
 @import 'tailwindcss';
+@import './tokens.css';
+@import './layout.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+    --color-*: initial;
+    --text-*: initial;
+    --font-weight-*: initial;
+    --radius-*: initial;
+}
+
+@theme inline {
+    --font-sans: var(--typography-font-family-body);
+    --font-heading: var(--typography-font-family-heading);
+
+    --font-weight-normal: var(--typography-font-weight-body-regular);
+    --font-weight-medium: var(--typography-font-weight-body-medium);
+    --font-weight-semibold: var(--typography-font-weight-heading-semibold);
+    --font-weight-bold: var(--typography-font-weight-heading-bold);
+    --font-weight-extrabold: var(--typography-font-weight-heading-extrabold);
+
+    --text-display: var(--typography-font-size-display);
+    --text-display--line-height: var(--typography-line-height-display);
+    --text-h1: var(--typography-font-size-h1);
+    --text-h1--line-height: var(--typography-line-height-h1);
+    --text-h2: var(--typography-font-size-h2);
+    --text-h2--line-height: var(--typography-line-height-h2);
+    --text-h3: var(--typography-font-size-h3);
+    --text-h3--line-height: var(--typography-line-height-h3);
+    --text-h4: var(--typography-font-size-h4);
+    --text-h4--line-height: var(--typography-line-height-h4);
+    --text-h5: var(--typography-font-size-h5);
+    --text-h5--line-height: var(--typography-line-height-h5);
+    --text-body-lg: var(--typography-font-size-body-lg);
+    --text-body-lg--line-height: var(--typography-line-height-body-lg);
+    --text-body: var(--typography-font-size-body);
+    --text-body--line-height: var(--typography-line-height-body);
+    --text-small: var(--typography-font-size-small);
+    --text-small--line-height: var(--typography-line-height-small);
+    --text-caption: var(--typography-font-size-caption);
+    --text-caption--line-height: var(--typography-line-height-caption);
+
+    --container-page: var(--layout-max-width);
+    --container-content: var(--layout-content-width);
+    --spacing-page-x: var(--layout-page-margin-x);
+    --spacing-navbar: var(--layout-navbar-height);
+    --spacing-border: var(--layout-border-width);
+    --spacing-workspace-sidebar: var(--layout-workspace-sidebar-width);
+    --spacing-workspace-chat: var(--layout-workspace-chat-width);
+    --spacing-workspace-panel: var(--layout-workspace-panel-width);
+    --spacing-project-card: var(--layout-project-card-width);
+    --spacing-project-grid-gap: var(--layout-project-grid-gap);
+    --radius-sm: var(--layout-radius-sm);
+    --radius-card: var(--layout-radius-card);
+    --radius-hero: var(--layout-radius-hero);
+    --radius-pill: var(--layout-radius-pill);
+
+    --color-base-charcoal: var(--color-base-charcoal);
+    --color-base-turquoise: var(--color-base-turquoise);
+    --color-base-surface: var(--color-base-surface);
+    --color-base-white: var(--color-base-white);
+
+    --color-neutral-50: var(--color-neutral-50);
+    --color-neutral-100: var(--color-neutral-100);
+    --color-neutral-200: var(--color-neutral-200);
+    --color-neutral-300: var(--color-neutral-300);
+    --color-neutral-400: var(--color-neutral-400);
+    --color-neutral-500: var(--color-neutral-500);
+    --color-neutral-600: var(--color-neutral-600);
+    --color-neutral-700: var(--color-neutral-700);
+    --color-neutral-800: var(--color-neutral-800);
+    --color-neutral-900: var(--color-neutral-900);
+    --color-neutral-950: var(--color-neutral-950);
+
+    --color-turquoise-50: var(--color-turquoise-50);
+    --color-turquoise-100: var(--color-turquoise-100);
+    --color-turquoise-200: var(--color-turquoise-200);
+    --color-turquoise-300: var(--color-turquoise-300);
+    --color-turquoise-400: var(--color-turquoise-400);
+    --color-turquoise-500: var(--color-turquoise-500);
+    --color-turquoise-600: var(--color-turquoise-600);
+    --color-turquoise-700: var(--color-turquoise-700);
+    --color-turquoise-800: var(--color-turquoise-800);
+    --color-turquoise-900: var(--color-turquoise-900);
+
+    --color-accent-coral: var(--color-accent-coral);
+    --color-accent-amber: var(--color-accent-amber);
+    --color-accent-periwinkle: var(--color-accent-periwinkle);
+    --color-accent-violet: var(--color-accent-violet);
+
+    --color-semantic-success-base: var(--color-semantic-success-base);
+    --color-semantic-success-tint: var(--color-semantic-success-tint);
+    --color-semantic-success-shade: var(--color-semantic-success-shade);
+    --color-semantic-warning-base: var(--color-semantic-warning-base);
+    --color-semantic-warning-tint: var(--color-semantic-warning-tint);
+    --color-semantic-warning-shade: var(--color-semantic-warning-shade);
+    --color-semantic-error-base: var(--color-semantic-error-base);
+    --color-semantic-error-tint: var(--color-semantic-error-tint);
+    --color-semantic-error-shade: var(--color-semantic-error-shade);
+    --color-semantic-info-base: var(--color-semantic-info-base);
+    --color-semantic-info-tint: var(--color-semantic-info-tint);
+    --color-semantic-info-shade: var(--color-semantic-info-shade);
+
+    --color-surface-page: var(--color-surface-page);
+    --color-surface-elevated: var(--color-surface-elevated);
+    --color-surface-raised: var(--color-surface-raised);
+    --color-surface-overlay: var(--color-surface-overlay);
+    --color-surface-inverse: var(--color-surface-inverse);
+
+    --color-border-default: var(--color-border-default);
+    --color-border-strong: var(--color-border-strong);
+
+    --color-text-primary: var(--color-text-primary);
+    --color-text-secondary: var(--color-text-secondary);
+    --color-text-muted: var(--color-text-muted);
+    --color-text-on-primary: var(--color-text-on-primary);
+    --color-text-on-inverse: var(--color-text-on-inverse);
 }
