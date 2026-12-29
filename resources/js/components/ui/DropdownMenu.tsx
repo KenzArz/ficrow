@@ -12,6 +12,7 @@ type DropdownMenuProps = {
     trigger: ReactNode;
     items: DropdownMenuItem[];
     align?: 'start' | 'end';
+    side?: 'top' | 'bottom';
     className?: string;
     triggerClassName?: string;
 };
@@ -21,6 +22,7 @@ export function DropdownMenu({
     trigger,
     items,
     align = 'end',
+    side = 'bottom',
     className,
     triggerClassName,
 }: DropdownMenuProps) {
@@ -85,7 +87,10 @@ export function DropdownMenu({
                     id={menuId}
                     role="menu"
                     className={cn(
-                        'absolute top-full z-50 mt-2 min-w-40 rounded-card border border-border-default bg-surface-elevated p-1',
+                        'absolute z-50 min-w-40 rounded-card border border-border-default bg-surface-elevated p-1',
+                        side === 'top'
+                            ? 'bottom-full mb-2'
+                            : 'top-full mt-2',
                         align === 'end' ? 'right-0' : 'left-0',
                     )}
                 >
