@@ -1,10 +1,13 @@
 import { Head } from '@inertiajs/react';
+import MainLayout from '@/layouts/MainLayout';
 
 export default function Projects() {
     return (
         <>
             <Head title="Proyek" />
-            <main className="min-h-screen bg-surface-page" />
+            <MainLayout>
+                <div />
+            </MainLayout>
         </>
     );
 }

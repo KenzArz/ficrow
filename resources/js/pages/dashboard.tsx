@@ -1,10 +1,13 @@
 import { Head } from '@inertiajs/react';
+import MainLayout from '@/layouts/MainLayout';
 
 export default function Dashboard() {
     return (
         <>
             <Head title="Dashboard" />
-            <main className="min-h-screen bg-surface-page" />
+            <MainLayout>
+                <div />
+            </MainLayout>
         </>
     );
 }
