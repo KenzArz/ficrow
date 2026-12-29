@@ -1,5 +1,6 @@
-import { useEffect, useId } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { Button } from '@/components/ui/Button';
+import { useFocusTrap } from '@/lib/useFocusTrap';
 
 type ConfirmDialogProps = {
     open: boolean;
@@ -21,6 +22,10 @@ export function ConfirmDialog({
     onCancel,
 }: ConfirmDialogProps) {
     const titleId = useId();
+    const descriptionId = useId();
+    const dialogRef = useRef<HTMLDivElement>(null);
+
+    useFocusTrap(dialogRef, open);
 
     useEffect(() => {
         if (!open) {
@@ -55,9 +60,11 @@ export function ConfirmDialog({
             }}
         >
             <div
+                ref={dialogRef}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
+                aria-describedby={description ? descriptionId : undefined}
                 className="w-full max-w-sm rounded-card border border-border-default bg-surface-elevated p-6"
             >
                 <h2
@@ -67,7 +74,10 @@ export function ConfirmDialog({
                     {title}
                 </h2>
                 {description && (
-                    <p className="mt-2 text-small text-text-secondary">
+                    <p
+                        id={descriptionId}
+                        className="mt-2 text-small text-text-secondary"
+                    >
                         {description}
                     </p>
                 )}
