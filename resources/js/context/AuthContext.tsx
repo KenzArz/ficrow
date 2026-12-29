@@ -8,6 +8,7 @@ const STORAGE_KEY = 'ficrow.session';
 
 type AuthContextValue = {
     user: AppUser | null;
+    isHydrated: boolean;
     login: (user: AppUser) => void;
     logout: () => void;
 };
@@ -31,6 +32,7 @@ function readStoredUser(): AppUser | null {
         if (
             typeof user.id === 'string' &&
             typeof user.fullName === 'string' &&
+            typeof user.preferredName === 'string' &&
             (user.role === 'Klien' || user.role === 'Freelancer') &&
             typeof user.avatarUrl === 'string'
         ) {
@@ -44,7 +46,13 @@ function readStoredUser(): AppUser | null {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-    const [user, setUser] = useState<AppUser | null>(readStoredUser);
+    const [user, setUser] = useState<AppUser | null>(null);
+    const [isHydrated, setIsHydrated] = useState(false);
+
+    useEffect(() => {
+        setUser(readStoredUser());
+        setIsHydrated(true);
+    }, []);
 
     function handleLogin(nextUser: AppUser): void {
         setUser(nextUser);
@@ -57,7 +65,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     return (
-        <AuthContext value={{ user, login: handleLogin, logout: handleLogout }}>
+        <AuthContext
+            value={{
+                user,
+                isHydrated,
+                login: handleLogin,
+                logout: handleLogout,
+            }}
+        >
             {children}
         </AuthContext>
     );
@@ -74,13 +89,13 @@ export function useAuth(): AuthContextValue {
 }
 
 export function useRequireAuth(): AppUser | null {
-    const { user } = useAuth();
+    const { user, isHydrated } = useAuth();
 
     useEffect(() => {
-        if (!user) {
+        if (isHydrated && !user) {
             router.visit(login.url(), { replace: true });
         }
-    }, [user]);
+    }, [isHydrated, user]);
 
     return user;
 }

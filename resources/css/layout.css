@@ -8,8 +8,12 @@
     --layout-workspace-sidebar-width: clamp(200px, 17.578125vw, 225px);
     --layout-workspace-chat-width: 527px;
     --layout-workspace-panel-width: clamp(440px, 41.25vw, 528px);
+    --layout-dashboard-hero-height: 500px;
+    --layout-hero-input-width: 616px;
+    --layout-offer-card-height: 106px;
     --layout-project-grid-columns: 3;
     --layout-project-card-width: 360px;
+    --layout-project-cover-ratio: 360 / 202;
     --layout-project-grid-gap: 40px;
     --layout-radius-sm: 8px;
     --layout-radius-card: 12px;

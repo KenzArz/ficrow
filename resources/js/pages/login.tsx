@@ -13,7 +13,7 @@ import type { AppUser, UserRole } from '@/types/models';
 const roles: UserRole[] = ['Klien', 'Freelancer'];
 
 export default function Login() {
-    const { user: currentUser, login } = useAuth();
+    const { user: currentUser, isHydrated, login } = useAuth();
     const [users, setUsers] = useState<AppUser[]>([]);
     const [role, setRole] = useState<UserRole>(currentUser?.role ?? 'Klien');
     const [selectedUserId, setSelectedUserId] = useState<string | null>(
@@ -33,6 +33,13 @@ export default function Login() {
             active = false;
         };
     }, []);
+
+    useEffect(() => {
+        if (isHydrated && currentUser) {
+            setRole(currentUser.role);
+            setSelectedUserId(currentUser.id);
+        }
+    }, [isHydrated, currentUser]);
 
     const filteredUsers = users.filter((user) => user.role === role);
     const selectedUser =

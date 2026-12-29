@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+    acceptOffer,
+    createOffer,
     getBriefs,
     getCandidates,
     getContracts,
@@ -107,5 +109,24 @@ describe('dataService', () => {
             (await getBriefs()).find((item) => item.id === brief.id)?.draft
                 .audience,
         ).toBe('Pemilik restoran dan pelanggan lokal.');
+    });
+
+    it('accepts an offer and returns a room', async () => {
+        const offer = await createOffer({
+            briefId: '0c9b33ae-2897-4eb9-98d5-293b7af90463',
+            clientId: 'd759ad96-e04e-4e74-838d-69a85d32dd61',
+            freelancerId: 'ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f',
+            title: 'Website Profil Restoran Nusantara',
+            description: 'Pengujian alur penerimaan tawaran.',
+            category: 'Web Development',
+            amount: 3500000,
+            durationDays: 30,
+        });
+
+        const accepted = await acceptOffer(offer.id);
+
+        expect(accepted?.offer.status).toBe('Diterima');
+        expect(accepted?.room.id).toBeTruthy();
+        expect(accepted?.offer.roomId).toBe(accepted?.room.id);
     });
 });

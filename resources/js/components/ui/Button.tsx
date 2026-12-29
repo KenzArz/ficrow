@@ -8,6 +8,8 @@ const variantClasses = {
         'bg-surface-inverse text-text-on-inverse hover:bg-neutral-200 focus-visible:ring-base-turquoise',
     outline:
         'border border-base-turquoise bg-transparent text-base-turquoise hover:bg-base-turquoise/10 focus-visible:ring-base-turquoise',
+    outlineNeutral:
+        'border border-border-default bg-transparent text-text-primary hover:bg-surface-raised focus-visible:ring-base-turquoise',
     ghost:
         'bg-transparent text-text-primary hover:bg-surface-raised focus-visible:ring-base-turquoise',
 };
