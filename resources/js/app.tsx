@@ -1,10 +1,9 @@
 import { createInertiaApp } from '@inertiajs/react';
-
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+import { BRAND_NAME } from './lib/brand';
 
 void createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    title: (title) => (title ? `${title} - ${BRAND_NAME}` : BRAND_NAME),
     progress: {
-        color: '#4B5563',
+        color: 'var(--color-base-turquoise)',
     },
 });

@@ -1,0 +1,25 @@
+<?php
+
+use Inertia\Testing\AssertableInertia as Assert;
+
+test('renders inertia pages', function (string $uri, string $component) {
+    $this->get($uri)
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->component($component));
+})->with([
+    'login' => ['/login', 'login'],
+    'dashboard' => ['/dashboard', 'dashboard'],
+    'projects' => ['/proyek', 'projects'],
+    'assistant' => ['/asisten', 'assistant'],
+    'assistant with brief' => ['/asisten/143bb683-4b0f-4a89-b67d-e52224284ee5', 'assistant'],
+    'room' => ['/room/bad7572b-3752-43a2-9f75-653abadcb3c5', 'room'],
+]);
+
+test('rejects non-uuid-v4 ids', function (string $uri) {
+    $this->get($uri)->assertNotFound();
+})->with([
+    'assistant with short id' => ['/asisten/brief-1'],
+    'assistant with non-v4 uuid' => ['/asisten/143bb683-4b0f-1a89-b67d-e52224284ee5'],
+    'room with short id' => ['/room/room-1'],
+    'room with non-v4 uuid' => ['/room/bad7572b-3752-13a2-9f75-653abadcb3c5'],
+]);
