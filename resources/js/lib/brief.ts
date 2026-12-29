@@ -95,3 +95,76 @@ export function briefFilename(brief: Brief): string {
 
     return `${slug || 'brief'}.md`;
 }
+
+export function splitBriefItems(value: string | null): string[] {
+    if (!value?.trim()) {
+        return [];
+    }
+
+    return value
+        .split(/\n|,\s+/)
+        .map((item) =>
+            item
+                .replace(/^(serta|dan)\s+/i, '')
+                .replace(/^•\s*/, '')
+                .trim(),
+        )
+        .filter(Boolean)
+        .map((item) => item.charAt(0).toUpperCase() + item.slice(1));
+}
+
+export type BriefAwalSection = {
+    title: string;
+    content: string | string[];
+};
+
+export function getBriefAwalSections(brief: Brief): BriefAwalSection[] {
+    return [
+        {
+            title: '1. Ringkasan & Tujuan',
+            content: brief.draft.summary ?? '-',
+        },
+        {
+            title: '2. Ruang Lingkup & Fitur Utama',
+            content: splitBriefItems(brief.draft.scope),
+        },
+        {
+            title: '3. Di Luar Lingkup',
+            content: splitBriefItems(brief.draft.outOfScope),
+        },
+        {
+            title: '4. Kriteria Serah Terima (Selesai)',
+            content: splitBriefItems(brief.draft.deliverables),
+        },
+        {
+            title: '5. Kebutuhan Aset Klien',
+            content: brief.draft.assets ?? '-',
+        },
+    ];
+}
+
+export function briefAwalToMarkdown(brief: Brief): string {
+    const lines = [`# ${brief.title}`, '', `Kategori: ${brief.category}`, ''];
+
+    for (const section of getBriefAwalSections(brief)) {
+        lines.push(`## ${section.title}`, '');
+
+        if (Array.isArray(section.content)) {
+            lines.push(
+                ...(section.content.length > 0
+                    ? section.content.map((item) => `- ${item}`)
+                    : ['-']),
+            );
+        } else {
+            lines.push(section.content);
+        }
+
+        lines.push('');
+    }
+
+    return `${lines.join('\n').trim()}\n`;
+}
+
+export function briefAwalFilename(brief: Brief): string {
+    return briefFilename(brief).replace(/\.md$/, '-brief-awal.md');
+}
