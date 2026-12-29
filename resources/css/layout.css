@@ -11,10 +11,12 @@
     --layout-dashboard-hero-height: 500px;
     --layout-hero-input-width: 616px;
     --layout-offer-card-height: 106px;
+    --layout-filter-height: 50px;
     --layout-project-grid-columns: 3;
     --layout-project-card-width: 360px;
     --layout-project-cover-ratio: 360 / 202;
     --layout-project-grid-gap: 40px;
+    --layout-project-row-gap: 32px;
     --layout-radius-sm: 8px;
     --layout-radius-card: 12px;
     --layout-radius-hero: 16px;
