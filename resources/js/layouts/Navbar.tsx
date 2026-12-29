@@ -9,6 +9,7 @@ import { DropdownMenu } from '@/components/ui/DropdownMenu';
 import { IconButton } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
 import { assistant, dashboard, login, projects } from '@/routes';
+import { DEFAULT_BRIEF_ID } from '@/services/dataService';
 
 type NavbarProps = {
     avatarUrl?: string;
@@ -31,7 +32,8 @@ export default function Navbar({
     const [creditsOpen, setCreditsOpen] = useState(false);
     const path = url.split('?')[0];
     const dashboardUrl = dashboard.url();
-    const assistantUrl = assistant.url();
+    const assistantBaseUrl = assistant.url();
+    const assistantUrl = assistant.url(DEFAULT_BRIEF_ID);
     const projectsUrl = projects.url();
     const loginUrl = login.url();
 
@@ -46,7 +48,8 @@ export default function Navbar({
             label: 'Asisten',
             href: assistantUrl,
             active:
-                path === assistantUrl || path.startsWith(`${assistantUrl}/`),
+                path === assistantBaseUrl ||
+                path.startsWith(`${assistantBaseUrl}/`),
             icon: (
                 <Sparkles
                     aria-hidden="true"
