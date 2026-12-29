@@ -1,0 +1,87 @@
+[
+    {
+        "id": "4c8e128f-57b3-450c-9356-f590aadfca77",
+        "title": "Website Dokumentasi UMKM Kerajinan",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "category": "Web Development",
+        "draft": {
+            "summary": "Website dokumentasi untuk UMKM kerajinan yang memuat sejarah usaha, proses pembuatan produk, profil pengrajin, dan katalog produk.",
+            "scope": "Halaman beranda, timeline sejarah, galeri proses produksi, katalog produk dengan filter kategori, halaman profil pengrajin, serta form kontak.",
+            "outOfScope": "Biaya domain dan hosting, pengambilan foto atau video langsung di lokasi, serta integrasi pembayaran online.",
+            "audience": "Calon pembeli, mitra distribusi, dan pengunjung yang ingin mengenal produk kerajinan lokal.",
+            "estimate": "Anggaran maksimal Rp2.000.000, target selesai 21 hari, maksimal 2 kali revisi minor.",
+            "deliverables": "Kode sumber di repositori Git, website terpasang di server staging, dan panduan admin singkat.",
+            "assets": "Logo usaha, foto produk, foto proses produksi, dan naskah profil pengrajin."
+        },
+        "createdAt": "2026-12-27T09:00:00+07:00",
+        "updatedAt": "2026-12-29T10:00:00+07:00"
+    },
+    {
+        "id": "0c9b33ae-2897-4eb9-98d5-293b7af90463",
+        "title": "Web Restoran Nusantara",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "category": "Web Development",
+        "draft": {
+            "summary": "Website profil restoran untuk menampilkan menu, lokasi, dan informasi jam operasional.",
+            "scope": "Halaman beranda, daftar menu, galeri suasana, dan form reservasi sederhana.",
+            "outOfScope": null,
+            "audience": null,
+            "estimate": null,
+            "deliverables": null,
+            "assets": null
+        },
+        "createdAt": "2026-12-28T13:00:00+07:00",
+        "updatedAt": "2026-12-28T13:30:00+07:00"
+    },
+    {
+        "id": "b341d0a0-73bb-43bc-a0ec-281ac9904866",
+        "title": "Video Branding UMKM",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "category": "Video Production",
+        "draft": {
+            "summary": "Video branding singkat untuk memperkenalkan identitas dan produk unggulan UMKM.",
+            "scope": "Video berdurasi 60 detik dengan color grading dan subtitle.",
+            "outOfScope": null,
+            "audience": null,
+            "estimate": null,
+            "deliverables": null,
+            "assets": null
+        },
+        "createdAt": "2026-12-28T15:00:00+07:00",
+        "updatedAt": "2026-12-28T15:30:00+07:00"
+    },
+    {
+        "id": "20f14535-cf2c-491a-a2d8-fbced1e839e5",
+        "title": "Redesain UI/UX Portfolio",
+        "clientId": "9baabd7e-1f14-4d30-8364-a537f970992b",
+        "category": "UI/UX Design",
+        "draft": {
+            "summary": "Redesain portfolio untuk menampilkan studi kasus dan kemampuan secara lebih jelas.",
+            "scope": "Rancangan ulang halaman beranda, daftar proyek, detail studi kasus, dan halaman kontak.",
+            "outOfScope": "Pengembangan kode frontend dan penulisan ulang seluruh konten studi kasus.",
+            "audience": "Klien potensial dan perekrut yang mencari desainer produk digital.",
+            "estimate": "Anggaran Rp1.800.000, target selesai 14 hari, maksimal 2 kali revisi minor.",
+            "deliverables": "File desain Figma dengan komponen konsisten dan prototipe interaktif.",
+            "assets": "Logo pribadi, daftar proyek, dan dokumentasi studi kasus yang sudah ada."
+        },
+        "createdAt": "2026-12-26T10:00:00+07:00",
+        "updatedAt": "2026-12-28T09:00:00+07:00"
+    },
+    {
+        "id": "49afc52e-6378-4420-859b-f24e4ba38c2f",
+        "title": "Analisis Data Penjualan",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "category": "Data Analysis",
+        "draft": {
+            "summary": "Analisis data penjualan untuk memahami tren produk dan menyusun laporan ringkas.",
+            "scope": "Pembersihan data, ringkasan metrik utama, dan visualisasi tren penjualan.",
+            "outOfScope": null,
+            "audience": null,
+            "estimate": null,
+            "deliverables": null,
+            "assets": null
+        },
+        "createdAt": "2026-12-29T11:00:00+07:00",
+        "updatedAt": "2026-12-29T11:30:00+07:00"
+    }
+]

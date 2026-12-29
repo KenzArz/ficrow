@@ -1,0 +1,50 @@
+[
+    {
+        "id": "10b5cfc6-4ae4-48f2-9378-b28fae7646a4",
+        "briefId": "4c8e128f-57b3-450c-9356-f590aadfca77",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "matchPercentage": 94,
+        "matchReason": "Keahlian web development dan pengalaman membangun website dokumentasi UMKM sesuai kebutuhan proyek.",
+        "status": "terpilih"
+    },
+    {
+        "id": "20f4bd47-9ed0-495a-a03d-ac24fc1d712d",
+        "briefId": "4c8e128f-57b3-450c-9356-f590aadfca77",
+        "freelancerId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "matchPercentage": 92,
+        "matchReason": "Menguasai Next.js dan Laravel serta berpengalaman membangun katalog produk yang responsif.",
+        "status": "tersedia"
+    },
+    {
+        "id": "a81ae7ad-f819-4a4b-8d99-2dcc122c5d25",
+        "briefId": "4c8e128f-57b3-450c-9356-f590aadfca77",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "matchPercentage": 87,
+        "matchReason": "Kuat dalam perancangan antarmuka dan sistem desain untuk pengalaman pengguna yang konsisten.",
+        "status": "tersedia"
+    },
+    {
+        "id": "0359824d-46ee-445e-b171-d73cf91bcfdc",
+        "briefId": "4c8e128f-57b3-450c-9356-f590aadfca77",
+        "freelancerId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "matchPercentage": 79,
+        "matchReason": "Dapat mendukung kebutuhan aset visual dan konten video pendukung dokumentasi.",
+        "status": "tersedia"
+    },
+    {
+        "id": "b5fb265e-8217-4368-8da4-4635442d2078",
+        "briefId": "b341d0a0-73bb-43bc-a0ec-281ac9904866",
+        "freelancerId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "matchPercentage": 91,
+        "matchReason": "Berpengalaman memproduksi video branding dengan alur kerja dan hasil akhir yang rapi.",
+        "status": "tersedia"
+    },
+    {
+        "id": "1b698d48-b47a-447f-be32-07fb85da0f73",
+        "briefId": "b341d0a0-73bb-43bc-a0ec-281ac9904866",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "matchPercentage": 84,
+        "matchReason": "Dapat menyiapkan aset visual dan tipografi pendukung untuk kebutuhan video branding.",
+        "status": "tersedia"
+    }
+]
