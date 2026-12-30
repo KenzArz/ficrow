@@ -107,12 +107,12 @@ export default function Dashboard() {
         <>
             <Head title="Dashboard" />
             <MainLayout>
-                <div className="pt-8 pb-20">
+                <div className="pt-6 pb-14">
                     <h1
                         className={
                             isClient
-                                ? 'mb-7 font-heading text-h2 font-semibold text-text-primary'
-                                : 'mb-10 font-heading text-h2 font-semibold text-text-primary'
+                                ? 'mb-5 font-heading text-h4 font-semibold text-text-primary'
+                                : 'mb-7 font-heading text-h4 font-semibold text-text-primary'
                         }
                     >
                         Selamat datang kembali, {user.preferredName}
@@ -120,14 +120,14 @@ export default function Dashboard() {
 
                     {isClient && <DashboardHero userId={user.id} />}
 
-                    <section className={isClient ? 'mt-12' : undefined}>
-                        <h2 className="mb-8 font-heading text-h2 font-semibold text-text-primary">
+                    <section className={isClient ? 'mt-8' : undefined}>
+                        <h2 className="mb-5 font-heading text-h4 font-semibold text-text-primary">
                             {isClient
                                 ? `Tawaran Terkirim (${visibleOffers.length})`
                                 : 'Tawaran Masuk'}
                         </h2>
 
-                        <div className="flex flex-col gap-6">
+                        <div className="flex flex-col gap-4">
                             {isClient
                                 ? visibleOffers.map((offer) => {
                                       const freelancer = usersById.get(
@@ -175,9 +175,9 @@ export default function Dashboard() {
                         </div>
                     </section>
 
-                    <section className="mt-14">
-                        <div className="mb-8 flex items-center justify-between gap-4">
-                            <h2 className="font-heading text-h2 font-semibold text-text-primary">
+                    <section className="mt-10">
+                        <div className="mb-5 flex items-center justify-between gap-4">
+                            <h2 className="font-heading text-h4 font-semibold text-text-primary">
                                 Proyek Aktif Anda
                             </h2>
                             <Link
