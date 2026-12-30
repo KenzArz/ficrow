@@ -1,14 +1,14 @@
 :root {
     --layout-max-width: 1280px;
     --layout-content-width: 1160px;
-    --layout-page-margin-x: 60px;
-    --layout-navbar-height: 82px;
+    --layout-page-margin-x: clamp(24px, 4.6875vw, 60px);
+    --layout-navbar-height: 64px;
     --layout-border-width: 1px;
     --layout-workspace-header-height: 75px;
     --layout-workspace-sidebar-width: clamp(200px, 17.578125vw, 225px);
     --layout-workspace-chat-width: 527px;
     --layout-workspace-panel-width: clamp(440px, 41.25vw, 528px);
-    --layout-dashboard-hero-height: 500px;
+    --layout-dashboard-hero-height: clamp(260px, 42svh, 340px);
     --layout-hero-input-width: 616px;
     --layout-offer-card-height: 106px;
     --layout-filter-height: 50px;

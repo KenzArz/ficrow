@@ -93,7 +93,7 @@ export default function Navbar({
                             aria-current={item.active ? 'page' : undefined}
                             className={cn(
                                 'flex items-center gap-2 rounded-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-page focus-visible:outline-none',
-                                'text-h4',
+                                'text-body-lg',
                                 item.active
                                     ? 'text-base-turquoise'
                                     : 'text-text-primary hover:text-base-turquoise',

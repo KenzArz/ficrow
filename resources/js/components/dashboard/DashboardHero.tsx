@@ -53,7 +53,7 @@ export function DashboardHero({ userId }: { userId: string }) {
             <div className="absolute inset-0 bg-base-charcoal/60" />
 
             <div className="relative z-10 flex h-full flex-col items-center justify-center px-6">
-                <h2 className="text-center font-heading text-h1 font-medium text-text-primary">
+                <h2 className="text-center font-heading text-h2 font-medium text-text-primary">
                     Mau bikin <span className="italic">proyek</span>
                     <br />
                     apa hari ini?
@@ -61,7 +61,7 @@ export function DashboardHero({ userId }: { userId: string }) {
 
                 <form
                     onSubmit={handleSubmit}
-                    className="mt-10 flex h-14 w-full max-w-hero-input items-center gap-2 rounded-pill bg-surface-inverse pr-1.5 pl-3 focus-within:ring-2 focus-within:ring-base-turquoise focus-within:ring-offset-2 focus-within:ring-offset-surface-page"
+                    className="mt-6 flex h-12 w-full max-w-hero-input items-center gap-2 rounded-pill bg-surface-inverse pr-1.5 pl-3 focus-within:ring-2 focus-within:ring-base-turquoise focus-within:ring-offset-2 focus-within:ring-offset-surface-page"
                 >
                     <IconButton
                         aria-label="Tambah lampiran"
@@ -76,7 +76,7 @@ export function DashboardHero({ userId }: { userId: string }) {
                         onChange={(event) => setPrompt(event.target.value)}
                         placeholder="Ceritakan proyekmu, mis. web UMKM kopi..."
                         aria-label="Ceritakan proyekmu"
-                        className="min-w-0 flex-1 bg-transparent text-h5 text-text-on-inverse placeholder:text-text-muted focus:outline-none"
+                        className="min-w-0 flex-1 bg-transparent text-body text-text-on-inverse placeholder:text-text-muted focus:outline-none"
                     />
                     <button
                         type="submit"
@@ -91,7 +91,7 @@ export function DashboardHero({ userId }: { userId: string }) {
                     </button>
                 </form>
 
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
                     {suggestions.map((suggestion) => (
                         <button
                             key={suggestion}
