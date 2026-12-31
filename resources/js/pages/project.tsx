@@ -5,12 +5,14 @@ import { KanbanBoard } from '@/components/project/KanbanBoard';
 import { ProjectOverview } from '@/components/project/ProjectOverview';
 import { ProjectSidebar } from '@/components/project/ProjectSidebar';
 import { ProjectTopbar } from '@/components/project/ProjectTopbar';
+import { TaskDetailPanel } from '@/components/project/TaskDetailPanel';
+import type { TaskPatch } from '@/components/project/TaskDetailPanel';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useAuth } from '@/context/AuthContext';
 import WorkspaceLayout from '@/layouts/WorkspaceLayout';
 import { formatCompactCurrency } from '@/lib/format';
 import { getPaymentSummary, getProjectAccess } from '@/lib/kanban';
-import { projects as projectsRoute } from '@/routes';
+import { projects as projectsRoute, room as roomRoute } from '@/routes';
 import {
     getDeliverablesByProjectId,
     getPaymentByProjectId,
@@ -20,7 +22,9 @@ import {
     createTask,
     getTasksByProjectId,
     getUsers,
+    moveTask,
     payProjectFinal,
+    updateTask,
 } from '@/services/dataService';
 import type {
     AppUser,
@@ -51,11 +55,15 @@ export default function ProjectPage() {
         useState<Deliverable | null>(null);
     const [paymentDialogOpen, setPaymentDialogOpen] = useState(false);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+    const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
+    const [isPanelCollapsed, setIsPanelCollapsed] = useState(true);
 
     useEffect(() => {
         setProject(null);
         setSelectedDeliverable(null);
         setPaymentDialogOpen(false);
+        setSelectedTaskId(null);
+        setIsPanelCollapsed(true);
 
         if (!projectId || !user) {
             return;
@@ -147,6 +155,53 @@ export default function ProjectPage() {
                 : item.freelancerId === user.id),
     );
     const paymentSummary = getPaymentSummary(payment);
+    const selectedTask =
+        tasks.find((task) => task.id === selectedTaskId) ?? null;
+
+    function handleSelectTask(taskId: string): void {
+        setSelectedTaskId(taskId);
+        setIsPanelCollapsed(false);
+    }
+
+    async function handleUpdateTask(
+        taskId: string,
+        patch: TaskPatch,
+    ): Promise<void> {
+        if (!user) {
+            return;
+        }
+
+        const updated = await updateTask(taskId, patch, user.id);
+
+        if (updated) {
+            setTasks((current) =>
+                current.map((task) => (task.id === taskId ? updated : task)),
+            );
+        }
+    }
+
+    async function handleMoveTask(
+        taskId: string,
+        status: TaskStatus,
+    ): Promise<void> {
+        if (!user) {
+            return;
+        }
+
+        const updated = await moveTask(taskId, status, user.id);
+
+        if (updated) {
+            setTasks((current) =>
+                current.map((task) => (task.id === taskId ? updated : task)),
+            );
+        }
+    }
+
+    function handleAskInChat(): void {
+        if (room) {
+            router.visit(roomRoute.url(room.id));
+        }
+    }
 
     async function handleConfirmPayment(): Promise<void> {
         setPaymentDialogOpen(false);
@@ -208,7 +263,21 @@ export default function ProjectPage() {
                     />
                 }
                 isSidebarCollapsed={isSidebarCollapsed}
-                isPanelCollapsed
+                panel={
+                    selectedTask ? (
+                        <TaskDetailPanel
+                            task={selectedTask}
+                            project={project}
+                            usersById={usersById}
+                            canEdit={canEdit}
+                            hasRoom={Boolean(room)}
+                            onClose={() => setIsPanelCollapsed(true)}
+                            onAskInChat={handleAskInChat}
+                            onUpdateTask={handleUpdateTask}
+                        />
+                    ) : null
+                }
+                isPanelCollapsed={isPanelCollapsed || !selectedTask}
             >
                 <ProjectTopbar
                     project={project}
@@ -242,6 +311,9 @@ export default function ProjectPage() {
                         worker={usersById.get(project.freelancerId) ?? null}
                         coverImageUrl={project.coverImageUrl}
                         canEdit={canEdit}
+                        selectedTaskId={selectedTaskId}
+                        onSelectTask={handleSelectTask}
+                        onMoveTask={handleMoveTask}
                         onCreateTask={handleCreateTask}
                         onViewPreview={setSelectedDeliverable}
                         onOpenFinal={setSelectedDeliverable}

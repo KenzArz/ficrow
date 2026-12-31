@@ -107,7 +107,7 @@ export function ProjectOverview({
           : 'Menunggu pelunasan';
 
     return (
-        <section className="flex shrink-0 flex-col gap-4">
+        <section className="@container flex shrink-0 flex-col gap-4">
             <div className="flex flex-col gap-1.5">
                 <h2 className="font-heading text-h5 font-semibold text-text-primary">
                     {project.title}
@@ -137,7 +137,7 @@ export function ProjectOverview({
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 @md:grid-cols-2 @4xl:grid-cols-4">
                 <StatCard
                     title="Progres"
                     icon={

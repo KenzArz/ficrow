@@ -33,6 +33,10 @@ const compactNumberFormatter = new Intl.NumberFormat('id-ID', {
     maximumFractionDigits: 1,
 });
 
+const fileSizeFormatter = new Intl.NumberFormat('id-ID', {
+    maximumFractionDigits: 1,
+});
+
 const jakartaDateFormatter = new Intl.DateTimeFormat('en-CA', {
     day: '2-digit',
     month: '2-digit',
@@ -82,6 +86,22 @@ export function formatCompactCurrency(amount: number): string {
 
 export function formatDurationDays(days: number): string {
     return `${days} Hari`;
+}
+
+export function formatFileSize(bytes: number): string {
+    if (bytes < 1024) {
+        return `${bytes} B`;
+    }
+
+    if (bytes < 1024 * 1024) {
+        return `${fileSizeFormatter.format(bytes / 1024)} KB`;
+    }
+
+    if (bytes < 1024 * 1024 * 1024) {
+        return `${fileSizeFormatter.format(bytes / (1024 * 1024))} MB`;
+    }
+
+    return `${fileSizeFormatter.format(bytes / (1024 * 1024 * 1024))} GB`;
 }
 
 export function formatRelativeTime(

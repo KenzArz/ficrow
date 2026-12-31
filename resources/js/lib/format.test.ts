@@ -8,6 +8,7 @@ import {
     formatDayMonth,
     formatDaysRemaining,
     formatDurationDays,
+    formatFileSize,
     formatRelativeTime,
     formatShortDate,
 } from './format';
@@ -50,5 +51,11 @@ describe('format utilities', () => {
         expect(calculateDaysRemaining('2027-01-13', now)).toBe(14);
         expect(formatDaysRemaining('2027-01-13', now)).toBe('14 Hari lagi');
         expect(formatDurationDays(21)).toBe('21 Hari');
+    });
+
+    it('formats attachment file sizes', () => {
+        expect(formatFileSize(512)).toBe('512 B');
+        expect(formatFileSize(245760)).toBe('240 KB');
+        expect(formatFileSize(1258291)).toBe('1,2 MB');
     });
 });

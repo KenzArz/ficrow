@@ -18,6 +18,34 @@ export const taskStatusOrder: TaskStatus[] = [
 ];
 
 export const taskPriorityOrder: TaskPriority[] = ['Rendah', 'Sedang', 'Tinggi'];
+export const taskLabelPresets = [
+    'Analisis',
+    'Arsitektur Informasi',
+    'Copywriting',
+    'Data Cleaning',
+    'Desain',
+    'Discovery',
+    'Dokumentasi',
+    'Frontend',
+    'Handoff',
+    'Integrasi',
+    'Integrasi Data',
+    'Konten',
+    'Laporan',
+    'Metrik',
+    'Prototyping',
+    'QA',
+    'Review',
+    'Revisi',
+    'Riset',
+    'Serah Terima',
+    'Strategi',
+    'UI Design',
+    'UI/UX',
+    'Usability Test',
+    'Visualisasi',
+    'Wireframe',
+];
 
 export type TaskSort = 'revisi' | 'tenggat' | 'prioritas';
 

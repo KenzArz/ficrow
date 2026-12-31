@@ -1,31 +1,58 @@
 import { AlignLeft, Check, Clock, Lock } from 'lucide-react';
+import type { DragEvent } from 'react';
+import { TaskPriority } from '@/components/project/TaskPriority';
 import { Avatar } from '@/components/ui/Avatar';
 import { formatDate, formatDayMonth } from '@/lib/format';
 import { cn } from '@/lib/utils';
-import type { AppUser, KanbanTask, TaskPriority } from '@/types/models';
-
-const priorityStyles: Record<
-    TaskPriority,
-    { text: string; activeBars: number }
-> = {
-    Rendah: { text: 'text-base-turquoise', activeBars: 1 },
-    Sedang: { text: 'text-semantic-warning-base', activeBars: 2 },
-    Tinggi: { text: 'text-accent-coral', activeBars: 3 },
-};
-
-const barHeights = ['h-1.5', 'h-2.5', 'h-3.5'];
+import type { AppUser, KanbanTask } from '@/types/models';
 
 type TaskCardProps = {
     task: KanbanTask;
     assignee: AppUser | null;
     canEdit: boolean;
+    isSelected?: boolean;
+    onSelect?: () => void;
+    draggable?: boolean;
+    onDragStart?: (event: DragEvent<HTMLElement>) => void;
+    onDragEnd?: () => void;
 };
 
-export function TaskCard({ task, assignee, canEdit }: TaskCardProps) {
-    const priority = priorityStyles[task.priority];
-
+export function TaskCard({
+    task,
+    assignee,
+    canEdit,
+    isSelected = false,
+    onSelect,
+    draggable = false,
+    onDragStart,
+    onDragEnd,
+}: TaskCardProps) {
     return (
-        <article className="rounded-card border border-border-default bg-surface-raised p-3">
+        <article
+            role={onSelect ? 'button' : undefined}
+            tabIndex={onSelect ? 0 : undefined}
+            onClick={onSelect}
+            onKeyDown={(event) => {
+                if (!onSelect) {
+                    return;
+                }
+
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onSelect();
+                }
+            }}
+            draggable={draggable}
+            onDragStart={onDragStart}
+            onDragEnd={onDragEnd}
+            className={cn(
+                'rounded-card border border-border-default bg-surface-raised p-3 transition-colors',
+                onSelect &&
+                    'cursor-pointer hover:border-border-strong focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none',
+                isSelected && 'border-base-turquoise',
+                draggable && 'cursor-grab active:cursor-grabbing',
+            )}
+        >
             <div className="flex items-center gap-1.5 text-caption font-medium text-text-secondary">
                 {!canEdit && (
                     <Lock
@@ -51,29 +78,8 @@ export function TaskCard({ task, assignee, canEdit }: TaskCardProps) {
                         />
                     )}
 
-                    <span
-                        className={cn(
-                            'inline-flex h-5 shrink-0 items-center gap-1.5 rounded-sm bg-surface-page px-2 font-medium',
-                            priority.text,
-                        )}
-                    >
-                        <span
-                            aria-hidden="true"
-                            className="inline-flex items-end gap-[2px]"
-                        >
-                            {barHeights.map((height, index) => (
-                                <span
-                                    key={height}
-                                    className={cn(
-                                        'w-1 rounded-pill bg-current',
-                                        height,
-                                        index >= priority.activeBars &&
-                                            'opacity-25',
-                                    )}
-                                />
-                            ))}
-                        </span>
-                        {task.priority}
+                    <span className="inline-flex h-5 shrink-0 items-center rounded-sm bg-surface-page px-2">
+                        <TaskPriority priority={task.priority} />
                     </span>
 
                     {task.dueDate && (

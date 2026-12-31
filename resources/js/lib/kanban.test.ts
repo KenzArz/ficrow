@@ -5,6 +5,7 @@ import {
     getProjectAccess,
     nextTaskCode,
     sortKanbanTasks,
+    taskLabelPresets,
     validateTaskDueDate,
     validateTaskTitle,
 } from './kanban';
@@ -90,6 +91,11 @@ describe('kanban helpers', () => {
             total: 0,
             percentage: 0,
         });
+    });
+
+    it('provides preset labels for tasks', () => {
+        expect(taskLabelPresets).toContain('UI/UX');
+        expect(taskLabelPresets).toContain('Frontend');
     });
 
     it('generates the next task code', () => {
