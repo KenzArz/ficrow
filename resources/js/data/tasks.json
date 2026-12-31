@@ -1,0 +1,2737 @@
+[
+    {
+        "id": "82647d69-acd0-4e51-888e-a8c541d9e1cf",
+        "projectId": "d53cca87-6540-45bd-ba67-5473fa47de71",
+        "code": "KR-01",
+        "title": "Finalisasi kebutuhan dan struktur halaman",
+        "description": "Menyepakati ruang lingkup, struktur halaman, dan kriteria selesai proyek.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-01",
+        "labels": ["Discovery"],
+        "checklist": [
+            {
+                "id": "cb8f99b4-b6de-4434-a7fe-055b61770895",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "e2845e40-9507-43e6-8c53-1a0f456352e0",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "5b7515ba-6593-4433-b78a-ae8fc4444705",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T11:00:00+07:00"
+            },
+            {
+                "id": "bf0a78c9-8ac1-431d-a6bb-c99c01ab90d1",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T15:12:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T11:00:00+07:00",
+        "updatedAt": "2026-12-29T15:12:00+07:00"
+    },
+    {
+        "id": "563e0941-06b7-49d9-a6bb-fdcf3bc801b4",
+        "projectId": "d53cca87-6540-45bd-ba67-5473fa47de71",
+        "code": "KR-02",
+        "title": "Rancang wireframe dan alur navigasi",
+        "description": "Menyusun wireframe serta alur navigasi utama berdasarkan brief proyek.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-03",
+        "labels": ["Riset", "Konten"],
+        "checklist": [
+            {
+                "id": "c2d50d22-8e3e-43a8-92e6-d84e17fa2a18",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "5f4de34c-e91e-4ca2-bfaa-557615d255b4",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [
+            {
+                "id": "0849d554-9819-4c81-a5e5-f8f1dbd80672",
+                "name": "website-dokumentasi-umkm-kerajinan-brief.pdf",
+                "kind": "pdf",
+                "size": 245760,
+                "url": null
+            }
+        ],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "7f548567-6fcb-4d55-8d59-be7875a53b7b",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T13:00:00+07:00"
+            },
+            {
+                "id": "95e87736-960e-40c4-a8aa-e67b5c4a1249",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T15:12:00+07:00"
+            },
+            {
+                "id": "f916136a-4141-42b1-a0a0-97f80d68942a",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "menambahkan lampiran",
+                "createdAt": "2026-12-29T15:12:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T13:00:00+07:00",
+        "updatedAt": "2026-12-29T15:12:00+07:00"
+    },
+    {
+        "id": "15937629-ea74-4e7e-ae54-40ad67a5e56b",
+        "projectId": "d53cca87-6540-45bd-ba67-5473fa47de71",
+        "code": "KR-03",
+        "title": "Siapkan aset visual dan konten",
+        "description": "Mengumpulkan aset gambar, teks, dan referensi visual yang dibutuhkan.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-05",
+        "labels": ["UI/UX", "Wireframe"],
+        "checklist": [
+            {
+                "id": "624c920d-de9d-4a54-abd7-82dc796ea7a1",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "1c9d4c31-fd6c-4e45-a407-e0f175c3177b",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "725348f2-2993-4c70-90b9-ad5ad314454d",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T15:00:00+07:00"
+            },
+            {
+                "id": "ac3ef80d-f8f1-40c3-b40c-c159fb702545",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T15:12:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T15:00:00+07:00",
+        "updatedAt": "2026-12-29T15:12:00+07:00"
+    },
+    {
+        "id": "f4563db1-e1be-4863-917d-55b04a74d899",
+        "projectId": "d53cca87-6540-45bd-ba67-5473fa47de71",
+        "code": "KR-04",
+        "title": "Bangun komponen antarmuka responsif",
+        "description": "Mengimplementasikan komponen halaman yang responsif sesuai rancangan.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-07",
+        "labels": ["Frontend"],
+        "checklist": [
+            {
+                "id": "5fb2beb0-6ec9-4c99-82dd-791cbb61a703",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "4c29faff-c5c8-4e16-bb50-4636028bc21f",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [
+            {
+                "id": "5bb69307-f498-4a06-995a-8ba1c4c2f418",
+                "name": "referensi-tampilan.jpg",
+                "kind": "image",
+                "size": 1258291,
+                "url": null
+            }
+        ],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "34addf3d-7fed-4399-811c-9d8c0cfaad1b",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T17:00:00+07:00"
+            },
+            {
+                "id": "8b5fd07f-661c-4002-a0e8-26a2b5c770ed",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T15:12:00+07:00"
+            },
+            {
+                "id": "d03e9d49-9b9c-474e-993a-660da7b599d8",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "menambahkan lampiran",
+                "createdAt": "2026-12-29T15:12:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T17:00:00+07:00",
+        "updatedAt": "2026-12-29T15:12:00+07:00"
+    },
+    {
+        "id": "22155611-1009-495b-8d5d-22dd9fe507ff",
+        "projectId": "d53cca87-6540-45bd-ba67-5473fa47de71",
+        "code": "KR-05",
+        "title": "Integrasikan formulir dan data dinamis",
+        "description": "Menghubungkan formulir, daftar konten, dan data dinamis pada halaman.",
+        "status": "In Progress",
+        "priority": "Rendah",
+        "dueDate": "2027-01-09",
+        "labels": ["Integrasi"],
+        "checklist": [
+            {
+                "id": "172c8abf-92c1-47bc-a730-9b180ae99430",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": false
+            },
+            {
+                "id": "cd11f8f4-9f12-4408-9370-3d67fa66bef0",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": false
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "b5d9d6dd-6c6b-45c9-b4eb-6106ab8b29f7",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T19:00:00+07:00"
+            },
+            {
+                "id": "fd316b50-d94d-4983-80df-82738a5737a8",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke In Progress",
+                "createdAt": "2026-12-29T15:12:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T19:00:00+07:00",
+        "updatedAt": "2026-12-29T15:12:00+07:00"
+    },
+    {
+        "id": "2f0cd479-cde8-48ec-af9b-eeadefe5ba4c",
+        "projectId": "d53cca87-6540-45bd-ba67-5473fa47de71",
+        "code": "KR-06",
+        "title": "Uji tampilan dan perbaikan revisi",
+        "description": "Menguji tampilan lintas ukuran layar dan memperbaiki temuan revisi.",
+        "status": "Todo",
+        "priority": "Sedang",
+        "dueDate": "2027-01-11",
+        "labels": ["QA"],
+        "checklist": [
+            {
+                "id": "18dfb056-5e1b-4f59-aad9-f86550a674ee",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": false
+            },
+            {
+                "id": "d9779cc1-73e0-4787-ab4b-e95e41f54b30",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": false
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "92761d88-5dbe-4464-b9c8-27816908606c",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T21:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T21:00:00+07:00",
+        "updatedAt": "2026-12-29T15:12:00+07:00"
+    },
+    {
+        "id": "8e2373fb-12da-440d-ac91-3cfaedbf04a4",
+        "projectId": "d53cca87-6540-45bd-ba67-5473fa47de71",
+        "code": "KR-07",
+        "title": "Serahkan kode dan dokumentasi",
+        "description": "Menyerahkan kode sumber beserta dokumentasi singkat penggunaan proyek.",
+        "status": "Backlog",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-13",
+        "labels": ["Dokumentasi"],
+        "checklist": [
+            {
+                "id": "cfc81a29-28a4-4a05-9c32-d18bb8f1b354",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": false
+            },
+            {
+                "id": "6035dbce-9d65-4320-85eb-de0fc89f1549",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": false
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "896ffd11-e1ce-4a50-aa02-8bea224d8056",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T23:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T23:00:00+07:00",
+        "updatedAt": "2026-12-29T15:12:00+07:00"
+    },
+    {
+        "id": "d1184351-7ee0-41fc-9c80-796f409f7630",
+        "projectId": "81237801-2866-4078-b7ce-ae213fd5d316",
+        "code": "UX-01",
+        "title": "Kumpulkan referensi dan kebutuhan pengguna",
+        "description": "Menggali kebutuhan pengguna dan mengumpulkan referensi visual yang relevan.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2026-12-27",
+        "labels": ["Riset"],
+        "checklist": [
+            {
+                "id": "0eb7ade4-7e52-4c5e-b2e5-622bac45c34c",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "434c26bc-b556-47a3-a7ab-41a9a97b419d",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "70d85177-a293-4e4b-81f5-a865bd935664",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-27T14:00:00+07:00"
+            },
+            {
+                "id": "50cae490-8c82-416e-850c-de10defd4f2b",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T18:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-27T14:00:00+07:00",
+        "updatedAt": "2026-12-29T18:00:00+07:00"
+    },
+    {
+        "id": "282cca71-c26a-4840-abde-d169ace4dbaa",
+        "projectId": "81237801-2866-4078-b7ce-ae213fd5d316",
+        "code": "UX-02",
+        "title": "Susun peta alur dan arsitektur informasi",
+        "description": "Memetakan alur utama pengguna dan struktur informasi produk.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2026-12-29",
+        "labels": ["Arsitektur Informasi"],
+        "checklist": [
+            {
+                "id": "d2bd3257-db7a-441b-89f1-526f81c38550",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "067421be-7a8f-4cc6-8d71-24546dc44635",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [
+            {
+                "id": "b0894565-408a-47c9-bc0e-ccd98d7c800f",
+                "name": "redesain-ui-ux-portfolio-brief.pdf",
+                "kind": "pdf",
+                "size": 245760,
+                "url": null
+            }
+        ],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "c7ab29e7-c35d-47ce-8942-0f1fd4e7ac21",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-27T16:00:00+07:00"
+            },
+            {
+                "id": "a1e501f5-9133-402e-aaf2-28c5b0fc4fb3",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T18:00:00+07:00"
+            },
+            {
+                "id": "be0551a7-cd0b-4da3-b880-baa3124de35e",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "menambahkan lampiran",
+                "createdAt": "2026-12-29T18:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-27T16:00:00+07:00",
+        "updatedAt": "2026-12-29T18:00:00+07:00"
+    },
+    {
+        "id": "794a4527-b262-4d40-8ec2-a52eb78df91e",
+        "projectId": "81237801-2866-4078-b7ce-ae213fd5d316",
+        "code": "UX-03",
+        "title": "Buat wireframe low-fidelity",
+        "description": "Menyusun wireframe awal untuk validasi tata letak dan prioritas konten.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2026-12-31",
+        "labels": ["Wireframe"],
+        "checklist": [
+            {
+                "id": "e0926c12-f702-445f-8a8f-d6d5b046b686",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "d2c22d24-bb3c-4603-b386-493e32798847",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "83374ad3-0167-43fe-8b38-b617c06ada1c",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-27T18:00:00+07:00"
+            },
+            {
+                "id": "75a4097e-2fde-466f-8ca0-09c790f6de04",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T18:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-27T18:00:00+07:00",
+        "updatedAt": "2026-12-29T18:00:00+07:00"
+    },
+    {
+        "id": "eb09c2db-640b-41d0-be40-1a0ecebdddbd",
+        "projectId": "81237801-2866-4078-b7ce-ae213fd5d316",
+        "code": "UX-04",
+        "title": "Desain antarmuka high-fidelity",
+        "description": "Menyusun tampilan akhir dengan tipografi, warna, dan komponen yang konsisten.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-02",
+        "labels": ["UI Design"],
+        "checklist": [
+            {
+                "id": "e6650062-6c0e-436b-b816-70bc786a127b",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "6cd20996-b9c6-460c-8873-c7f8fddb21c7",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "dc1f1b8f-7a74-4e1a-ac89-1cfe0048ccfe",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-27T20:00:00+07:00"
+            },
+            {
+                "id": "38162457-2b86-4a57-a820-6ffc273269fc",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T18:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-27T20:00:00+07:00",
+        "updatedAt": "2026-12-29T18:00:00+07:00"
+    },
+    {
+        "id": "38b9d975-be7e-40eb-ba8f-6c99c3552429",
+        "projectId": "81237801-2866-4078-b7ce-ae213fd5d316",
+        "code": "UX-05",
+        "title": "Susun prototipe interaktif",
+        "description": "Membuat prototipe interaktif untuk menguji alur utama pengguna.",
+        "status": "Done",
+        "priority": "Rendah",
+        "dueDate": "2027-01-04",
+        "labels": ["Prototyping"],
+        "checklist": [
+            {
+                "id": "bf55cb05-815f-40f1-85be-9160a2227806",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "eee52783-e708-472c-9194-56f9dd217485",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": 1,
+        "revisionResolved": true,
+        "activities": [
+            {
+                "id": "f7bac598-6bc6-451c-a1e1-5177ecb0ee9c",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-27T22:00:00+07:00"
+            },
+            {
+                "id": "f4ec3de4-78cd-44ff-8ef5-4c3f074f60b7",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T18:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-27T22:00:00+07:00",
+        "updatedAt": "2026-12-29T18:00:00+07:00"
+    },
+    {
+        "id": "130d0029-5d7f-462b-9c0c-59f8c2b7f012",
+        "projectId": "81237801-2866-4078-b7ce-ae213fd5d316",
+        "code": "UX-06",
+        "title": "Uji kegunaan dan revisi desain",
+        "description": "Melakukan uji kegunaan dan memperbaiki temuan pada desain.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-06",
+        "labels": ["Usability Test"],
+        "checklist": [
+            {
+                "id": "264bc05c-e532-4a3b-a7d3-1b50ab2841bc",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "a73cc615-0a80-458e-a829-7faab567c119",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "5a7be912-96af-4bf6-b786-1f31d608dda6",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T00:00:00+07:00"
+            },
+            {
+                "id": "483f2363-e226-4fd7-85a7-c5f699a3b8bd",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T18:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T00:00:00+07:00",
+        "updatedAt": "2026-12-29T18:00:00+07:00"
+    },
+    {
+        "id": "ecaf02d1-1741-4497-96ec-366c9b85d766",
+        "projectId": "81237801-2866-4078-b7ce-ae213fd5d316",
+        "code": "UX-07",
+        "title": "Serahkan file desain dan panduan komponen",
+        "description": "Merapikan file desain akhir beserta panduan komponen untuk pengembang.",
+        "status": "In Progress",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-08",
+        "labels": ["Handoff"],
+        "checklist": [
+            {
+                "id": "3fa227c2-c07b-4acf-b9b0-e30af58198b9",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": false
+            },
+            {
+                "id": "7b235877-29ba-499b-9bfd-cc27913a6ee3",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": false
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "1b08586d-3d09-400d-af6e-27bdd2deea5d",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T02:00:00+07:00"
+            },
+            {
+                "id": "b2e439a1-29b3-4423-8f2f-a4750ce870eb",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke In Progress",
+                "createdAt": "2026-12-29T18:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T02:00:00+07:00",
+        "updatedAt": "2026-12-29T18:00:00+07:00"
+    },
+    {
+        "id": "45363fee-fc44-49d1-9812-7595fa9ed4e0",
+        "projectId": "35db408d-759b-4ffe-a3f6-ceea847b5d86",
+        "code": "AD-01",
+        "title": "Bersihkan dan validasi data penjualan",
+        "description": "Memeriksa kualitas data, menangani duplikasi, dan memvalidasi format kolom.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2026-12-21",
+        "labels": ["Data Cleaning"],
+        "checklist": [
+            {
+                "id": "322e86c2-1029-4776-a9da-04dc103bf91e",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "62f01018-e185-4f59-9b90-59b5f1926d1d",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "17fc1d18-765b-435d-8e96-931188dd1f52",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-29T12:00:00+07:00"
+            },
+            {
+                "id": "961a89df-6bae-4355-926d-e3ac2684518c",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T19:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-29T12:00:00+07:00",
+        "updatedAt": "2026-12-29T19:00:00+07:00"
+    },
+    {
+        "id": "a0734c87-7312-405b-b5ff-496c7b2b73b9",
+        "projectId": "35db408d-759b-4ffe-a3f6-ceea847b5d86",
+        "code": "AD-02",
+        "title": "Gabungkan data dari semua sumber",
+        "description": "Menggabungkan data penjualan dari beberapa sumber menjadi satu tabel kerja.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2026-12-23",
+        "labels": ["Integrasi Data"],
+        "checklist": [
+            {
+                "id": "de0e93c0-7ac1-4d13-a96d-b6577b180e4b",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "978ec753-b42e-433b-9d77-029f79a7ff29",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "f30f6332-e6ea-4374-bf1c-4daae090e37f",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-29T14:00:00+07:00"
+            },
+            {
+                "id": "4d3c0266-8a12-4214-b47b-df53df9fd2e5",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T19:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-29T14:00:00+07:00",
+        "updatedAt": "2026-12-29T19:00:00+07:00"
+    },
+    {
+        "id": "dded0776-94f2-43dd-ad9c-f54445ee4006",
+        "projectId": "35db408d-759b-4ffe-a3f6-ceea847b5d86",
+        "code": "AD-03",
+        "title": "Hitung metrik utama penjualan",
+        "description": "Menghitung metrik utama seperti omzet, jumlah transaksi, dan pertumbuhan.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2026-12-25",
+        "labels": ["Metrik"],
+        "checklist": [
+            {
+                "id": "9b8c582d-4dea-445b-92aa-ccc586f03f26",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "9739f2dc-3640-4632-b809-d6f8bc99a3cc",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "ddb81890-904a-4b5f-b323-6840d616dbdb",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-29T16:00:00+07:00"
+            },
+            {
+                "id": "1b8b2bde-d863-4306-a6b8-0ff023a826a7",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T19:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-29T16:00:00+07:00",
+        "updatedAt": "2026-12-29T19:00:00+07:00"
+    },
+    {
+        "id": "cf2457b0-d230-4d0c-b353-ab66a175e3f2",
+        "projectId": "35db408d-759b-4ffe-a3f6-ceea847b5d86",
+        "code": "AD-04",
+        "title": "Buat visualisasi tren dan kategori",
+        "description": "Membuat visualisasi tren waktu dan kontribusi tiap kategori produk.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2026-12-27",
+        "labels": ["Visualisasi"],
+        "checklist": [
+            {
+                "id": "f5cf37d1-3c85-4e79-b9f2-759a6f54da65",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "84c7ab61-8575-431b-83d6-ca2437bee7ad",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "9129a467-d16a-4529-b71b-5446ae7c6a96",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-29T18:00:00+07:00"
+            },
+            {
+                "id": "c1d24dd7-fc5b-4756-8beb-5b348048b093",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T19:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-29T18:00:00+07:00",
+        "updatedAt": "2026-12-29T19:00:00+07:00"
+    },
+    {
+        "id": "c2f8247b-aee1-4f9e-bbc5-90b983ea93a8",
+        "projectId": "35db408d-759b-4ffe-a3f6-ceea847b5d86",
+        "code": "AD-05",
+        "title": "Susun ringkasan temuan",
+        "description": "Menuliskan temuan utama dan rekomendasi berdasarkan hasil analisis.",
+        "status": "Done",
+        "priority": "Rendah",
+        "dueDate": "2026-12-29",
+        "labels": ["Analisis"],
+        "checklist": [
+            {
+                "id": "ef51072c-2dc9-4320-89f9-61b57f598b4c",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "a2dbf751-ff8c-4bdb-8268-7f7ae825d59d",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": 1,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "19d36ee3-4bd5-4139-a126-e1f0c09724e3",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-29T20:00:00+07:00"
+            },
+            {
+                "id": "750ea45e-ee78-44ea-9629-0e4bc5ab4f42",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T19:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-29T20:00:00+07:00",
+        "updatedAt": "2026-12-29T19:00:00+07:00"
+    },
+    {
+        "id": "b4cee155-4d1f-4810-84af-905912104d2a",
+        "projectId": "35db408d-759b-4ffe-a3f6-ceea847b5d86",
+        "code": "AD-06",
+        "title": "Tinjau ulang dan revisi laporan",
+        "description": "Memeriksa kembali angka, kesimpulan, dan tampilan laporan akhir.",
+        "status": "In Progress",
+        "priority": "Sedang",
+        "dueDate": "2026-12-31",
+        "labels": ["Review"],
+        "checklist": [
+            {
+                "id": "d9df3c99-1d3d-4d8c-b68c-25f4791ea6f4",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": false
+            },
+            {
+                "id": "d7e9b0d5-31cc-4faa-9531-75f651d2feda",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": false
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "dd20d5c7-2530-49d7-8a17-885f31e9e468",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-29T22:00:00+07:00"
+            },
+            {
+                "id": "9270369c-8735-4143-a1fb-b728c434bbf3",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke In Progress",
+                "createdAt": "2026-12-29T19:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-29T22:00:00+07:00",
+        "updatedAt": "2026-12-29T19:00:00+07:00"
+    },
+    {
+        "id": "a88c07d8-6a20-49b7-b78d-b9c515cc8b2a",
+        "projectId": "35db408d-759b-4ffe-a3f6-ceea847b5d86",
+        "code": "AD-07",
+        "title": "Serahkan dasbor dan laporan akhir",
+        "description": "Menyerahkan berkas dasbor beserta laporan analisis final.",
+        "status": "Todo",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-02",
+        "labels": ["Laporan"],
+        "checklist": [
+            {
+                "id": "3026eb58-b974-4d2b-8504-97eef1196831",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": false
+            },
+            {
+                "id": "ecdda18e-96ed-42b6-b4fd-2606f50e6b4f",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": false
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "9b9f1c43-d50b-43af-9e3d-20d6b8751422",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-30T00:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-30T00:00:00+07:00",
+        "updatedAt": "2026-12-29T19:00:00+07:00"
+    },
+    {
+        "id": "f94c2e9f-841f-4585-831f-a62adf8e7668",
+        "projectId": "e9a848f9-15ba-48a3-8866-e431a8438515",
+        "code": "LP-01",
+        "title": "Finalisasi kebutuhan dan struktur halaman",
+        "description": "Menyepakati ruang lingkup, struktur halaman, dan kriteria selesai proyek.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-18",
+        "labels": ["Discovery"],
+        "checklist": [
+            {
+                "id": "4681f989-bff2-430b-bc2b-11940551fa38",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "37c82ccf-b2f8-4fc9-8617-c2ea88ff07c0",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "4697a2b1-8a56-4d39-b6cf-0e13f68a08dc",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-20T10:00:00+07:00"
+            },
+            {
+                "id": "180ac37a-48fe-41e8-a51d-a78bbd4ef51d",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T20:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-20T10:00:00+07:00",
+        "updatedAt": "2026-12-29T20:00:00+07:00"
+    },
+    {
+        "id": "15123d0d-dd18-4df0-9f49-3d44742b857d",
+        "projectId": "e9a848f9-15ba-48a3-8866-e431a8438515",
+        "code": "LP-02",
+        "title": "Rancang wireframe dan alur navigasi",
+        "description": "Menyusun wireframe serta alur navigasi utama berdasarkan brief proyek.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-20",
+        "labels": ["Riset", "Konten"],
+        "checklist": [
+            {
+                "id": "6acfea15-32f0-4978-8354-260b710971ab",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "f231b0c6-e806-45ce-be82-101155e5afcd",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [
+            {
+                "id": "076302d2-793a-43f6-a7ac-ac48538608fa",
+                "name": "landing-page-produk-kopi-brief.pdf",
+                "kind": "pdf",
+                "size": 245760,
+                "url": null
+            }
+        ],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "11b65dd2-8f40-49b7-b43e-a059c716df2d",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-20T12:00:00+07:00"
+            },
+            {
+                "id": "a9d6849f-9632-4f81-9f8f-801f554fb707",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T20:00:00+07:00"
+            },
+            {
+                "id": "0c25e49f-13dd-4393-8dea-5ff91a150ce4",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "menambahkan lampiran",
+                "createdAt": "2026-12-29T20:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-20T12:00:00+07:00",
+        "updatedAt": "2026-12-29T20:00:00+07:00"
+    },
+    {
+        "id": "ce0aa0ca-4b66-4010-b307-a4d903327cfb",
+        "projectId": "e9a848f9-15ba-48a3-8866-e431a8438515",
+        "code": "LP-03",
+        "title": "Siapkan aset visual dan konten",
+        "description": "Mengumpulkan aset gambar, teks, dan referensi visual yang dibutuhkan.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-22",
+        "labels": ["UI/UX", "Wireframe"],
+        "checklist": [
+            {
+                "id": "4f2fb3b3-feae-4b6c-87ee-f311aa1640db",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "2d5cc513-8055-4c0d-80c6-b16cd627f2f7",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "6f139039-2091-492c-a268-37b9801076d3",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-20T14:00:00+07:00"
+            },
+            {
+                "id": "247aae2f-18f0-4991-8ee8-062aba9dcfa4",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T20:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-20T14:00:00+07:00",
+        "updatedAt": "2026-12-29T20:00:00+07:00"
+    },
+    {
+        "id": "8d7b017a-4b43-4948-8dd2-2d1a7a3e2af7",
+        "projectId": "e9a848f9-15ba-48a3-8866-e431a8438515",
+        "code": "LP-04",
+        "title": "Bangun komponen antarmuka responsif",
+        "description": "Mengimplementasikan komponen halaman yang responsif sesuai rancangan.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-24",
+        "labels": ["Frontend"],
+        "checklist": [
+            {
+                "id": "7644cc32-58c8-498b-a457-7cb4cd891101",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "23595c14-c6e1-4e38-8995-37396e6dcdfd",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "9514ceeb-93f4-4b55-bcf2-dc03ed4139de",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-20T16:00:00+07:00"
+            },
+            {
+                "id": "fe47838c-8c21-4148-9d84-5388887cd83d",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T20:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-20T16:00:00+07:00",
+        "updatedAt": "2026-12-29T20:00:00+07:00"
+    },
+    {
+        "id": "d6719ef3-a250-43e0-8546-4e3f3a222778",
+        "projectId": "e9a848f9-15ba-48a3-8866-e431a8438515",
+        "code": "LP-05",
+        "title": "Integrasikan formulir dan data dinamis",
+        "description": "Menghubungkan formulir, daftar konten, dan data dinamis pada halaman.",
+        "status": "Done",
+        "priority": "Rendah",
+        "dueDate": "2027-01-26",
+        "labels": ["Integrasi"],
+        "checklist": [
+            {
+                "id": "57010677-f74c-4ce8-841f-a05db358ace9",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "a2735d0c-066c-4340-8fa3-e070ef93534b",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "7481b8b2-d95d-4f7a-8e63-90b6f26082bd",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-20T18:00:00+07:00"
+            },
+            {
+                "id": "ff5c2aba-0e5d-4a49-8b3f-07ae9709e74b",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T20:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-20T18:00:00+07:00",
+        "updatedAt": "2026-12-29T20:00:00+07:00"
+    },
+    {
+        "id": "f831c8eb-5391-4fe9-8897-79db692f37bf",
+        "projectId": "e9a848f9-15ba-48a3-8866-e431a8438515",
+        "code": "LP-06",
+        "title": "Uji tampilan dan perbaikan revisi",
+        "description": "Menguji tampilan lintas ukuran layar dan memperbaiki temuan revisi.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-28",
+        "labels": ["QA"],
+        "checklist": [
+            {
+                "id": "8f9c32c7-97d0-4968-8570-bb7aa253c683",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "dd3893b7-a5ed-4056-aea4-44618217ddd2",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "8614f9fe-e1ac-4c42-abd7-284d9fd511f6",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-20T20:00:00+07:00"
+            },
+            {
+                "id": "2b4f6966-90e0-400e-8a83-bcc176d855f2",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T20:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-20T20:00:00+07:00",
+        "updatedAt": "2026-12-29T20:00:00+07:00"
+    },
+    {
+        "id": "ab8646de-18ad-48e0-9a6f-6f4426e5af1d",
+        "projectId": "e9a848f9-15ba-48a3-8866-e431a8438515",
+        "code": "LP-07",
+        "title": "Serahkan kode dan dokumentasi",
+        "description": "Menyerahkan kode sumber beserta dokumentasi singkat penggunaan proyek.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-30",
+        "labels": ["Dokumentasi"],
+        "checklist": [
+            {
+                "id": "9019629b-8ebb-4944-954f-309f86e2f5ef",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "a2130c13-71e9-4cc2-a064-e8e695515ebe",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "67dded3c-047b-4f9a-8f9e-5433e87ccb13",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-20T22:00:00+07:00"
+            },
+            {
+                "id": "192eba31-c3c8-4d43-877e-727db010b0ec",
+                "actorId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T20:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-20T22:00:00+07:00",
+        "updatedAt": "2026-12-29T20:00:00+07:00"
+    },
+    {
+        "id": "13520a81-0bf8-4596-8155-d9e28a8feb21",
+        "projectId": "13de75df-2e3f-4a09-9621-ffb4727c2908",
+        "code": "IG-01",
+        "title": "Tentukan tema dan kalender konten",
+        "description": "Menetapkan tema konten dan jadwal unggah sesuai tujuan kampanye.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2026-12-31",
+        "labels": ["Strategi"],
+        "checklist": [
+            {
+                "id": "6383df68-8f4e-47e9-ad89-fe4bab7ff3eb",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "c6c83ad8-06c7-4317-a46d-e9f48bb8117f",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "a8ebee04-3709-4369-9a52-02f238fc79aa",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-18T09:00:00+07:00"
+            },
+            {
+                "id": "55b582a8-4360-41a8-a715-a53049bc0f73",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T21:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-18T09:00:00+07:00",
+        "updatedAt": "2026-12-29T21:00:00+07:00"
+    },
+    {
+        "id": "0561f733-8fd1-453e-8a7e-cf545c2f0b54",
+        "projectId": "13de75df-2e3f-4a09-9621-ffb4727c2908",
+        "code": "IG-02",
+        "title": "Riset referensi visual dan copy",
+        "description": "Mengumpulkan referensi visual serta gaya penulisan yang sesuai audiens.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-02",
+        "labels": ["Riset"],
+        "checklist": [
+            {
+                "id": "07399b25-0eb6-4033-8a28-a8227e90fe91",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "c96977aa-b5b1-4928-8a9c-dbd1c550e9d7",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "008592b1-f8ad-463c-a99f-27bdeab6c095",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-18T11:00:00+07:00"
+            },
+            {
+                "id": "f3d4d96d-4bdb-4cc6-bc32-03aebe1e2b38",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T21:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-18T11:00:00+07:00",
+        "updatedAt": "2026-12-29T21:00:00+07:00"
+    },
+    {
+        "id": "532035cc-0e79-44b3-8e70-dffc6afa1c46",
+        "projectId": "13de75df-2e3f-4a09-9621-ffb4727c2908",
+        "code": "IG-03",
+        "title": "Tulis draf konten dan caption",
+        "description": "Menyusun draf konten dan caption yang profesional untuk setiap unggahan.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-04",
+        "labels": ["Copywriting"],
+        "checklist": [
+            {
+                "id": "4300bf54-ba15-4f4e-b8e7-d880bffdb3d8",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "c07fbc8f-ec4e-4f17-9636-cd2cb67ee146",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "a40cccb4-9646-425f-b10d-6f9a4be8bd63",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-18T13:00:00+07:00"
+            },
+            {
+                "id": "54cde0ad-734a-414f-af0c-73c83d14fa40",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T21:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-18T13:00:00+07:00",
+        "updatedAt": "2026-12-29T21:00:00+07:00"
+    },
+    {
+        "id": "6b8ee3aa-8c02-462f-b6db-fcaa8bb4970c",
+        "projectId": "13de75df-2e3f-4a09-9621-ffb4727c2908",
+        "code": "IG-04",
+        "title": "Desain aset visual feed",
+        "description": "Membuat aset visual dengan komposisi dan warna yang konsisten.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-06",
+        "labels": ["Desain"],
+        "checklist": [
+            {
+                "id": "ef3a4e47-8f18-40c1-bf70-43c755108b86",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "2f985e91-be49-48c3-81c8-3f36218ad5d4",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "ff24526c-34cb-443f-927d-bcdb9d73a336",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-18T15:00:00+07:00"
+            },
+            {
+                "id": "9e44f068-e551-4f72-9e27-4f1aa07ffdb7",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T21:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-18T15:00:00+07:00",
+        "updatedAt": "2026-12-29T21:00:00+07:00"
+    },
+    {
+        "id": "58e5874f-b88f-45d8-ad8a-4586d465e979",
+        "projectId": "13de75df-2e3f-4a09-9621-ffb4727c2908",
+        "code": "IG-05",
+        "title": "Uji tata letak dan keterbacaan",
+        "description": "Memeriksa keterbacaan teks dan tata letak aset pada berbagai ukuran.",
+        "status": "Done",
+        "priority": "Rendah",
+        "dueDate": "2027-01-08",
+        "labels": ["Review"],
+        "checklist": [
+            {
+                "id": "b8f10c00-29f4-4f50-b103-a8b2d9c1cd25",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "d03d49d4-6cd0-413b-95cb-b456ab4e2e4e",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "bac35baa-dbb1-487c-863b-41a73c1118bc",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-18T17:00:00+07:00"
+            },
+            {
+                "id": "0a59da59-51fc-456d-819c-7ad963813ff7",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T21:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-18T17:00:00+07:00",
+        "updatedAt": "2026-12-29T21:00:00+07:00"
+    },
+    {
+        "id": "d89e5a06-bf06-46c3-ad79-9648228bb432",
+        "projectId": "13de75df-2e3f-4a09-9621-ffb4727c2908",
+        "code": "IG-06",
+        "title": "Revisi konten berdasarkan masukan",
+        "description": "Memperbaiki konten berdasarkan masukan klien dan hasil pemeriksaan.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-10",
+        "labels": ["Revisi"],
+        "checklist": [
+            {
+                "id": "fb99a95d-7934-4161-8a3e-a56fad082f45",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "6a62d55f-36b9-4ccb-b27b-b47f585ce941",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "17791f02-a5e1-4aa8-a692-ed77750429be",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-18T19:00:00+07:00"
+            },
+            {
+                "id": "d8ef262b-8f23-483e-a96a-f1bac276e9f6",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T21:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-18T19:00:00+07:00",
+        "updatedAt": "2026-12-29T21:00:00+07:00"
+    },
+    {
+        "id": "c8092bd2-55c3-4130-8e44-595e9679e1a7",
+        "projectId": "13de75df-2e3f-4a09-9621-ffb4727c2908",
+        "code": "IG-07",
+        "title": "Serahkan aset dan jadwal unggah",
+        "description": "Menyerahkan aset final beserta jadwal dan catatan unggah.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-12",
+        "labels": ["Serah Terima"],
+        "checklist": [
+            {
+                "id": "9bbd12ec-319a-4854-beb4-908467f783dd",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "2fc85380-9a9e-4e01-84ff-0d33459ff6c5",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "3ce5de65-bad3-4f87-afc5-dfc30390b53e",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-18T21:00:00+07:00"
+            },
+            {
+                "id": "4211d9d2-5942-4631-a157-f410dd460f95",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T21:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-18T21:00:00+07:00",
+        "updatedAt": "2026-12-29T21:00:00+07:00"
+    },
+    {
+        "id": "19bd80eb-3082-4bd8-b652-aecc54123857",
+        "projectId": "08a98dd5-8c3b-4230-87af-f92afefa9ce5",
+        "code": "CP-01",
+        "title": "Kumpulkan referensi dan kebutuhan pengguna",
+        "description": "Menggali kebutuhan pengguna dan mengumpulkan referensi visual yang relevan.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2026-12-23",
+        "labels": ["Riset"],
+        "checklist": [
+            {
+                "id": "1eb1b5dd-601f-4282-af79-40f7f8fbe1da",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "69b4340e-dc19-4236-9f70-447d9ec5dbe5",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "e17d51e4-ac25-40cb-9cdc-5cc25ae4833a",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-27T16:00:00+07:00"
+            },
+            {
+                "id": "b8e0570a-813d-400a-9243-a09e70b61f86",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T22:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-27T16:00:00+07:00",
+        "updatedAt": "2026-12-29T22:00:00+07:00"
+    },
+    {
+        "id": "9559a5db-8140-4045-8fc8-8978a3f0d1d1",
+        "projectId": "08a98dd5-8c3b-4230-87af-f92afefa9ce5",
+        "code": "CP-02",
+        "title": "Susun peta alur dan arsitektur informasi",
+        "description": "Memetakan alur utama pengguna dan struktur informasi produk.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2026-12-25",
+        "labels": ["Arsitektur Informasi"],
+        "checklist": [
+            {
+                "id": "b57474ba-1998-4b79-bab7-3d5b44935dea",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "c0c890f8-999b-4f99-8790-73971af77c05",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "203f0a21-58eb-4d76-a7a6-6cbe6a7aaa65",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-27T18:00:00+07:00"
+            },
+            {
+                "id": "e71d529a-5c9d-4092-87b8-ea08460446d1",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T22:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-27T18:00:00+07:00",
+        "updatedAt": "2026-12-29T22:00:00+07:00"
+    },
+    {
+        "id": "dcd67abc-ab90-4b73-9147-ba30243845d1",
+        "projectId": "08a98dd5-8c3b-4230-87af-f92afefa9ce5",
+        "code": "CP-03",
+        "title": "Buat wireframe low-fidelity",
+        "description": "Menyusun wireframe awal untuk validasi tata letak dan prioritas konten.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2026-12-27",
+        "labels": ["Wireframe"],
+        "checklist": [
+            {
+                "id": "8d036721-8d76-4781-918e-5cc2a0a8cf89",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "93bc7c61-c3e7-4f45-b0f0-c5e77f3deb7c",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "7c359c69-287f-4cc8-a27e-35d7bc4862e7",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-27T20:00:00+07:00"
+            },
+            {
+                "id": "ac99d7cc-d141-4c48-b9d4-03f1f527f400",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T22:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-27T20:00:00+07:00",
+        "updatedAt": "2026-12-29T22:00:00+07:00"
+    },
+    {
+        "id": "e0332026-8730-4ada-a216-84d96d2d29a3",
+        "projectId": "08a98dd5-8c3b-4230-87af-f92afefa9ce5",
+        "code": "CP-04",
+        "title": "Desain antarmuka high-fidelity",
+        "description": "Menyusun tampilan akhir dengan tipografi, warna, dan komponen yang konsisten.",
+        "status": "In Progress",
+        "priority": "Sedang",
+        "dueDate": "2026-12-29",
+        "labels": ["UI Design"],
+        "checklist": [
+            {
+                "id": "a7c1c3e3-c2ab-42e3-a529-464729c92002",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": false
+            },
+            {
+                "id": "0cdf4cf2-d6c7-4691-930c-a99f441d9a47",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": false
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "98af080c-0492-49b4-acb5-a4ba2001e70b",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-27T22:00:00+07:00"
+            },
+            {
+                "id": "742bc975-2ea0-4276-ae15-7d9581d55278",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke In Progress",
+                "createdAt": "2026-12-29T22:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-27T22:00:00+07:00",
+        "updatedAt": "2026-12-29T22:00:00+07:00"
+    },
+    {
+        "id": "a5a3fa5c-d569-4567-a4cc-3c7a63f3d159",
+        "projectId": "08a98dd5-8c3b-4230-87af-f92afefa9ce5",
+        "code": "CP-05",
+        "title": "Susun prototipe interaktif",
+        "description": "Membuat prototipe interaktif untuk menguji alur utama pengguna.",
+        "status": "Todo",
+        "priority": "Rendah",
+        "dueDate": "2026-12-31",
+        "labels": ["Prototyping"],
+        "checklist": [
+            {
+                "id": "cd3c0cbc-e3d4-486a-86b2-43aa4caae540",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": false
+            },
+            {
+                "id": "1b8836c0-95a4-4247-a486-9ee25ae00d96",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": false
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "e78c65ef-5b63-47f3-bf79-b953110e5279",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T00:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T00:00:00+07:00",
+        "updatedAt": "2026-12-29T22:00:00+07:00"
+    },
+    {
+        "id": "e750f3a2-0641-47dc-b02a-514a186ebcb8",
+        "projectId": "08a98dd5-8c3b-4230-87af-f92afefa9ce5",
+        "code": "CP-06",
+        "title": "Uji kegunaan dan revisi desain",
+        "description": "Melakukan uji kegunaan dan memperbaiki temuan pada desain.",
+        "status": "Backlog",
+        "priority": "Sedang",
+        "dueDate": "2027-01-02",
+        "labels": ["Usability Test"],
+        "checklist": [
+            {
+                "id": "db253309-2ed0-4a89-b463-343eee30f32a",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": false
+            },
+            {
+                "id": "d58bb2b3-b4ca-46ad-bfcc-30c77e447c00",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": false
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "c76382f9-0376-4c99-bde3-eb35e458c3ab",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T02:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T02:00:00+07:00",
+        "updatedAt": "2026-12-29T22:00:00+07:00"
+    },
+    {
+        "id": "7e0ddd12-6243-4f16-9505-00e5214e5f48",
+        "projectId": "08a98dd5-8c3b-4230-87af-f92afefa9ce5",
+        "code": "CP-07",
+        "title": "Serahkan file desain dan panduan komponen",
+        "description": "Merapikan file desain akhir beserta panduan komponen untuk pengembang.",
+        "status": "In Progress",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-04",
+        "labels": ["Handoff"],
+        "checklist": [
+            {
+                "id": "ceb93c57-ffe3-4ec7-b046-87e0e9c14447",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": false
+            },
+            {
+                "id": "52f6451a-f716-488e-9c70-1c0687faac2d",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": false
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "5a475a15-b033-4596-afb4-04ac8d95c5c8",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-28T04:00:00+07:00"
+            },
+            {
+                "id": "a55bd2d3-f363-4f8d-8a40-f756a25c5bfb",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke In Progress",
+                "createdAt": "2026-12-29T22:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-28T04:00:00+07:00",
+        "updatedAt": "2026-12-29T22:00:00+07:00"
+    },
+    {
+        "id": "bc183b6b-4f02-4c5f-9836-0be391a2c8a8",
+        "projectId": "f7de756e-3e54-4005-af1d-b73a0064c259",
+        "code": "KB-01",
+        "title": "Finalisasi kebutuhan dan struktur halaman",
+        "description": "Menyepakati ruang lingkup, struktur halaman, dan kriteria selesai proyek.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2026-12-28",
+        "labels": ["Discovery"],
+        "checklist": [
+            {
+                "id": "15367782-3863-4f8f-b110-501242fec523",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "24e546f6-03e0-46e8-b4d4-de583818549d",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "37cd7638-180a-436d-8f73-e97b126509df",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-21T10:00:00+07:00"
+            },
+            {
+                "id": "f613690b-18f0-49aa-b3bf-dd44fadd6c48",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T14:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-21T10:00:00+07:00",
+        "updatedAt": "2026-12-29T14:00:00+07:00"
+    },
+    {
+        "id": "7ced22fd-2aec-4a2e-8258-c1fd79acf8c6",
+        "projectId": "f7de756e-3e54-4005-af1d-b73a0064c259",
+        "code": "KB-02",
+        "title": "Rancang wireframe dan alur navigasi",
+        "description": "Menyusun wireframe serta alur navigasi utama berdasarkan brief proyek.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2026-12-30",
+        "labels": ["Riset", "Konten"],
+        "checklist": [
+            {
+                "id": "4f8c4da7-40dc-4f00-a41f-159f4b09db55",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "916bd661-271c-462d-9dd0-9db7d2dfd11d",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "2de9d0a1-8839-4711-9716-adbd74f8c71e",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-21T12:00:00+07:00"
+            },
+            {
+                "id": "fc453366-0d74-4195-8682-451146365988",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T14:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-21T12:00:00+07:00",
+        "updatedAt": "2026-12-29T14:00:00+07:00"
+    },
+    {
+        "id": "d2b6eb8c-9c20-4f8f-8dfb-dd176ad27699",
+        "projectId": "f7de756e-3e54-4005-af1d-b73a0064c259",
+        "code": "KB-03",
+        "title": "Siapkan aset visual dan konten",
+        "description": "Mengumpulkan aset gambar, teks, dan referensi visual yang dibutuhkan.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-01",
+        "labels": ["UI/UX", "Wireframe"],
+        "checklist": [
+            {
+                "id": "8c55c111-425c-421d-a42f-902956b853a9",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "3a08222e-7160-48f4-8cbd-1b62f3292018",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "c17c3fac-95b7-4160-9f8d-ae1a81475030",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-21T14:00:00+07:00"
+            },
+            {
+                "id": "25a16bac-4a7d-47c2-b368-ed68cfd7c11d",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T14:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-21T14:00:00+07:00",
+        "updatedAt": "2026-12-29T14:00:00+07:00"
+    },
+    {
+        "id": "6676c399-a886-4f9e-bdb9-3873f547b1f3",
+        "projectId": "f7de756e-3e54-4005-af1d-b73a0064c259",
+        "code": "KB-04",
+        "title": "Bangun komponen antarmuka responsif",
+        "description": "Mengimplementasikan komponen halaman yang responsif sesuai rancangan.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-03",
+        "labels": ["Frontend"],
+        "checklist": [
+            {
+                "id": "b16f4275-d04c-4cc4-9cba-0a97f77bdb80",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "45c52a00-2c2e-4ed6-ac9f-1ffe4264d25a",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "e338d79b-e506-4a69-8a8a-0f36084c74ef",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-21T16:00:00+07:00"
+            },
+            {
+                "id": "5fd57728-a31a-45f5-a78d-88d62022c9a6",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T14:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-21T16:00:00+07:00",
+        "updatedAt": "2026-12-29T14:00:00+07:00"
+    },
+    {
+        "id": "c20a6ce6-4d55-4c23-8b4a-ed54adcff1e9",
+        "projectId": "f7de756e-3e54-4005-af1d-b73a0064c259",
+        "code": "KB-05",
+        "title": "Integrasikan formulir dan data dinamis",
+        "description": "Menghubungkan formulir, daftar konten, dan data dinamis pada halaman.",
+        "status": "Done",
+        "priority": "Rendah",
+        "dueDate": "2027-01-05",
+        "labels": ["Integrasi"],
+        "checklist": [
+            {
+                "id": "47ac9fb6-6702-4ea2-857d-17c725bd6c31",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "4701ef16-173b-4ddb-8e06-d7dab35f068a",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "revisionNumber": 1,
+        "revisionResolved": true,
+        "activities": [
+            {
+                "id": "d649de4e-5448-44fd-8d81-3971dfd185e9",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-21T18:00:00+07:00"
+            },
+            {
+                "id": "8625e84e-5e98-4bbc-bcb2-30b2c49a2c09",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T14:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-21T18:00:00+07:00",
+        "updatedAt": "2026-12-29T14:00:00+07:00"
+    },
+    {
+        "id": "11932054-1dad-4479-8749-a3c49911a45a",
+        "projectId": "f7de756e-3e54-4005-af1d-b73a0064c259",
+        "code": "KB-06",
+        "title": "Uji tampilan dan perbaikan revisi",
+        "description": "Menguji tampilan lintas ukuran layar dan memperbaiki temuan revisi.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-07",
+        "labels": ["QA"],
+        "checklist": [
+            {
+                "id": "84ef709c-fd0e-42df-b902-a67014d13ebc",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "4176ca25-a54a-4c25-9bea-e40d87e54fd8",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "07623a3b-d3ff-4cdb-bbfe-e72a85cb1059",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-21T20:00:00+07:00"
+            },
+            {
+                "id": "5c20ef17-5800-4a2c-9c57-3bbc4cd4f4cf",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T14:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-21T20:00:00+07:00",
+        "updatedAt": "2026-12-29T14:00:00+07:00"
+    },
+    {
+        "id": "9acdbbf2-d26b-43e6-a05b-f900794a120e",
+        "projectId": "f7de756e-3e54-4005-af1d-b73a0064c259",
+        "code": "KB-07",
+        "title": "Serahkan kode dan dokumentasi",
+        "description": "Menyerahkan kode sumber beserta dokumentasi singkat penggunaan proyek.",
+        "status": "In Progress",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-09",
+        "labels": ["Dokumentasi"],
+        "checklist": [
+            {
+                "id": "e4ca9c56-2b24-46a5-a6e8-63e54b811592",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": false
+            },
+            {
+                "id": "9d1c1a90-12ee-402c-8b71-f78b294f585a",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": false
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "e36d32a0-3230-4715-b3fa-b8afd030283e",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-21T22:00:00+07:00"
+            },
+            {
+                "id": "918c440c-ce8a-4961-8875-c8b2a67160e9",
+                "actorId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+                "action": "memindahkan ke In Progress",
+                "createdAt": "2026-12-29T14:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-21T22:00:00+07:00",
+        "updatedAt": "2026-12-29T14:00:00+07:00"
+    },
+    {
+        "id": "814ae24e-5368-4bed-b876-c28584d1f213",
+        "projectId": "e0e216ff-c5f6-46aa-9e27-a2d2c3d87905",
+        "code": "DK-01",
+        "title": "Kumpulkan referensi dan kebutuhan pengguna",
+        "description": "Menggali kebutuhan pengguna dan mengumpulkan referensi visual yang relevan.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-16",
+        "labels": ["Riset"],
+        "checklist": [
+            {
+                "id": "36e5cb19-dbb8-4132-bb12-a8c663dcb041",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "d914aec9-2ea4-42c4-af98-8c68c269501a",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "3ba3b0ac-dc24-44a3-87d4-6f4d01f16e1d",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-22T09:00:00+07:00"
+            },
+            {
+                "id": "1079e12d-01ed-4f5d-983c-9a57a50ec2b5",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T13:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-22T09:00:00+07:00",
+        "updatedAt": "2026-12-29T13:00:00+07:00"
+    },
+    {
+        "id": "60f4aefe-eab5-4a01-9dea-b497c411166c",
+        "projectId": "e0e216ff-c5f6-46aa-9e27-a2d2c3d87905",
+        "code": "DK-02",
+        "title": "Susun peta alur dan arsitektur informasi",
+        "description": "Memetakan alur utama pengguna dan struktur informasi produk.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-18",
+        "labels": ["Arsitektur Informasi"],
+        "checklist": [
+            {
+                "id": "c6f94bdc-5889-4c77-ad58-bda9d54e756e",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "a0480e37-35a5-4ea5-886b-c7de9933dd3d",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "b1969339-5c2d-4719-b34b-66ea66ca8b0d",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-22T11:00:00+07:00"
+            },
+            {
+                "id": "b3e547d5-10dc-4c57-a462-adb4f4f5db67",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T13:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-22T11:00:00+07:00",
+        "updatedAt": "2026-12-29T13:00:00+07:00"
+    },
+    {
+        "id": "5e2381fa-b8c2-4850-81ba-96199297963e",
+        "projectId": "e0e216ff-c5f6-46aa-9e27-a2d2c3d87905",
+        "code": "DK-03",
+        "title": "Buat wireframe low-fidelity",
+        "description": "Menyusun wireframe awal untuk validasi tata letak dan prioritas konten.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-20",
+        "labels": ["Wireframe"],
+        "checklist": [
+            {
+                "id": "5c4fa918-6c82-4ccd-b124-4d583356f350",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "4831119c-0184-42fd-873e-2a207c346385",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "883484ba-df73-43b2-bb6e-c2737c1f248a",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-22T13:00:00+07:00"
+            },
+            {
+                "id": "6158700c-4b5f-42c1-a531-bf4e2608b435",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T13:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-22T13:00:00+07:00",
+        "updatedAt": "2026-12-29T13:00:00+07:00"
+    },
+    {
+        "id": "08dc8548-3b72-4c16-ab1f-057e11b9c90a",
+        "projectId": "e0e216ff-c5f6-46aa-9e27-a2d2c3d87905",
+        "code": "DK-04",
+        "title": "Desain antarmuka high-fidelity",
+        "description": "Menyusun tampilan akhir dengan tipografi, warna, dan komponen yang konsisten.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-22",
+        "labels": ["UI Design"],
+        "checklist": [
+            {
+                "id": "923f3bf7-7e49-47f0-ad1f-abc1a9052917",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "8e6afc6c-d2e0-4d27-8652-6d871477c77b",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "e82db53a-1c76-4446-afbf-bb4206e1487f",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-22T15:00:00+07:00"
+            },
+            {
+                "id": "afc0795e-c69b-4316-95c7-0813d65262dd",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T13:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-22T15:00:00+07:00",
+        "updatedAt": "2026-12-29T13:00:00+07:00"
+    },
+    {
+        "id": "b423ad45-9511-4057-97c2-cd6882e57c54",
+        "projectId": "e0e216ff-c5f6-46aa-9e27-a2d2c3d87905",
+        "code": "DK-05",
+        "title": "Susun prototipe interaktif",
+        "description": "Membuat prototipe interaktif untuk menguji alur utama pengguna.",
+        "status": "Done",
+        "priority": "Rendah",
+        "dueDate": "2027-01-24",
+        "labels": ["Prototyping"],
+        "checklist": [
+            {
+                "id": "ba8e9ac4-7198-48b5-9bd0-397580059d82",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "e8cea3cb-8d68-478c-bac6-5884409fd828",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "5c92b280-09ba-4252-939d-25f34bbf4e03",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-22T17:00:00+07:00"
+            },
+            {
+                "id": "5949cf37-9ad2-48f2-a789-b090df831a9b",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T13:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-22T17:00:00+07:00",
+        "updatedAt": "2026-12-29T13:00:00+07:00"
+    },
+    {
+        "id": "fff17798-a12c-45d6-b101-5b14f339f77b",
+        "projectId": "e0e216ff-c5f6-46aa-9e27-a2d2c3d87905",
+        "code": "DK-06",
+        "title": "Uji kegunaan dan revisi desain",
+        "description": "Melakukan uji kegunaan dan memperbaiki temuan pada desain.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-26",
+        "labels": ["Usability Test"],
+        "checklist": [
+            {
+                "id": "a82bc196-32e2-4b83-a4c7-32ee00be28cc",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "66ff725a-0efb-4201-aff3-591485e59c35",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "56058f65-3ad9-4774-94a1-b00074b29063",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-22T19:00:00+07:00"
+            },
+            {
+                "id": "65206d6c-32d3-4883-a15a-6bece288e597",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T13:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-22T19:00:00+07:00",
+        "updatedAt": "2026-12-29T13:00:00+07:00"
+    },
+    {
+        "id": "45f5b0a6-c260-49c6-8d04-9dddc455a916",
+        "projectId": "e0e216ff-c5f6-46aa-9e27-a2d2c3d87905",
+        "code": "DK-07",
+        "title": "Serahkan file desain dan panduan komponen",
+        "description": "Merapikan file desain akhir beserta panduan komponen untuk pengembang.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-28",
+        "labels": ["Handoff"],
+        "checklist": [
+            {
+                "id": "965450cf-0d22-4dcc-9e72-b2fe7cfafb8f",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "2dbb708d-d488-4692-bf1d-31b5663ab077",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "0163e56f-2294-4970-a9d4-9def26007418",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-22T21:00:00+07:00"
+            },
+            {
+                "id": "657ae533-4e89-4f46-b326-38e5c6e41f69",
+                "actorId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T13:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-22T21:00:00+07:00",
+        "updatedAt": "2026-12-29T13:00:00+07:00"
+    },
+    {
+        "id": "8f07411a-84f7-4f1d-9705-87f6f98ced9c",
+        "projectId": "4c53f1c1-90c0-4fff-afb1-35af5771d8b2",
+        "code": "PS-01",
+        "title": "Tentukan tema dan kalender konten",
+        "description": "Menetapkan tema konten dan jadwal unggah sesuai tujuan kampanye.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-03",
+        "labels": ["Strategi"],
+        "checklist": [
+            {
+                "id": "04a1d0ac-4ebc-4e56-bf22-1a6d27a0522c",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "3f358ecf-b5eb-4dd1-8358-b3329a1e4c09",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "23b62612-5195-4d80-a6ba-7593609c5675",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-19T08:00:00+07:00"
+            },
+            {
+                "id": "aba6ef68-7bf7-4575-bfc6-920a53147b2e",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T12:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-19T08:00:00+07:00",
+        "updatedAt": "2026-12-29T12:00:00+07:00"
+    },
+    {
+        "id": "950669cd-d865-4e72-8182-13c980215027",
+        "projectId": "4c53f1c1-90c0-4fff-afb1-35af5771d8b2",
+        "code": "PS-02",
+        "title": "Riset referensi visual dan copy",
+        "description": "Mengumpulkan referensi visual serta gaya penulisan yang sesuai audiens.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-05",
+        "labels": ["Riset"],
+        "checklist": [
+            {
+                "id": "9cc1fb61-5aa1-4ef4-a5b4-1dbafa755908",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "51770a01-42ec-4b49-87a1-484ebe19f28a",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "92446ec9-3a31-4736-91b9-b272a32bfd89",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-19T10:00:00+07:00"
+            },
+            {
+                "id": "a977673a-7d91-45a3-922a-80c409d9470a",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T12:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-19T10:00:00+07:00",
+        "updatedAt": "2026-12-29T12:00:00+07:00"
+    },
+    {
+        "id": "5189d6ff-4d9e-4441-ae4c-95d933b2fc7d",
+        "projectId": "4c53f1c1-90c0-4fff-afb1-35af5771d8b2",
+        "code": "PS-03",
+        "title": "Tulis draf konten dan caption",
+        "description": "Menyusun draf konten dan caption yang profesional untuk setiap unggahan.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-07",
+        "labels": ["Copywriting"],
+        "checklist": [
+            {
+                "id": "92b14286-03bc-4ed5-b562-99247a29cedc",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "f5b1d637-3209-48f7-8a2b-0fc7250bf87f",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "2e9694f6-bcea-4840-98e5-aeb3302bf1de",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-19T12:00:00+07:00"
+            },
+            {
+                "id": "ff95481d-1b13-4aad-93c8-d3ad873f8076",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T12:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-19T12:00:00+07:00",
+        "updatedAt": "2026-12-29T12:00:00+07:00"
+    },
+    {
+        "id": "4c0cfd4e-251e-4c5f-9f50-a09a81db7fa6",
+        "projectId": "4c53f1c1-90c0-4fff-afb1-35af5771d8b2",
+        "code": "PS-04",
+        "title": "Desain aset visual feed",
+        "description": "Membuat aset visual dengan komposisi dan warna yang konsisten.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-09",
+        "labels": ["Desain"],
+        "checklist": [
+            {
+                "id": "edee7509-dcc0-42dc-b141-22e89889f447",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "925ebe47-a969-4c00-b2ae-369e97826702",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "5db23269-e31d-4499-9ed9-1db822c531a4",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-19T14:00:00+07:00"
+            },
+            {
+                "id": "526c7d4d-7ae4-4fa8-a0ec-16a569d5a54c",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T12:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-19T14:00:00+07:00",
+        "updatedAt": "2026-12-29T12:00:00+07:00"
+    },
+    {
+        "id": "ba678f1d-32f8-46eb-8c36-2ea61ff2de0f",
+        "projectId": "4c53f1c1-90c0-4fff-afb1-35af5771d8b2",
+        "code": "PS-05",
+        "title": "Uji tata letak dan keterbacaan",
+        "description": "Memeriksa keterbacaan teks dan tata letak aset pada berbagai ukuran.",
+        "status": "Done",
+        "priority": "Rendah",
+        "dueDate": "2027-01-11",
+        "labels": ["Review"],
+        "checklist": [
+            {
+                "id": "d951bea3-eb13-43b9-a9a0-7a973f0bd414",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "ee15b948-dbac-4dc1-9095-dc538b5d9f29",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "1336f2d2-ab65-4c1e-a3d3-b780f15c6153",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-19T16:00:00+07:00"
+            },
+            {
+                "id": "3474dfae-af5f-475b-a1d3-2685621fe019",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T12:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-19T16:00:00+07:00",
+        "updatedAt": "2026-12-29T12:00:00+07:00"
+    },
+    {
+        "id": "d4a1b886-ba4f-4eca-835e-4a45f450941b",
+        "projectId": "4c53f1c1-90c0-4fff-afb1-35af5771d8b2",
+        "code": "PS-06",
+        "title": "Revisi konten berdasarkan masukan",
+        "description": "Memperbaiki konten berdasarkan masukan klien dan hasil pemeriksaan.",
+        "status": "Done",
+        "priority": "Sedang",
+        "dueDate": "2027-01-13",
+        "labels": ["Revisi"],
+        "checklist": [
+            {
+                "id": "17dc14f4-ea84-4ab4-bd62-dd3faa0f8bb8",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "5cebf408-3ce6-42be-826d-1ce834bab6c5",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "80db0d02-4e81-489c-a3e3-455919004d03",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-19T18:00:00+07:00"
+            },
+            {
+                "id": "3413681b-5d8c-4778-a51b-4e4039d4fd50",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T12:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-19T18:00:00+07:00",
+        "updatedAt": "2026-12-29T12:00:00+07:00"
+    },
+    {
+        "id": "e3a53d1a-9385-4f30-9081-6edb4e300c53",
+        "projectId": "4c53f1c1-90c0-4fff-afb1-35af5771d8b2",
+        "code": "PS-07",
+        "title": "Serahkan aset dan jadwal unggah",
+        "description": "Menyerahkan aset final beserta jadwal dan catatan unggah.",
+        "status": "Done",
+        "priority": "Tinggi",
+        "dueDate": "2027-01-15",
+        "labels": ["Serah Terima"],
+        "checklist": [
+            {
+                "id": "6aabe717-0eef-4deb-b95d-a0a6b3419c1c",
+                "text": "Periksa kesesuaian dengan brief proyek",
+                "done": true
+            },
+            {
+                "id": "370ffb26-ff8b-4c8c-b239-5fe1d4b4a8c8",
+                "text": "Konfirmasi hasil ke pemberi tugas",
+                "done": true
+            }
+        ],
+        "attachments": [],
+        "assigneeId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "revisionNumber": null,
+        "revisionResolved": false,
+        "activities": [
+            {
+                "id": "314b6575-457a-4ec5-bfa3-f975dbaeaf79",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "membuat tugas",
+                "createdAt": "2026-12-19T20:00:00+07:00"
+            },
+            {
+                "id": "f8a6da46-2202-448d-b2bc-c88bd6f4dc71",
+                "actorId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+                "action": "memindahkan ke Done",
+                "createdAt": "2026-12-29T12:00:00+07:00"
+            }
+        ],
+        "createdAt": "2026-12-19T20:00:00+07:00",
+        "updatedAt": "2026-12-29T12:00:00+07:00"
+    }
+]
