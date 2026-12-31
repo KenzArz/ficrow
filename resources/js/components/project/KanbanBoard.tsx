@@ -1,7 +1,5 @@
 import {
     ChevronDown,
-    Circle,
-    CircleCheck,
     Expand,
     Eye,
     FolderCheck,
@@ -10,9 +8,11 @@ import {
     Shrink,
 } from 'lucide-react';
 import { useState } from 'react';
-import type { ReactNode } from 'react';
+import type { DragEvent, ReactNode } from 'react';
 import { AddTaskDialog } from '@/components/project/AddTaskDialog';
+import { TaskStatusIcon } from '@/components/project/TaskStatusIcon';
 import { DropdownMenu } from '@/components/ui/DropdownMenu';
+import { cn } from '@/lib/utils';
 import {
     getPaymentSummary,
     getTasksByStatus,
@@ -61,44 +61,6 @@ const sortLabels: Record<TaskSort, string> = {
 const sortOptions: TaskSort[] = ['revisi', 'tenggat', 'prioritas'];
 
 function ColumnIcon({ id }: { id: BoardColumnId }) {
-    if (id === 'Backlog') {
-        return (
-            <span
-                aria-hidden="true"
-                className="size-3.5 shrink-0 rounded-pill bg-neutral-400"
-            />
-        );
-    }
-
-    if (id === 'Todo') {
-        return (
-            <Circle
-                aria-hidden="true"
-                className="size-4 shrink-0 text-text-secondary"
-                strokeWidth={1.75}
-            />
-        );
-    }
-
-    if (id === 'In Progress') {
-        return (
-            <span
-                aria-hidden="true"
-                className="size-3.5 shrink-0 rounded-pill bg-base-turquoise"
-            />
-        );
-    }
-
-    if (id === 'Done') {
-        return (
-            <CircleCheck
-                aria-hidden="true"
-                className="size-4 shrink-0 text-semantic-success-base"
-                strokeWidth={2}
-            />
-        );
-    }
-
     if (id === 'Preview') {
         return (
             <Eye
@@ -109,13 +71,17 @@ function ColumnIcon({ id }: { id: BoardColumnId }) {
         );
     }
 
-    return (
-        <FolderCheck
-            aria-hidden="true"
-            className="size-4 shrink-0 text-text-primary"
-            strokeWidth={1.75}
-        />
-    );
+    if (id === 'Final') {
+        return (
+            <FolderCheck
+                aria-hidden="true"
+                className="size-4 shrink-0 text-text-primary"
+                strokeWidth={1.75}
+            />
+        );
+    }
+
+    return <TaskStatusIcon status={id} />;
 }
 
 type KanbanColumnProps = {
@@ -125,6 +91,10 @@ type KanbanColumnProps = {
     hasContent: boolean;
     onToggle: () => void;
     onAdd?: () => void;
+    isDragOver?: boolean;
+    onDragOverColumn?: (event: DragEvent<HTMLElement>) => void;
+    onDragLeaveColumn?: (event: DragEvent<HTMLElement>) => void;
+    onDropColumn?: (event: DragEvent<HTMLElement>) => void;
     children: ReactNode;
 };
 
@@ -135,6 +105,10 @@ function KanbanColumn({
     hasContent,
     onToggle,
     onAdd,
+    isDragOver = false,
+    onDragOverColumn,
+    onDragLeaveColumn,
+    onDropColumn,
     children,
 }: KanbanColumnProps) {
     const label = columnLabels[id];
@@ -157,7 +131,7 @@ function KanbanColumn({
                 <span className="text-caption text-text-secondary">
                     {count}
                 </span>
-                <span className="mt-auto inline-flex size-6 items-center justify-center rounded-pill text-text-secondary">
+                <span className="inline-flex size-6 items-center justify-center rounded-pill text-text-secondary">
                     <Expand
                         aria-hidden="true"
                         className="size-3.5"
@@ -171,7 +145,13 @@ function KanbanColumn({
     return (
         <section
             aria-label={`Kolom ${label}`}
-            className="flex h-full w-[300px] shrink-0 flex-col overflow-hidden rounded-card border border-border-default bg-surface-elevated"
+            onDragOver={onDragOverColumn}
+            onDragLeave={onDragLeaveColumn}
+            onDrop={onDropColumn}
+            className={cn(
+                'flex h-full w-[300px] shrink-0 flex-col overflow-hidden rounded-card border border-border-default bg-surface-elevated',
+                isDragOver && 'border-base-turquoise',
+            )}
         >
             <header className="flex shrink-0 items-center gap-2 border-b border-border-default py-3 pr-3 pl-4">
                 <ColumnIcon id={id} />
@@ -181,28 +161,40 @@ function KanbanColumn({
                 <span className="text-caption text-text-secondary">
                     {count}
                 </span>
-                <button
-                    type="button"
-                    aria-expanded="true"
-                    aria-label={`Lipat kolom ${label}`}
-                    onClick={onToggle}
-                    className="ml-auto inline-flex size-6 shrink-0 items-center justify-center rounded-pill text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
-                >
-                    <Shrink
-                        aria-hidden="true"
-                        className="size-3.5"
-                        strokeWidth={1.75}
-                    />
-                </button>
+                <div className="ml-auto flex shrink-0 items-center gap-1">
+                    <button
+                        type="button"
+                        aria-expanded="true"
+                        aria-label={`Lipat kolom ${label}`}
+                        onClick={onToggle}
+                        className="inline-flex size-6 shrink-0 items-center justify-center rounded-pill text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
+                    >
+                        <Shrink
+                            aria-hidden="true"
+                            className="size-3.5"
+                            strokeWidth={1.75}
+                        />
+                    </button>
+                    {onAdd && (
+                        <button
+                            type="button"
+                            aria-label={`Tambah tugas di kolom ${label}`}
+                            onClick={onAdd}
+                            className="inline-flex size-6 shrink-0 items-center justify-center rounded-pill text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
+                        >
+                            <Plus
+                                aria-hidden="true"
+                                className="size-4"
+                                strokeWidth={1.75}
+                            />
+                        </button>
+                    )}
+                </div>
             </header>
 
             <div className="flex min-h-0 flex-1 [scrollbar-gutter:stable] flex-col overflow-y-auto p-3 pr-1 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-pill [&::-webkit-scrollbar-thumb]:bg-neutral-500 [&::-webkit-scrollbar-track]:bg-transparent">
-                {hasContent ? (
+                {hasContent && (
                     <div className="flex flex-col gap-3">{children}</div>
-                ) : (
-                    <p className="px-4 pt-8 text-center text-caption text-text-secondary">
-                        Tidak ada kartu di kolom ini.
-                    </p>
                 )}
                 {onAdd && (
                     <button
@@ -232,6 +224,9 @@ type KanbanBoardProps = {
     worker: AppUser | null;
     coverImageUrl: string;
     canEdit: boolean;
+    selectedTaskId: string | null;
+    onSelectTask: (taskId: string) => void;
+    onMoveTask: (taskId: string, status: TaskStatus) => Promise<void>;
     onCreateTask: (input: {
         title: string;
         description: string;
@@ -254,6 +249,9 @@ export function KanbanBoard({
     worker,
     coverImageUrl,
     canEdit,
+    selectedTaskId,
+    onSelectTask,
+    onMoveTask,
     onCreateTask,
     onViewPreview,
     onOpenFinal,
@@ -264,6 +262,10 @@ export function KanbanBoard({
         Partial<Record<BoardColumnId, boolean>>
     >({});
     const [addTaskStatus, setAddTaskStatus] = useState<TaskStatus | null>(null);
+    const [draggingTaskId, setDraggingTaskId] = useState<string | null>(null);
+    const [dragOverColumn, setDragOverColumn] = useState<BoardColumnId | null>(
+        null,
+    );
 
     const sortedTasks = sortKanbanTasks(tasks, sortBy);
     const tasksByColumn: Record<TaskStatus, KanbanTask[]> = {
@@ -335,6 +337,8 @@ export function KanbanBoard({
                     {boardColumnOrder.map((columnId) => {
                         let content: ReactNode = null;
                         let hasContent = false;
+                        const isTaskColumn =
+                            columnId !== 'Preview' && columnId !== 'Final';
 
                         if (columnId === 'Preview') {
                             hasContent = previewDeliverables.length > 0;
@@ -369,6 +373,26 @@ export function KanbanBoard({
                                         usersById.get(task.assigneeId) ?? null
                                     }
                                     canEdit={canEdit}
+                                    isSelected={selectedTaskId === task.id}
+                                    onSelect={() => onSelectTask(task.id)}
+                                    draggable={canEdit}
+                                    onDragStart={(event) => {
+                                        if (!canEdit) {
+                                            return;
+                                        }
+
+                                        event.dataTransfer.setData(
+                                            'text/plain',
+                                            task.id,
+                                        );
+                                        event.dataTransfer.effectAllowed =
+                                            'move';
+                                        setDraggingTaskId(task.id);
+                                    }}
+                                    onDragEnd={() => {
+                                        setDraggingTaskId(null);
+                                        setDragOverColumn(null);
+                                    }}
                                 />
                             ));
                         }
@@ -384,10 +408,61 @@ export function KanbanBoard({
                                 hasContent={hasContent}
                                 onToggle={() => toggleColumn(columnId)}
                                 onAdd={
-                                    canEdit &&
-                                    columnId !== 'Preview' &&
-                                    columnId !== 'Final'
+                                    canEdit && isTaskColumn
                                         ? () => setAddTaskStatus(columnId)
+                                        : undefined
+                                }
+                                isDragOver={dragOverColumn === columnId}
+                                onDragOverColumn={
+                                    canEdit && isTaskColumn
+                                        ? (event) => {
+                                              event.preventDefault();
+                                              event.dataTransfer.dropEffect =
+                                                  'move';
+                                              setDragOverColumn(columnId);
+                                          }
+                                        : undefined
+                                }
+                                onDragLeaveColumn={
+                                    canEdit && isTaskColumn
+                                        ? (event) => {
+                                              const next = event.relatedTarget;
+
+                                              if (
+                                                  next instanceof Node &&
+                                                  event.currentTarget.contains(
+                                                      next,
+                                                  )
+                                              ) {
+                                                  return;
+                                              }
+
+                                              setDragOverColumn((current) =>
+                                                  current === columnId
+                                                      ? null
+                                                      : current,
+                                              );
+                                          }
+                                        : undefined
+                                }
+                                onDropColumn={
+                                    canEdit && isTaskColumn
+                                        ? (event) => {
+                                              event.preventDefault();
+                                              const taskId =
+                                                  event.dataTransfer.getData(
+                                                      'text/plain',
+                                                  ) || draggingTaskId;
+                                              setDragOverColumn(null);
+                                              setDraggingTaskId(null);
+
+                                              if (taskId) {
+                                                  void onMoveTask(
+                                                      taskId,
+                                                      columnId,
+                                                  );
+                                              }
+                                          }
                                         : undefined
                                 }
                             >
