@@ -9,6 +9,7 @@
         "status": "Berjalan",
         "deadline": "2027-01-13",
         "progress": 4,
+        "taskTotal": 7,
         "coverImageUrl": "https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=800&h=420&q=80",
         "createdAt": "2026-12-28T11:00:00+07:00",
         "updatedAt": "2026-12-29T15:12:00+07:00"
@@ -23,6 +24,7 @@
         "status": "Negosiasi",
         "deadline": "2027-02-10",
         "progress": null,
+        "taskTotal": null,
         "coverImageUrl": "https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=800&h=420&q=80",
         "createdAt": "2026-12-29T09:00:00+07:00",
         "updatedAt": "2026-12-29T16:00:00+07:00"
@@ -37,6 +39,7 @@
         "status": "Menunggu DP",
         "deadline": "2027-01-25",
         "progress": null,
+        "taskTotal": null,
         "coverImageUrl": "https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=800&h=420&q=80",
         "createdAt": "2026-12-29T10:00:00+07:00",
         "updatedAt": "2026-12-29T17:00:00+07:00"
@@ -51,6 +54,7 @@
         "status": "Menunggu Review",
         "deadline": "2027-01-08",
         "progress": 6,
+        "taskTotal": 7,
         "coverImageUrl": "https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=800&h=420&q=80",
         "createdAt": "2026-12-27T14:00:00+07:00",
         "updatedAt": "2026-12-29T18:00:00+07:00"
@@ -65,6 +69,7 @@
         "status": "Revisi",
         "deadline": "2027-01-02",
         "progress": 5,
+        "taskTotal": 7,
         "coverImageUrl": "https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=800&h=420&q=80",
         "createdAt": "2026-12-29T12:00:00+07:00",
         "updatedAt": "2026-12-29T19:00:00+07:00"
@@ -79,6 +84,7 @@
         "status": "Menunggu Pelunasan",
         "deadline": "2027-01-30",
         "progress": 7,
+        "taskTotal": 7,
         "coverImageUrl": "https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=800&h=420&q=80",
         "createdAt": "2026-12-20T10:00:00+07:00",
         "updatedAt": "2026-12-29T20:00:00+07:00"
@@ -93,6 +99,7 @@
         "status": "Selesai",
         "deadline": "2027-01-12",
         "progress": 7,
+        "taskTotal": 7,
         "coverImageUrl": "https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=800&h=420&q=80",
         "createdAt": "2026-12-18T09:00:00+07:00",
         "updatedAt": "2026-12-29T21:00:00+07:00"
@@ -107,6 +114,7 @@
         "status": "Berjalan",
         "deadline": "2027-01-04",
         "progress": 3,
+        "taskTotal": 7,
         "coverImageUrl": "https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=800&h=420&q=80",
         "createdAt": "2026-12-27T16:00:00+07:00",
         "updatedAt": "2026-12-29T22:00:00+07:00"
@@ -121,6 +129,7 @@
         "status": "Menunggu Review",
         "deadline": "2027-01-09",
         "progress": 6,
+        "taskTotal": 7,
         "coverImageUrl": "https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=800&h=420&q=80",
         "createdAt": "2026-12-21T10:00:00+07:00",
         "updatedAt": "2026-12-29T14:00:00+07:00"
@@ -135,6 +144,7 @@
         "status": "Menunggu Pelunasan",
         "deadline": "2027-01-28",
         "progress": 7,
+        "taskTotal": 7,
         "coverImageUrl": "https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=800&h=420&q=80",
         "createdAt": "2026-12-22T09:00:00+07:00",
         "updatedAt": "2026-12-29T13:00:00+07:00"
@@ -149,6 +159,7 @@
         "status": "Selesai",
         "deadline": "2027-01-15",
         "progress": 7,
+        "taskTotal": 7,
         "coverImageUrl": "https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=800&h=420&q=80",
         "createdAt": "2026-12-19T08:00:00+07:00",
         "updatedAt": "2026-12-29T12:00:00+07:00"

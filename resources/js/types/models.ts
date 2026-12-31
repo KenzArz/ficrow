@@ -97,6 +97,7 @@ export type Project = {
     status: ProjectStatus;
     deadline: string;
     progress: number | null;
+    taskTotal: number | null;
     coverImageUrl: string;
     createdAt: string;
     updatedAt: string;
@@ -148,4 +149,85 @@ export type Contract = {
     additionalRevisionFee: number;
     otherTerms: string;
     createdAt: string;
+};
+
+export type TaskStatus = 'Backlog' | 'Todo' | 'In Progress' | 'Done';
+
+export type TaskPriority = 'Rendah' | 'Sedang' | 'Tinggi';
+
+export type TaskChecklistItem = {
+    id: string;
+    text: string;
+    done: boolean;
+};
+
+export type TaskAttachmentKind = 'image' | 'pdf' | 'archive';
+
+export type TaskAttachment = {
+    id: string;
+    name: string;
+    kind: TaskAttachmentKind;
+    size: number;
+    url: string | null;
+};
+
+export type TaskActivity = {
+    id: string;
+    actorId: string;
+    action: string;
+    createdAt: string;
+};
+
+export type KanbanTask = {
+    id: string;
+    projectId: string;
+    code: string;
+    title: string;
+    description: string;
+    status: TaskStatus;
+    priority: TaskPriority;
+    dueDate: string | null;
+    labels: string[];
+    checklist: TaskChecklistItem[];
+    attachments: TaskAttachment[];
+    assigneeId: string;
+    revisionNumber: number | null;
+    revisionResolved: boolean;
+    activities: TaskActivity[];
+    createdAt: string;
+    updatedAt: string;
+};
+
+export type PreviewStatus = 'Menunggu Review' | 'Disetujui';
+
+export type PreviewDeliverable = {
+    id: string;
+    projectId: string;
+    kind: 'preview';
+    version: string;
+    title: string;
+    fileName: string;
+    fileUrl: string | null;
+    status: PreviewStatus;
+    createdAt: string;
+};
+
+export type FinalDeliverable = {
+    id: string;
+    projectId: string;
+    kind: 'final';
+    title: string;
+    fileName: string;
+    fileUrl: string | null;
+    createdAt: string;
+};
+
+export type Deliverable = PreviewDeliverable | FinalDeliverable;
+
+export type ProjectPayment = {
+    id: string;
+    projectId: string;
+    totalAmount: number;
+    paidAmount: number;
+    updatedAt: string;
 };

@@ -2,13 +2,22 @@ import { describe, expect, it } from 'vitest';
 import {
     acceptOffer,
     createOffer,
+    createTask,
     getBriefs,
     getCandidates,
     getContracts,
+    getDeliverablesByProjectId,
     getOffers,
+    getPaymentByProjectId,
+    getProjectById,
     getProjects,
+    getTasksByProjectId,
     getUsers,
+    moveTask,
+    payProjectFinal,
+    toggleTaskChecklistItem,
     updateBrief,
+    updateTask,
 } from './dataService';
 
 describe('dataService', () => {
@@ -133,5 +142,78 @@ describe('dataService', () => {
         expect(accepted?.offer.status).toBe('Diterima');
         expect(accepted?.room.id).toBeTruthy();
         expect(accepted?.offer.roomId).toBe(accepted?.room.id);
+    });
+
+    it('loads kanban tasks and derives project progress', async () => {
+        const projectId = 'd53cca87-6540-45bd-ba67-5473fa47de71';
+        const project = await getProjectById(projectId);
+        const tasks = await getTasksByProjectId(projectId);
+
+        expect(project?.progress).toBe(4);
+        expect(project?.taskTotal).toBe(7);
+        expect(tasks).toHaveLength(7);
+        expect(tasks.filter((task) => task.status === 'Done')).toHaveLength(4);
+
+        const unopenedProjectId = '2b67fa85-ad5d-488d-a735-dd87171fb83f';
+
+        expect(await getTasksByProjectId(unopenedProjectId)).toEqual([]);
+    });
+
+    it('creates, updates, moves, and checks off a task in memory', async () => {
+        const projectId = 'd53cca87-6540-45bd-ba67-5473fa47de71';
+        const freelancerId = 'beef7e0b-72c7-46bd-a443-3080c4f66cb0';
+        const created = await createTask({
+            projectId,
+            title: 'Tugas evaluasi tambahan',
+            description: 'Memeriksa hasil sebelum serah terima.',
+            status: 'Todo',
+            priority: 'Sedang',
+            dueDate: '2027-01-10',
+            labels: ['QA'],
+            checklist: [{ text: 'Periksa hasil akhir', done: false }],
+            assigneeId: freelancerId,
+            actorId: freelancerId,
+        });
+
+        expect(created?.code).toBe('KR-08');
+        expect(created?.checklist).toHaveLength(1);
+
+        const moved = await moveTask(created!.id, 'In Progress', freelancerId);
+
+        expect(moved?.status).toBe('In Progress');
+        expect(moved?.activities.at(-1)?.action).toBe(
+            'memindahkan ke In Progress',
+        );
+
+        const toggled = await toggleTaskChecklistItem(
+            created!.id,
+            created!.checklist[0].id,
+            true,
+        );
+
+        expect(toggled?.checklist[0].done).toBe(true);
+
+        const updated = await updateTask(created!.id, {
+            title: 'Judul tugas diperbarui',
+            priority: 'Tinggi',
+        });
+
+        expect(updated?.title).toBe('Judul tugas diperbarui');
+        expect(updated?.priority).toBe('Tinggi');
+        expect((await getProjectById(projectId))?.taskTotal).toBe(8);
+    });
+
+    it('loads deliverables and payment state and can pay final', async () => {
+        const projectId = 'e9a848f9-15ba-48a3-8866-e431a8438515';
+        const deliverables = await getDeliverablesByProjectId(projectId);
+        const payment = await getPaymentByProjectId(projectId);
+
+        expect(deliverables.some((item) => item.kind === 'preview')).toBe(true);
+        expect(deliverables.some((item) => item.kind === 'final')).toBe(true);
+        expect(payment?.paidAmount).toBeLessThan(payment!.totalAmount);
+
+        const paid = await payProjectFinal(projectId);
+
+        expect(paid?.paidAmount).toBe(paid?.totalAmount);
     });
 });
