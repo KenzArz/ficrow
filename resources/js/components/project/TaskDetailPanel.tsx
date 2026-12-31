@@ -6,11 +6,15 @@ import {
     FileArchive,
     FileText,
     Image as ImageIcon,
+    Link2,
     MessageCircle,
     PanelRightClose,
+    Plus,
     Tag,
+    X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import type { ChangeEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { DropdownMenu } from '@/components/ui/DropdownMenu';
 import { IconButton } from '@/components/ui/IconButton';
@@ -20,12 +24,14 @@ import {
     formatShortDate,
 } from '@/lib/format';
 import {
-    taskLabelPresets,
     taskPriorityOrder,
+    taskStatusOrder,
     validateTaskDueDate,
     validateTaskTitle,
 } from '@/lib/kanban';
 import { cn } from '@/lib/utils';
+import { DueDatePicker } from '@/components/project/DueDatePicker';
+import { TaskLabelPicker } from '@/components/project/TaskLabelPicker';
 import { TaskPriority } from '@/components/project/TaskPriority';
 import { TaskStatusIcon } from '@/components/project/TaskStatusIcon';
 import type {
@@ -45,6 +51,8 @@ export type TaskPatch = Partial<
         | 'dueDate'
         | 'labels'
         | 'checklist'
+        | 'links'
+        | 'attachments'
     >
 >;
 
@@ -103,45 +111,24 @@ export function TaskDetailPanel({
     const [description, setDescription] = useState(task.description);
     const [titleError, setTitleError] = useState<string | null>(null);
     const [dueDateError, setDueDateError] = useState<string | null>(null);
-    const [labelsOpen, setLabelsOpen] = useState(false);
-    const labelPickerRef = useRef<HTMLDivElement>(null);
+    const [checklist, setChecklist] = useState(task.checklist);
+    const [links, setLinks] = useState(task.links ?? []);
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         setTitle(task.title);
         setDescription(task.description);
         setTitleError(null);
         setDueDateError(null);
-        setLabelsOpen(false);
     }, [task.id, task.title, task.description]);
 
     useEffect(() => {
-        if (!labelsOpen) {
-            return;
-        }
+        setChecklist(task.checklist);
+    }, [task.id, task.checklist]);
 
-        const handlePointerDown = (event: PointerEvent) => {
-            if (
-                event.target instanceof Node &&
-                !labelPickerRef.current?.contains(event.target)
-            ) {
-                setLabelsOpen(false);
-            }
-        };
-
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                setLabelsOpen(false);
-            }
-        };
-
-        document.addEventListener('pointerdown', handlePointerDown);
-        document.addEventListener('keydown', handleKeyDown);
-
-        return () => {
-            document.removeEventListener('pointerdown', handlePointerDown);
-            document.removeEventListener('keydown', handleKeyDown);
-        };
-    }, [labelsOpen]);
+    useEffect(() => {
+        setLinks(task.links ?? []);
+    }, [task.id, task.links]);
 
     async function saveTitle(): Promise<void> {
         const error = validateTaskTitle(title);
@@ -179,23 +166,117 @@ export function TaskDetailPanel({
         await onUpdateTask(task.id, { dueDate: nextDueDate });
     }
 
-    async function toggleLabel(label: string): Promise<void> {
-        const labels = task.labels.includes(label)
-            ? task.labels.filter((item) => item !== label)
-            : [...task.labels, label];
+    function addChecklistItem(): void {
+        const next = [
+            ...checklist,
+            { id: crypto.randomUUID(), text: '', done: false },
+        ];
 
-        await onUpdateTask(task.id, { labels });
+        setChecklist(next);
+        void onUpdateTask(task.id, { checklist: next });
     }
 
-    async function toggleChecklistItem(
-        itemId: string,
-        done: boolean,
-    ): Promise<void> {
-        const checklist = task.checklist.map((item) =>
+    function updateChecklistText(id: string, text: string): void {
+        setChecklist((items) =>
+            items.map((item) => (item.id === id ? { ...item, text } : item)),
+        );
+    }
+
+    function saveChecklist(): void {
+        void onUpdateTask(task.id, { checklist });
+    }
+
+    function toggleChecklistItem(itemId: string, done: boolean): void {
+        const next = checklist.map((item) =>
             item.id === itemId ? { ...item, done } : item,
         );
 
-        await onUpdateTask(task.id, { checklist });
+        setChecklist(next);
+        void onUpdateTask(task.id, { checklist: next });
+    }
+
+    function removeChecklistItem(itemId: string): void {
+        const next = checklist.filter((item) => item.id !== itemId);
+
+        setChecklist(next);
+        void onUpdateTask(task.id, { checklist: next });
+    }
+
+    function addLink(): void {
+        const next = [
+            ...links,
+            { id: crypto.randomUUID(), title: '', url: '' },
+        ];
+
+        setLinks(next);
+        void onUpdateTask(task.id, { links: next });
+    }
+
+    function updateLink(
+        id: string,
+        patch: Partial<{ title: string; url: string }>,
+    ): void {
+        setLinks((items) =>
+            items.map((item) =>
+                item.id === id ? { ...item, ...patch } : item,
+            ),
+        );
+    }
+
+    function saveLinks(): void {
+        void onUpdateTask(task.id, { links });
+    }
+
+    function removeLink(id: string): void {
+        const next = links.filter((item) => item.id !== id);
+
+        setLinks(next);
+        void onUpdateTask(task.id, { links: next });
+    }
+
+    function handleFilesSelected(event: ChangeEvent<HTMLInputElement>): void {
+        const files = Array.from(event.target.files ?? []);
+
+        if (files.length === 0) {
+            return;
+        }
+
+        const next = [
+            ...task.attachments,
+            ...files.map((file) => {
+                const kind: TaskAttachment['kind'] = file.type.startsWith(
+                    'image/',
+                )
+                    ? 'image'
+                    : file.type === 'application/pdf' ||
+                        file.name.endsWith('.pdf')
+                      ? 'pdf'
+                      : 'archive';
+
+                return {
+                    id: crypto.randomUUID(),
+                    name: file.name,
+                    kind,
+                    size: file.size,
+                    url: kind === 'image' ? URL.createObjectURL(file) : null,
+                };
+            }),
+        ];
+
+        void onUpdateTask(task.id, { attachments: next });
+        event.target.value = '';
+    }
+
+    function removeAttachment(id: string): void {
+        const target = task.attachments.find((item) => item.id === id);
+
+        if (target?.url?.startsWith('blob:')) {
+            URL.revokeObjectURL(target.url);
+        }
+
+        void onUpdateTask(task.id, {
+            attachments: task.attachments.filter((item) => item.id !== id),
+        });
     }
 
     const activities = [...task.activities].sort((first, second) =>
@@ -213,10 +294,38 @@ export function TaskDetailPanel({
                     <span className="font-heading text-h5 font-medium text-text-primary">
                         {task.code}
                     </span>
-                    <span className="inline-flex min-w-0 items-center gap-2 text-small font-semibold text-text-primary">
-                        <TaskStatusIcon status={task.status} />
-                        <span className="truncate">{task.status}</span>
-                    </span>
+                    {canEdit ? (
+                        <DropdownMenu
+                            label="Pilih status"
+                            align="start"
+                            triggerClassName="group gap-2 rounded-sm text-small font-semibold text-text-primary hover:opacity-100 hover:text-base-turquoise focus-visible:ring-offset-surface-elevated"
+                            trigger={
+                                <>
+                                    <TaskStatusIcon status={task.status} />
+                                    <span className="truncate">
+                                        {task.status}
+                                    </span>
+                                    <ChevronDown
+                                        aria-hidden="true"
+                                        className="size-3.5 text-text-muted opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-[expanded=true]:opacity-100"
+                                        strokeWidth={1.75}
+                                    />
+                                </>
+                            }
+                            items={taskStatusOrder.map((option) => ({
+                                label: option,
+                                onSelect: () =>
+                                    void onUpdateTask(task.id, {
+                                        status: option,
+                                    }),
+                            }))}
+                        />
+                    ) : (
+                        <span className="inline-flex min-w-0 items-center gap-2 text-small font-semibold text-text-primary">
+                            <TaskStatusIcon status={task.status} />
+                            <span className="truncate">{task.status}</span>
+                        </span>
+                    )}
                 </div>
                 <IconButton
                     aria-label="Lipat panel detail tugas"
@@ -276,7 +385,7 @@ export function TaskDetailPanel({
                             <DropdownMenu
                                 label="Pilih prioritas"
                                 align="start"
-                                triggerClassName="gap-1.5 rounded-sm text-small font-medium text-text-primary hover:opacity-100 hover:text-base-turquoise focus-visible:ring-offset-surface-elevated"
+                                triggerClassName="group gap-1.5 rounded-sm text-small font-medium text-text-primary hover:opacity-100 hover:text-base-turquoise focus-visible:ring-offset-surface-elevated"
                                 trigger={
                                     <>
                                         <TaskPriority
@@ -285,7 +394,7 @@ export function TaskDetailPanel({
                                         />
                                         <ChevronDown
                                             aria-hidden="true"
-                                            className="size-3.5 text-text-muted"
+                                            className="size-3.5 text-text-muted opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-[expanded=true]:opacity-100"
                                             strokeWidth={1.75}
                                         />
                                     </>
@@ -312,33 +421,13 @@ export function TaskDetailPanel({
                         </span>
                         <div className="flex min-w-0 flex-col gap-1">
                             {canEdit ? (
-                                <label className="relative inline-flex w-fit cursor-pointer items-center gap-2 rounded-sm text-small font-medium text-text-primary focus-within:ring-2 focus-within:ring-base-turquoise focus-within:ring-offset-2 focus-within:ring-offset-surface-elevated">
-                                    <Clock
-                                        aria-hidden="true"
-                                        className="size-4 text-text-secondary"
-                                        strokeWidth={1.75}
-                                    />
-                                    {task.dueDate
-                                        ? formatShortDate(task.dueDate)
-                                        : 'Atur tenggat'}
-                                    <ChevronDown
-                                        aria-hidden="true"
-                                        className="size-3.5 text-text-muted"
-                                        strokeWidth={1.75}
-                                    />
-                                    <input
-                                        type="date"
-                                        value={task.dueDate ?? ''}
-                                        max={project.deadline}
-                                        aria-label="Tenggat tugas"
-                                        onChange={(event) =>
-                                            void handleDueDateChange(
-                                                event.target.value,
-                                            )
-                                        }
-                                        className="absolute inset-0 cursor-pointer opacity-0"
-                                    />
-                                </label>
+                                <DueDatePicker
+                                    value={task.dueDate}
+                                    maxDate={project.deadline}
+                                    onChange={(value) =>
+                                        void handleDueDateChange(value ?? '')
+                                    }
+                                />
                             ) : (
                                 <span className="inline-flex items-center gap-2 text-small font-medium text-text-primary">
                                     <Clock
@@ -363,12 +452,17 @@ export function TaskDetailPanel({
                         <span className="text-small text-text-muted">
                             Label
                         </span>
-                        <div
-                            ref={labelPickerRef}
-                            className="relative flex min-w-0 flex-wrap items-center gap-1.5"
-                        >
-                            {task.labels.length > 0 ? (
-                                task.labels.map((label) => (
+                        {canEdit ? (
+                            <TaskLabelPicker
+                                selected={task.labels}
+                                onChange={(labels) =>
+                                    void onUpdateTask(task.id, { labels })
+                                }
+                                align="start"
+                            />
+                        ) : task.labels.length > 0 ? (
+                            <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                                {task.labels.map((label) => (
                                     <span
                                         key={label}
                                         className="inline-flex h-6 items-center gap-1 rounded-sm bg-surface-page px-2 text-caption text-text-primary"
@@ -380,67 +474,13 @@ export function TaskDetailPanel({
                                         />
                                         {label}
                                     </span>
-                                ))
-                            ) : (
-                                <span className="text-small text-text-muted">
-                                    Belum ada label
-                                </span>
-                            )}
-                            {canEdit && (
-                                <button
-                                    type="button"
-                                    aria-label="Pilih label"
-                                    aria-haspopup="menu"
-                                    aria-expanded={labelsOpen}
-                                    onClick={() =>
-                                        setLabelsOpen((value) => !value)
-                                    }
-                                    className="inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-text-muted transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
-                                >
-                                    <ChevronDown
-                                        aria-hidden="true"
-                                        className="size-3.5"
-                                        strokeWidth={1.75}
-                                    />
-                                </button>
-                            )}
-                            {labelsOpen && (
-                                <div
-                                    role="menu"
-                                    aria-label="Pilih label"
-                                    className="absolute top-full left-0 z-20 mt-2 max-h-64 w-56 overflow-y-auto rounded-card border border-border-default bg-surface-elevated p-1"
-                                >
-                                    {taskLabelPresets.map((label) => {
-                                        const selected =
-                                            task.labels.includes(label);
-
-                                        return (
-                                            <button
-                                                key={label}
-                                                type="button"
-                                                role="menuitemcheckbox"
-                                                aria-checked={selected}
-                                                onClick={() =>
-                                                    void toggleLabel(label)
-                                                }
-                                                className="flex w-full items-center gap-2 rounded-sm px-2.5 py-2 text-left text-small text-text-primary transition-colors hover:bg-surface-raised focus-visible:bg-surface-raised focus-visible:outline-none"
-                                            >
-                                                <span className="inline-flex size-4 shrink-0 items-center justify-center">
-                                                    {selected && (
-                                                        <Check
-                                                            aria-hidden="true"
-                                                            className="size-3.5 text-base-turquoise"
-                                                            strokeWidth={2}
-                                                        />
-                                                    )}
-                                                </span>
-                                                {label}
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </div>
+                                ))}
+                            </div>
+                        ) : (
+                            <span className="text-small text-text-muted">
+                                Belum ada label
+                            </span>
+                        )}
                     </div>
                 </div>
 
@@ -473,138 +513,342 @@ export function TaskDetailPanel({
                     )}
                 </section>
 
-                {task.checklist.length > 0 && (
+                {(canEdit || checklist.length > 0) && (
                     <section className="mt-5">
-                        <h3 className="text-small font-semibold text-text-primary">
-                            Checklist
-                        </h3>
-                        <ul className="mt-2.5 flex flex-col gap-2.5">
-                            {task.checklist.map((item) => (
-                                <li
-                                    key={item.id}
-                                    className="flex items-start gap-2.5"
+                        <div className="flex items-center justify-between gap-2">
+                            <h3 className="text-small font-semibold text-text-primary">
+                                Checklist
+                            </h3>
+                            {canEdit && (
+                                <IconButton
+                                    aria-label="Tambah item checklist"
+                                    size="sm"
+                                    onClick={addChecklistItem}
+                                    className="text-text-secondary hover:text-text-primary"
                                 >
-                                    <button
-                                        type="button"
-                                        role="checkbox"
-                                        aria-checked={item.done}
-                                        aria-label={item.text}
-                                        disabled={!canEdit}
-                                        onClick={() =>
-                                            void toggleChecklistItem(
-                                                item.id,
-                                                !item.done,
-                                            )
-                                        }
-                                        className={cn(
-                                            'mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-sm border transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none',
-                                            item.done
-                                                ? 'border-base-turquoise bg-base-turquoise text-base-charcoal'
-                                                : 'border-border-strong bg-transparent text-transparent',
-                                            canEdit
-                                                ? 'cursor-pointer'
-                                                : 'cursor-default',
-                                        )}
+                                    <Plus
+                                        aria-hidden="true"
+                                        className="size-4"
+                                        strokeWidth={1.75}
+                                    />
+                                </IconButton>
+                            )}
+                        </div>
+                        {checklist.length > 0 && (
+                            <ul className="mt-2.5 flex flex-col gap-2.5">
+                                {checklist.map((item) => (
+                                    <li
+                                        key={item.id}
+                                        className="group flex items-start gap-2.5"
                                     >
-                                        {item.done && (
-                                            <Check
-                                                aria-hidden="true"
-                                                className="size-3"
-                                                strokeWidth={3}
+                                        <button
+                                            type="button"
+                                            role="checkbox"
+                                            aria-checked={item.done}
+                                            aria-label={
+                                                item.text || 'Item checklist'
+                                            }
+                                            disabled={!canEdit}
+                                            onClick={() =>
+                                                toggleChecklistItem(
+                                                    item.id,
+                                                    !item.done,
+                                                )
+                                            }
+                                            className={cn(
+                                                'mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-sm border transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none',
+                                                item.done
+                                                    ? 'border-base-turquoise bg-base-turquoise text-base-charcoal'
+                                                    : 'border-border-strong bg-transparent text-transparent',
+                                                canEdit
+                                                    ? 'cursor-pointer'
+                                                    : 'cursor-default',
+                                            )}
+                                        >
+                                            {item.done && (
+                                                <Check
+                                                    aria-hidden="true"
+                                                    className="size-3"
+                                                    strokeWidth={3}
+                                                />
+                                            )}
+                                        </button>
+                                        {canEdit ? (
+                                            <input
+                                                type="text"
+                                                value={item.text}
+                                                aria-label="Item checklist"
+                                                placeholder="Tulis item checklist..."
+                                                onChange={(event) =>
+                                                    updateChecklistText(
+                                                        item.id,
+                                                        event.target.value,
+                                                    )
+                                                }
+                                                onBlur={saveChecklist}
+                                                className="min-w-0 flex-1 bg-transparent text-small leading-snug text-text-primary placeholder:text-text-muted focus-visible:outline-none"
                                             />
+                                        ) : (
+                                            <span className="text-small leading-snug text-text-primary">
+                                                {item.text}
+                                            </span>
                                         )}
-                                    </button>
-                                    <span className="text-small leading-snug text-text-primary">
-                                        {item.text}
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
+                                        {canEdit && (
+                                            <IconButton
+                                                aria-label="Hapus item checklist"
+                                                size="sm"
+                                                onClick={() =>
+                                                    removeChecklistItem(item.id)
+                                                }
+                                                className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                                            >
+                                                <X
+                                                    aria-hidden="true"
+                                                    className="size-4"
+                                                />
+                                            </IconButton>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
                     </section>
                 )}
 
-                {task.attachments.length > 0 && (
+                {(canEdit || links.length > 0) && (
                     <section className="mt-5">
-                        <h3 className="text-small font-semibold text-text-primary">
-                            Lampiran
-                        </h3>
-                        <div className="mt-2.5 grid grid-cols-2 gap-3">
-                            {task.attachments.map((attachment) => {
-                                const downloadButton = (
+                        <div className="flex items-center justify-between gap-2">
+                            <h3 className="text-small font-semibold text-text-primary">
+                                Tautan
+                            </h3>
+                            {canEdit && (
+                                <IconButton
+                                    aria-label="Tambah tautan"
+                                    size="sm"
+                                    onClick={addLink}
+                                    className="text-text-secondary hover:text-text-primary"
+                                >
+                                    <Plus
+                                        aria-hidden="true"
+                                        className="size-4"
+                                        strokeWidth={1.75}
+                                    />
+                                </IconButton>
+                            )}
+                        </div>
+                        {links.length > 0 && (
+                            <div className="mt-2.5 grid grid-cols-2 gap-3">
+                                {links.map((link) =>
+                                    canEdit ? (
+                                        <div
+                                            key={link.id}
+                                            className="flex items-start gap-2.5 rounded-card border border-border-default bg-surface-raised p-3"
+                                        >
+                                            <Link2
+                                                aria-hidden="true"
+                                                className="mt-0.5 size-4 shrink-0 text-text-secondary"
+                                                strokeWidth={1.75}
+                                            />
+                                            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                                                <input
+                                                    type="text"
+                                                    value={link.title}
+                                                    aria-label="Judul tautan"
+                                                    placeholder="Judul tautan"
+                                                    onChange={(event) =>
+                                                        updateLink(link.id, {
+                                                            title: event.target
+                                                                .value,
+                                                        })
+                                                    }
+                                                    onBlur={saveLinks}
+                                                    className="w-full bg-transparent text-small font-medium text-text-primary placeholder:text-text-muted focus-visible:outline-none"
+                                                />
+                                                <input
+                                                    type="text"
+                                                    value={link.url}
+                                                    aria-label="URL tautan"
+                                                    placeholder="https://contoh.com"
+                                                    onChange={(event) =>
+                                                        updateLink(link.id, {
+                                                            url: event.target
+                                                                .value,
+                                                        })
+                                                    }
+                                                    onBlur={saveLinks}
+                                                    className="w-full bg-transparent text-caption text-text-secondary placeholder:text-text-muted focus-visible:outline-none"
+                                                />
+                                            </div>
+                                            <IconButton
+                                                aria-label="Hapus tautan"
+                                                size="sm"
+                                                onClick={() =>
+                                                    removeLink(link.id)
+                                                }
+                                                className="shrink-0 text-text-secondary hover:text-text-primary"
+                                            >
+                                                <X
+                                                    aria-hidden="true"
+                                                    className="size-4"
+                                                />
+                                            </IconButton>
+                                        </div>
+                                    ) : (
+                                        <div
+                                            key={link.id}
+                                            className="flex items-start gap-2.5 rounded-card border border-border-default bg-surface-raised p-3"
+                                        >
+                                            <Link2
+                                                aria-hidden="true"
+                                                className="mt-0.5 size-4 shrink-0 text-text-secondary"
+                                                strokeWidth={1.75}
+                                            />
+                                            <div className="min-w-0 flex-1">
+                                                <p className="truncate text-small font-medium text-text-primary">
+                                                    {link.title || link.url}
+                                                </p>
+                                                {link.title && link.url && (
+                                                    <p className="truncate text-caption text-text-muted">
+                                                        {link.url}
+                                                    </p>
+                                                )}
+                                            </div>
+                                        </div>
+                                    ),
+                                )}
+                            </div>
+                        )}
+                    </section>
+                )}
+
+                {(canEdit || task.attachments.length > 0) && (
+                    <section className="mt-5">
+                        <div className="flex items-center justify-between gap-2">
+                            <h3 className="text-small font-semibold text-text-primary">
+                                Lampiran
+                            </h3>
+                            {canEdit && (
+                                <>
                                     <IconButton
-                                        aria-label={`Unduh ${attachment.name}`}
+                                        aria-label="Tambah lampiran"
                                         size="sm"
-                                        className="shrink-0 text-text-secondary hover:text-text-primary"
+                                        onClick={() =>
+                                            fileInputRef.current?.click()
+                                        }
+                                        className="text-text-secondary hover:text-text-primary"
                                     >
-                                        <Download
+                                        <Plus
                                             aria-hidden="true"
                                             className="size-4"
                                             strokeWidth={1.75}
                                         />
                                     </IconButton>
-                                );
+                                    <input
+                                        ref={fileInputRef}
+                                        type="file"
+                                        multiple
+                                        className="hidden"
+                                        onChange={handleFilesSelected}
+                                    />
+                                </>
+                            )}
+                        </div>
+                        {task.attachments.length > 0 && (
+                            <div className="mt-2.5 grid grid-cols-2 gap-3">
+                                {task.attachments.map((attachment) => {
+                                    const downloadButton = (
+                                        <IconButton
+                                            aria-label={`Unduh ${attachment.name}`}
+                                            size="sm"
+                                            className="shrink-0 text-text-secondary hover:text-text-primary"
+                                        >
+                                            <Download
+                                                aria-hidden="true"
+                                                className="size-4"
+                                                strokeWidth={1.75}
+                                            />
+                                        </IconButton>
+                                    );
+                                    const removeButton = canEdit ? (
+                                        <IconButton
+                                            aria-label={`Hapus lampiran ${attachment.name}`}
+                                            size="sm"
+                                            onClick={() =>
+                                                removeAttachment(attachment.id)
+                                            }
+                                            className="shrink-0 text-text-secondary hover:text-text-primary"
+                                        >
+                                            <X
+                                                aria-hidden="true"
+                                                className="size-4"
+                                            />
+                                        </IconButton>
+                                    ) : null;
 
-                                if (attachment.kind === 'image') {
+                                    if (attachment.kind === 'image') {
+                                        return (
+                                            <div
+                                                key={attachment.id}
+                                                className="overflow-hidden rounded-card border border-border-default bg-surface-raised p-2.5"
+                                            >
+                                                <img
+                                                    src={
+                                                        attachment.url ??
+                                                        project.coverImageUrl
+                                                    }
+                                                    alt={attachment.name}
+                                                    className="aspect-[4/3] w-full rounded-sm bg-surface-elevated object-cover"
+                                                />
+                                                <div className="mt-2.5 flex items-center gap-2">
+                                                    <AttachmentIcon
+                                                        attachment={attachment}
+                                                    />
+                                                    <div className="min-w-0 flex-1">
+                                                        <p className="truncate text-small font-medium text-text-primary">
+                                                            {attachment.name}
+                                                        </p>
+                                                        <p className="text-caption text-text-muted">
+                                                            {formatFileSize(
+                                                                attachment.size,
+                                                            )}
+                                                        </p>
+                                                    </div>
+                                                    {downloadButton}
+                                                    {removeButton}
+                                                </div>
+                                            </div>
+                                        );
+                                    }
+
                                     return (
                                         <div
                                             key={attachment.id}
-                                            className="overflow-hidden rounded-card border border-border-default bg-surface-raised p-2.5"
+                                            className={cn(
+                                                'flex items-center gap-3 rounded-card border border-border-default bg-surface-raised p-3',
+                                                task.attachments.length === 1 &&
+                                                    'col-span-2',
+                                            )}
                                         >
-                                            <img
-                                                src={
-                                                    attachment.url ??
-                                                    project.coverImageUrl
-                                                }
-                                                alt={attachment.name}
-                                                className="aspect-[4/3] w-full rounded-sm bg-surface-elevated object-cover"
+                                            <AttachmentIcon
+                                                attachment={attachment}
                                             />
-                                            <div className="mt-2.5 flex items-center gap-2">
-                                                <AttachmentIcon
-                                                    attachment={attachment}
-                                                />
-                                                <div className="min-w-0 flex-1">
-                                                    <p className="truncate text-small font-medium text-text-primary">
-                                                        {attachment.name}
-                                                    </p>
-                                                    <p className="text-caption text-text-muted">
-                                                        {formatFileSize(
-                                                            attachment.size,
-                                                        )}
-                                                    </p>
-                                                </div>
-                                                {downloadButton}
+                                            <div className="min-w-0 flex-1">
+                                                <p className="truncate text-small font-medium text-text-primary">
+                                                    {attachment.name}
+                                                </p>
+                                                <p className="text-caption text-text-muted">
+                                                    {formatFileSize(
+                                                        attachment.size,
+                                                    )}
+                                                </p>
                                             </div>
+                                            {downloadButton}
+                                            {removeButton}
                                         </div>
                                     );
-                                }
-
-                                return (
-                                    <div
-                                        key={attachment.id}
-                                        className={cn(
-                                            'flex items-center gap-3 rounded-card border border-border-default bg-surface-raised p-3',
-                                            task.attachments.length === 1 &&
-                                                'col-span-2',
-                                        )}
-                                    >
-                                        <AttachmentIcon
-                                            attachment={attachment}
-                                        />
-                                        <div className="min-w-0 flex-1">
-                                            <p className="truncate text-small font-medium text-text-primary">
-                                                {attachment.name}
-                                            </p>
-                                            <p className="text-caption text-text-muted">
-                                                {formatFileSize(
-                                                    attachment.size,
-                                                )}
-                                            </p>
-                                        </div>
-                                        {downloadButton}
-                                    </div>
-                                );
-                            })}
-                        </div>
+                                })}
+                            </div>
+                        )}
                     </section>
                 )}
 

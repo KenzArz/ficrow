@@ -171,6 +171,12 @@ export type TaskAttachment = {
     url: string | null;
 };
 
+export type TaskLink = {
+    id: string;
+    title: string;
+    url: string;
+};
+
 export type TaskActivity = {
     id: string;
     actorId: string;
@@ -190,6 +196,7 @@ export type KanbanTask = {
     labels: string[];
     checklist: TaskChecklistItem[];
     attachments: TaskAttachment[];
+    links?: TaskLink[];
     assigneeId: string;
     revisionNumber: number | null;
     revisionResolved: boolean;
