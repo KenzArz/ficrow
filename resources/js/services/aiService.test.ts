@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+    recommendBoardTasks,
     recommendFreelancers,
     sendAssistantMessage,
     sendOffer,
     updateBriefDraft,
 } from './aiService';
-import { getBriefById } from './dataService';
+import { getBriefById, getTasksByProjectId } from './dataService';
 
 const briefId = '4c8e128f-57b3-450c-9356-f590aadfca77';
 const partialBriefId = '0c9b33ae-2897-4eb9-98d5-293b7af90463';
@@ -60,6 +61,38 @@ describe('aiService', () => {
         expect((await getBriefById(partialBriefId))?.draft.audience).toBe(
             'Pemilik restoran dan pelanggan lokal.',
         );
+    });
+
+    it('builds mock board recommendations from project tasks', async () => {
+        const projectId = '35db408d-759b-4ffe-a3f6-ceea847b5d86';
+        const result = await recommendBoardTasks({
+            projectId,
+            now: new Date('2026-12-30T10:00:00+07:00'),
+        });
+
+        expect(result.success).toBe(true);
+
+        if (result.success) {
+            expect(result.data.items.length).toBeGreaterThan(0);
+            expect(
+                result.data.items.some((item) => item.title.includes('revisi')),
+            ).toBe(true);
+
+            const tasks = await getTasksByProjectId(projectId);
+            const codes = tasks.map((task) => task.code);
+
+            for (const item of result.data.items) {
+                if (item.taskCode) {
+                    expect(codes).toContain(item.taskCode);
+                }
+            }
+        }
+
+        const missing = await recommendBoardTasks({
+            projectId: '00000000-0000-4000-8000-000000000000',
+        });
+
+        expect(missing.success).toBe(false);
     });
 
     it('requires client approval before sending an offer', async () => {

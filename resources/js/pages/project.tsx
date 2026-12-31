@@ -1,5 +1,6 @@
 import { Head, router, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
+import { BoardRecommendationDialog } from '@/components/project/BoardRecommendationDialog';
 import { DeliverableDialog } from '@/components/project/DeliverableDialog';
 import { KanbanBoard } from '@/components/project/KanbanBoard';
 import { ProjectOverview } from '@/components/project/ProjectOverview';
@@ -57,6 +58,7 @@ export default function ProjectPage() {
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
     const [isPanelCollapsed, setIsPanelCollapsed] = useState(true);
+    const [aiDialogOpen, setAiDialogOpen] = useState(false);
 
     useEffect(() => {
         setProject(null);
@@ -64,6 +66,7 @@ export default function ProjectPage() {
         setPaymentDialogOpen(false);
         setSelectedTaskId(null);
         setIsPanelCollapsed(true);
+        setAiDialogOpen(false);
 
         if (!projectId || !user) {
             return;
@@ -285,6 +288,7 @@ export default function ProjectPage() {
                     isSidebarCollapsed={isSidebarCollapsed}
                     room={room}
                     onExpandSidebar={() => setIsSidebarCollapsed(false)}
+                    onOpenAiRecommendation={() => setAiDialogOpen(true)}
                 />
 
                 <div
@@ -326,6 +330,12 @@ export default function ProjectPage() {
                 deliverable={selectedDeliverable}
                 coverImageUrl={project.coverImageUrl}
                 onClose={() => setSelectedDeliverable(null)}
+            />
+
+            <BoardRecommendationDialog
+                open={aiDialogOpen}
+                projectId={project.id}
+                onClose={() => setAiDialogOpen(false)}
             />
 
             <ConfirmDialog

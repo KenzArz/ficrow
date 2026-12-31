@@ -26,6 +26,7 @@ type ProjectTopbarProps = {
     isSidebarCollapsed: boolean;
     room: Room | null;
     onExpandSidebar: () => void;
+    onOpenAiRecommendation: () => void;
 };
 
 export function ProjectTopbar({
@@ -34,8 +35,13 @@ export function ProjectTopbar({
     isSidebarCollapsed,
     room,
     onExpandSidebar,
+    onOpenAiRecommendation,
 }: ProjectTopbarProps) {
     const menuItems = [
+        {
+            label: 'Rekomendasi AI',
+            onSelect: onOpenAiRecommendation,
+        },
         ...(room
             ? [
                   {
