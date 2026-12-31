@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
     calculateDaysRemaining,
+    formatCompactCurrency,
     formatCurrency,
     formatDate,
+    formatDateTime,
+    formatDayMonth,
     formatDaysRemaining,
     formatDurationDays,
     formatRelativeTime,
@@ -18,6 +21,16 @@ describe('format utilities', () => {
     it('formats dates in Indonesian', () => {
         expect(formatDate('2027-01-18')).toBe('18 Januari 2027');
         expect(formatShortDate('2027-01-12')).toBe('12 Jan 2027');
+        expect(formatDayMonth('2027-01-01')).toBe('1 Jan');
+        expect(formatDateTime('2026-11-30T15:02:00+07:00')).toBe(
+            '30 Nov 2026 · 15.02',
+        );
+    });
+
+    it('formats compact rupiah amounts', () => {
+        expect(formatCompactCurrency(500000)).toBe('Rp500 rb');
+        expect(formatCompactCurrency(1500000)).toBe('Rp1,5 jt');
+        expect(formatCompactCurrency(2500000000)).toBe('Rp2,5 M');
     });
 
     it('formats relative time', () => {
