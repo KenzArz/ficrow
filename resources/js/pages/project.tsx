@@ -1,0 +1,269 @@
+import { Head, router, usePage } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
+import { DeliverableDialog } from '@/components/project/DeliverableDialog';
+import { KanbanBoard } from '@/components/project/KanbanBoard';
+import { ProjectOverview } from '@/components/project/ProjectOverview';
+import { ProjectSidebar } from '@/components/project/ProjectSidebar';
+import { ProjectTopbar } from '@/components/project/ProjectTopbar';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { useAuth } from '@/context/AuthContext';
+import WorkspaceLayout from '@/layouts/WorkspaceLayout';
+import { formatCompactCurrency } from '@/lib/format';
+import { getPaymentSummary, getProjectAccess } from '@/lib/kanban';
+import { projects as projectsRoute } from '@/routes';
+import {
+    getDeliverablesByProjectId,
+    getPaymentByProjectId,
+    getProjectById,
+    getProjects,
+    getRooms,
+    createTask,
+    getTasksByProjectId,
+    getUsers,
+    payProjectFinal,
+} from '@/services/dataService';
+import type {
+    AppUser,
+    Deliverable,
+    KanbanTask,
+    Project,
+    ProjectPayment,
+    Room,
+    TaskPriority,
+    TaskStatus,
+} from '@/types/models';
+
+export default function ProjectPage() {
+    const { url } = usePage();
+    const { user } = useAuth();
+    const parsedUrl = new URL(url, 'http://localhost');
+    const pathParts = parsedUrl.pathname.split('/').filter(Boolean);
+    const projectId = pathParts[0] === 'proyek' ? (pathParts[1] ?? null) : null;
+
+    const [project, setProject] = useState<Project | null>(null);
+    const [tasks, setTasks] = useState<KanbanTask[]>([]);
+    const [deliverables, setDeliverables] = useState<Deliverable[]>([]);
+    const [payment, setPayment] = useState<ProjectPayment | null>(null);
+    const [users, setUsers] = useState<AppUser[]>([]);
+    const [projects, setProjects] = useState<Project[]>([]);
+    const [room, setRoom] = useState<Room | null>(null);
+    const [selectedDeliverable, setSelectedDeliverable] =
+        useState<Deliverable | null>(null);
+    const [paymentDialogOpen, setPaymentDialogOpen] = useState(false);
+    const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+
+    useEffect(() => {
+        setProject(null);
+        setSelectedDeliverable(null);
+        setPaymentDialogOpen(false);
+
+        if (!projectId || !user) {
+            return;
+        }
+
+        let active = true;
+
+        void Promise.all([
+            getProjectById(projectId),
+            getTasksByProjectId(projectId),
+            getDeliverablesByProjectId(projectId),
+            getPaymentByProjectId(projectId),
+            getUsers(),
+            getProjects(),
+            getRooms({ userId: user.id }),
+        ]).then(
+            ([
+                projectItem,
+                taskItems,
+                deliverableItems,
+                paymentItem,
+                userItems,
+                projectItems,
+                roomItems,
+            ]) => {
+                if (!active) {
+                    return;
+                }
+
+                if (!projectItem || !getProjectAccess(user, projectItem)) {
+                    router.visit(projectsRoute.url(), { replace: true });
+
+                    return;
+                }
+
+                setProject(projectItem);
+                setTasks(taskItems);
+                setDeliverables(deliverableItems);
+                setPayment(paymentItem);
+                setUsers(userItems);
+                setProjects(projectItems);
+                setRoom(
+                    roomItems.find(
+                        (item) => item.projectId === projectItem.id,
+                    ) ?? null,
+                );
+            },
+        );
+
+        return () => {
+            active = false;
+        };
+    }, [projectId, user]);
+
+    if (!user || !projectId || !project) {
+        return (
+            <WorkspaceLayout
+                isSidebarCollapsed={isSidebarCollapsed}
+                isPanelCollapsed
+            >
+                <div className="h-full" />
+            </WorkspaceLayout>
+        );
+    }
+
+    const usersById = new Map(users.map((item) => [item.id, item] as const));
+    const isClient = user.role === 'Klien';
+    const counterpart = usersById.get(
+        isClient ? project.freelancerId : project.clientId,
+    );
+
+    if (!counterpart) {
+        return (
+            <WorkspaceLayout
+                isSidebarCollapsed={isSidebarCollapsed}
+                isPanelCollapsed
+            >
+                <div className="h-full" />
+            </WorkspaceLayout>
+        );
+    }
+
+    const canEdit = getProjectAccess(user, project) === 'edit';
+    const otherProjects = projects.filter(
+        (item) =>
+            item.id !== project.id &&
+            (isClient
+                ? item.clientId === user.id
+                : item.freelancerId === user.id),
+    );
+    const paymentSummary = getPaymentSummary(payment);
+
+    async function handleConfirmPayment(): Promise<void> {
+        setPaymentDialogOpen(false);
+
+        if (!project) {
+            return;
+        }
+
+        const updated = await payProjectFinal(project.id);
+
+        if (updated) {
+            setPayment(updated);
+        }
+    }
+
+    async function handleCreateTask(input: {
+        title: string;
+        description: string;
+        status: TaskStatus;
+        priority: TaskPriority;
+        dueDate: string | null;
+        checklist: Array<{ text: string; done: boolean }>;
+    }): Promise<KanbanTask | null> {
+        if (!project || !user) {
+            return null;
+        }
+
+        const created = await createTask({
+            projectId: project.id,
+            title: input.title,
+            description: input.description,
+            status: input.status,
+            priority: input.priority,
+            dueDate: input.dueDate,
+            labels: [],
+            checklist: input.checklist,
+            assigneeId: project.freelancerId,
+            actorId: user.id,
+        });
+
+        if (created) {
+            setTasks((current) => [...current, created]);
+        }
+
+        return created;
+    }
+
+    return (
+        <>
+            <Head title={project.title} />
+            <WorkspaceLayout
+                sidebar={
+                    <ProjectSidebar
+                        project={project}
+                        otherProjects={otherProjects}
+                        room={room}
+                        counterpart={counterpart}
+                        onCollapse={() => setIsSidebarCollapsed(true)}
+                    />
+                }
+                isSidebarCollapsed={isSidebarCollapsed}
+                isPanelCollapsed
+            >
+                <ProjectTopbar
+                    project={project}
+                    canEdit={canEdit}
+                    isSidebarCollapsed={isSidebarCollapsed}
+                    room={room}
+                    onExpandSidebar={() => setIsSidebarCollapsed(false)}
+                />
+
+                <div
+                    className="flex min-h-0 flex-1 [scrollbar-width:none] flex-col gap-6 overflow-y-auto bg-[length:526px_526px] bg-[position:3px_-410.5px] bg-repeat px-6 pt-6 xl:px-8 [&::-webkit-scrollbar]:hidden"
+                    style={{
+                        backgroundImage: "url('/images/kanban-pattern.webp')",
+                    }}
+                >
+                    <ProjectOverview
+                        project={project}
+                        tasks={tasks}
+                        deliverables={deliverables}
+                        payment={payment}
+                        counterpart={counterpart}
+                        isClient={isClient}
+                    />
+
+                    <KanbanBoard
+                        projectDeadline={project.deadline}
+                        tasks={tasks}
+                        deliverables={deliverables}
+                        payment={payment}
+                        usersById={usersById}
+                        worker={usersById.get(project.freelancerId) ?? null}
+                        coverImageUrl={project.coverImageUrl}
+                        canEdit={canEdit}
+                        onCreateTask={handleCreateTask}
+                        onViewPreview={setSelectedDeliverable}
+                        onOpenFinal={setSelectedDeliverable}
+                        onPayFinal={() => setPaymentDialogOpen(true)}
+                    />
+                </div>
+            </WorkspaceLayout>
+
+            <DeliverableDialog
+                deliverable={selectedDeliverable}
+                coverImageUrl={project.coverImageUrl}
+                onClose={() => setSelectedDeliverable(null)}
+            />
+
+            <ConfirmDialog
+                open={paymentDialogOpen}
+                title="Simulasi Pelunasan"
+                description={`Tandai pelunasan ${formatCompactCurrency(paymentSummary.remainingAmount)} sebagai dibayar untuk membuka file final? Tindakan ini hanya simulasi lokal.`}
+                confirmLabel="Lunasi Sekarang"
+                onConfirm={() => void handleConfirmPayment()}
+                onCancel={() => setPaymentDialogOpen(false)}
+            />
+        </>
+    );
+}

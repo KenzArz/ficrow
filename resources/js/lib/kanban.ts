@@ -19,6 +19,61 @@ export const taskStatusOrder: TaskStatus[] = [
 
 export const taskPriorityOrder: TaskPriority[] = ['Rendah', 'Sedang', 'Tinggi'];
 
+export type TaskSort = 'revisi' | 'tenggat' | 'prioritas';
+
+const priorityRank: Record<TaskPriority, number> = {
+    Rendah: 0,
+    Sedang: 1,
+    Tinggi: 2,
+};
+
+export function sortKanbanTasks(
+    tasks: KanbanTask[],
+    sortBy: TaskSort,
+): KanbanTask[] {
+    const items = [...tasks];
+
+    if (sortBy === 'tenggat') {
+        return items.sort((first, second) => {
+            if (!first.dueDate && !second.dueDate) {
+                return 0;
+            }
+
+            if (!first.dueDate) {
+                return 1;
+            }
+
+            if (!second.dueDate) {
+                return -1;
+            }
+
+            return first.dueDate.localeCompare(second.dueDate);
+        });
+    }
+
+    if (sortBy === 'prioritas') {
+        return items.sort(
+            (first, second) =>
+                priorityRank[second.priority] - priorityRank[first.priority],
+        );
+    }
+
+    return items.sort((first, second) => {
+        const firstRevision = first.revisionNumber !== null;
+        const secondRevision = second.revisionNumber !== null;
+
+        if (firstRevision !== secondRevision) {
+            return secondRevision ? 1 : -1;
+        }
+
+        if (first.revisionResolved !== second.revisionResolved) {
+            return first.revisionResolved ? 1 : -1;
+        }
+
+        return first.createdAt.localeCompare(second.createdAt);
+    });
+}
+
 export function getKanbanProgress(tasks: KanbanTask[]): {
     done: number;
     total: number;

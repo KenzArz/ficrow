@@ -16,6 +16,23 @@ const shortDateFormatter = new Intl.DateTimeFormat('id-ID', {
     timeZone: 'Asia/Jakarta',
 });
 
+const dayMonthFormatter = new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'Asia/Jakarta',
+});
+
+const timeFormatter = new Intl.DateTimeFormat('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'Asia/Jakarta',
+});
+
+const compactNumberFormatter = new Intl.NumberFormat('id-ID', {
+    maximumFractionDigits: 1,
+});
+
 const jakartaDateFormatter = new Intl.DateTimeFormat('en-CA', {
     day: '2-digit',
     month: '2-digit',
@@ -33,6 +50,34 @@ export function formatDate(date: string): string {
 
 export function formatShortDate(date: string): string {
     return shortDateFormatter.format(new Date(date));
+}
+
+export function formatDayMonth(date: string): string {
+    return dayMonthFormatter.format(new Date(date));
+}
+
+export function formatDateTime(date: string): string {
+    const parsed = new Date(date);
+
+    return `${shortDateFormatter.format(parsed)} · ${timeFormatter.format(parsed)}`;
+}
+
+export function formatCompactCurrency(amount: number): string {
+    const absolute = Math.abs(amount);
+
+    if (absolute >= 1_000_000_000) {
+        return `Rp${compactNumberFormatter.format(amount / 1_000_000_000)} M`;
+    }
+
+    if (absolute >= 1_000_000) {
+        return `Rp${compactNumberFormatter.format(amount / 1_000_000)} jt`;
+    }
+
+    if (absolute >= 1_000) {
+        return `Rp${compactNumberFormatter.format(amount / 1_000)} rb`;
+    }
+
+    return formatCurrency(amount);
 }
 
 export function formatDurationDays(days: number): string {

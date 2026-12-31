@@ -4,6 +4,7 @@ import {
     getPaymentSummary,
     getProjectAccess,
     nextTaskCode,
+    sortKanbanTasks,
     validateTaskDueDate,
     validateTaskTitle,
 } from './kanban';
@@ -15,7 +16,11 @@ import type {
     TaskStatus,
 } from '@/types/models';
 
-function createTask(code: string, status: TaskStatus): KanbanTask {
+function createTask(
+    code: string,
+    status: TaskStatus,
+    overrides: Partial<KanbanTask> = {},
+): KanbanTask {
     return {
         id: code,
         projectId: 'project',
@@ -34,6 +39,7 @@ function createTask(code: string, status: TaskStatus): KanbanTask {
         activities: [],
         createdAt: '',
         updatedAt: '',
+        ...overrides,
     };
 }
 
@@ -145,5 +151,54 @@ describe('kanban helpers', () => {
         expect(validateTaskDueDate('2027-02-01', '2027-01-31')).toBe(
             'Tenggat tugas tidak boleh melewati tenggat proyek.',
         );
+    });
+
+    it('sorts tasks by revision, deadline, and priority', () => {
+        const tasks = [
+            createTask('KR-01', 'Todo', {
+                priority: 'Rendah',
+                dueDate: null,
+                updatedAt: '2026-12-29T12:00:00+07:00',
+            }),
+            createTask('KR-02', 'Todo', {
+                priority: 'Tinggi',
+                dueDate: '2027-01-10',
+                revisionNumber: 1,
+                revisionResolved: false,
+                updatedAt: '2026-12-29T08:00:00+07:00',
+            }),
+            createTask('KR-03', 'Todo', {
+                priority: 'Sedang',
+                dueDate: '2027-01-05',
+                revisionNumber: 1,
+                revisionResolved: true,
+                updatedAt: '2026-12-29T10:00:00+07:00',
+            }),
+        ];
+
+        expect(
+            sortKanbanTasks(tasks, 'revisi').map((task) => task.code),
+        ).toEqual(['KR-02', 'KR-03', 'KR-01']);
+        expect(
+            sortKanbanTasks(tasks, 'tenggat').map((task) => task.code),
+        ).toEqual(['KR-03', 'KR-02', 'KR-01']);
+        expect(
+            sortKanbanTasks(tasks, 'prioritas').map((task) => task.code),
+        ).toEqual(['KR-02', 'KR-03', 'KR-01']);
+    });
+
+    it('keeps tasks without revisions in creation order', () => {
+        const tasks = [
+            createTask('KR-01', 'Todo', {
+                createdAt: '2026-12-01T08:00:00+07:00',
+            }),
+            createTask('KR-02', 'Todo', {
+                createdAt: '2026-12-02T08:00:00+07:00',
+            }),
+        ];
+
+        expect(
+            sortKanbanTasks(tasks, 'revisi').map((task) => task.code),
+        ).toEqual(['KR-01', 'KR-02']);
     });
 });

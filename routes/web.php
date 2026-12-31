@@ -9,6 +9,9 @@ $uuidV4Pattern = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA
 Route::inertia('/login', 'login')->name('login');
 Route::inertia('/dashboard', 'dashboard')->name('dashboard');
 Route::inertia('/proyek', 'projects')->name('projects');
+Route::inertia('/proyek/{projectId}', 'project')
+    ->where('projectId', $uuidV4Pattern)
+    ->name('project');
 Route::inertia('/asisten/{briefId?}', 'assistant')
     ->where('briefId', $uuidV4Pattern)
     ->name('assistant');
