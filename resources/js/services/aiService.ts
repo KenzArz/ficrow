@@ -4,14 +4,20 @@ import {
     getBriefById,
     getCandidates,
     getFreelancers,
+    getProjectById,
+    getTasksByProjectId,
     getUsers,
     updateBrief,
 } from '@/services/dataService';
+import { calculateDaysRemaining } from '@/lib/format';
+import { getKanbanProgress } from '@/lib/kanban';
 import type {
     AiChatResponse,
     AiToolCall,
     AiToolName,
     AiToolResponse,
+    BoardRecommendation,
+    BoardRecommendationItem,
 } from '@/types/ai';
 import type { Brief, BriefDraft, Offer } from '@/types/models';
 
@@ -335,4 +341,136 @@ export async function sendOffer(input: {
     });
 
     return { success: true, data: { offer } };
+}
+
+export async function recommendBoardTasks(input: {
+    projectId: string;
+    now?: Date;
+}): Promise<AiToolResponse<BoardRecommendation>> {
+    const [project, tasks] = await Promise.all([
+        getProjectById(input.projectId),
+        getTasksByProjectId(input.projectId),
+    ]);
+
+    if (!project) {
+        return {
+            success: false,
+            error: {
+                code: 'NOT_FOUND',
+                message: 'Proyek tidak ditemukan.',
+            },
+        };
+    }
+
+    const now = input.now ?? new Date();
+    const progress = getKanbanProgress(tasks);
+    const openTasks = tasks.filter((task) => task.status !== 'Done');
+    const items: BoardRecommendationItem[] = [];
+    const unresolvedRevision = tasks.find(
+        (task) => task.revisionNumber !== null && !task.revisionResolved,
+    );
+
+    if (unresolvedRevision) {
+        items.push({
+            id: `revision-${unresolvedRevision.id}`,
+            tone: 'warning',
+            title: 'Selesaikan revisi terbuka',
+            detail: `Tugas ${unresolvedRevision.code} "${unresolvedRevision.title}" masih memiliki Revisi #${unresolvedRevision.revisionNumber} yang belum selesai.`,
+            taskCode: unresolvedRevision.code,
+        });
+    }
+
+    const dueSoonTask = openTasks
+        .filter((task) => task.dueDate !== null)
+        .sort((first, second) =>
+            (first.dueDate ?? '').localeCompare(second.dueDate ?? ''),
+        )[0];
+
+    if (
+        dueSoonTask?.dueDate &&
+        calculateDaysRemaining(dueSoonTask.dueDate, now) <= 3
+    ) {
+        const remaining = calculateDaysRemaining(dueSoonTask.dueDate, now);
+
+        items.push({
+            id: `due-${dueSoonTask.id}`,
+            tone: 'warning',
+            title: 'Tenggat sudah dekat',
+            detail:
+                remaining === 0
+                    ? `Tugas ${dueSoonTask.code} "${dueSoonTask.title}" sudah jatuh tempo atau tinggal kurang dari sehari.`
+                    : `Tugas ${dueSoonTask.code} "${dueSoonTask.title}" jatuh tempo dalam ${remaining} hari.`,
+            taskCode: dueSoonTask.code,
+        });
+    }
+
+    const highPriorityTask = openTasks.find(
+        (task) => task.priority === 'Tinggi' && task.status !== 'In Progress',
+    );
+
+    if (highPriorityTask) {
+        items.push({
+            id: `priority-${highPriorityTask.id}`,
+            tone: 'info',
+            title: 'Prioritaskan tugas penting',
+            detail: `Tugas ${highPriorityTask.code} "${highPriorityTask.title}" berprioritas Tinggi dan masih berada di kolom ${highPriorityTask.status}.`,
+            taskCode: highPriorityTask.code,
+        });
+    }
+
+    const inProgress = tasks.filter((task) => task.status === 'In Progress');
+    const todo = tasks.filter((task) => task.status === 'Todo');
+
+    if (inProgress.length === 0 && todo.length > 0) {
+        const nextTask = todo[0];
+
+        items.push({
+            id: `start-${nextTask.id}`,
+            tone: 'info',
+            title: 'Mulai tugas berikutnya',
+            detail: `Pindahkan ${nextTask.code} "${nextTask.title}" ke In Progress agar alur kerja tetap berjalan.`,
+            taskCode: nextTask.code,
+        });
+    } else if (inProgress.length >= 3) {
+        items.push({
+            id: 'wip-limit',
+            tone: 'warning',
+            title: 'Batasi pekerjaan berjalan',
+            detail: `Ada ${inProgress.length} tugas di In Progress. Selesaikan salah satu sebelum mengambil tugas baru.`,
+            taskCode: null,
+        });
+    }
+
+    if (progress.total === 0) {
+        items.push({
+            id: 'empty-board',
+            tone: 'info',
+            title: 'Papan masih kosong',
+            detail: 'Tambahkan tugas pertama untuk mulai memantau progres proyek.',
+            taskCode: null,
+        });
+    } else {
+        items.push({
+            id: 'progress',
+            tone: progress.percentage === 100 ? 'success' : 'info',
+            title:
+                progress.percentage === 100
+                    ? 'Semua tugas selesai'
+                    : 'Ringkasan progres',
+            detail:
+                progress.percentage === 100
+                    ? 'Seluruh tugas pada papan sudah berada di kolom Done.'
+                    : `${progress.done} dari ${progress.total} tugas selesai (${progress.percentage}%). Fokus pada ${openTasks.length} tugas yang masih terbuka.`,
+            taskCode: null,
+        });
+    }
+
+    return {
+        success: true,
+        data: {
+            projectId: project.id,
+            summary: `Papan "${project.title}" memiliki ${openTasks.length} tugas terbuka dan ${progress.done} tugas selesai. Rekomendasi ini disusun dari data papan saat ini.`,
+            items: items.slice(0, 4),
+        },
+    };
 }

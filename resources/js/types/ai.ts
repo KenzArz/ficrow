@@ -29,3 +29,19 @@ export type AiToolResponse<T> =
           success: false;
           error: AiToolError;
       };
+
+export type BoardRecommendationTone = 'info' | 'warning' | 'success';
+
+export type BoardRecommendationItem = {
+    id: string;
+    tone: BoardRecommendationTone;
+    title: string;
+    detail: string;
+    taskCode: string | null;
+};
+
+export type BoardRecommendation = {
+    projectId: string;
+    summary: string;
+    items: BoardRecommendationItem[];
+};
