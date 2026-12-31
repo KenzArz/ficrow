@@ -32,6 +32,7 @@ import type {
     KanbanTask,
     PreviewDeliverable,
     ProjectPayment,
+    TaskAttachment,
     TaskStatus,
 } from '@/types/models';
 
@@ -221,7 +222,6 @@ type KanbanBoardProps = {
     deliverables: Deliverable[];
     payment: ProjectPayment | null;
     usersById: Map<string, AppUser>;
-    worker: AppUser | null;
     coverImageUrl: string;
     canEdit: boolean;
     selectedTaskId: string | null;
@@ -233,7 +233,10 @@ type KanbanBoardProps = {
         status: TaskStatus;
         priority: KanbanTask['priority'];
         dueDate: string | null;
+        labels: string[];
         checklist: Array<{ text: string; done: boolean }>;
+        links: Array<{ title: string; url: string }>;
+        attachments: Array<Omit<TaskAttachment, 'id'>>;
     }) => Promise<KanbanTask | null>;
     onViewPreview: (deliverable: PreviewDeliverable) => void;
     onOpenFinal: (deliverable: FinalDeliverable) => void;
@@ -246,7 +249,6 @@ export function KanbanBoard({
     deliverables,
     payment,
     usersById,
-    worker,
     coverImageUrl,
     canEdit,
     selectedTaskId,
@@ -477,8 +479,6 @@ export function KanbanBoard({
                 <AddTaskDialog
                     projectDeadline={projectDeadline}
                     initialStatus={addTaskStatus}
-                    tasks={tasks}
-                    assignee={worker}
                     onCreate={onCreateTask}
                     onClose={() => setAddTaskStatus(null)}
                 />

@@ -34,6 +34,7 @@ import type {
     Project,
     ProjectPayment,
     Room,
+    TaskAttachment,
     TaskPriority,
     TaskStatus,
 } from '@/types/models';
@@ -226,7 +227,10 @@ export default function ProjectPage() {
         status: TaskStatus;
         priority: TaskPriority;
         dueDate: string | null;
+        labels: string[];
         checklist: Array<{ text: string; done: boolean }>;
+        links: Array<{ title: string; url: string }>;
+        attachments: Array<Omit<TaskAttachment, 'id'>>;
     }): Promise<KanbanTask | null> {
         if (!project || !user) {
             return null;
@@ -239,8 +243,10 @@ export default function ProjectPage() {
             status: input.status,
             priority: input.priority,
             dueDate: input.dueDate,
-            labels: [],
+            labels: input.labels,
             checklist: input.checklist,
+            links: input.links,
+            attachments: input.attachments,
             assigneeId: project.freelancerId,
             actorId: user.id,
         });
@@ -312,7 +318,6 @@ export default function ProjectPage() {
                         deliverables={deliverables}
                         payment={payment}
                         usersById={usersById}
-                        worker={usersById.get(project.freelancerId) ?? null}
                         coverImageUrl={project.coverImageUrl}
                         canEdit={canEdit}
                         selectedTaskId={selectedTaskId}

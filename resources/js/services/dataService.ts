@@ -28,6 +28,7 @@ import type {
     Room,
     TaskAttachment,
     TaskChecklistItem,
+    TaskLink,
     TaskPriority,
     TaskStatus,
 } from '@/types/models';
@@ -474,6 +475,7 @@ export async function createTask(input: {
     labels: string[];
     checklist: Array<Pick<TaskChecklistItem, 'text' | 'done'>>;
     attachments?: Array<Omit<TaskAttachment, 'id'>>;
+    links?: Array<Omit<TaskLink, 'id'>>;
     assigneeId: string;
     actorId?: string;
 }): Promise<KanbanTask | null> {
@@ -503,6 +505,10 @@ export async function createTask(input: {
             done: item.done,
         })),
         attachments: (input.attachments ?? []).map((item) => ({
+            ...item,
+            id: crypto.randomUUID(),
+        })),
+        links: (input.links ?? []).map((item) => ({
             ...item,
             id: crypto.randomUUID(),
         })),
@@ -539,6 +545,7 @@ export async function updateTask(
             | 'labels'
             | 'checklist'
             | 'attachments'
+            | 'links'
             | 'revisionNumber'
             | 'revisionResolved'
         >
