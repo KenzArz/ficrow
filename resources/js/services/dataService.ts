@@ -1,24 +1,35 @@
 import briefsJson from '@/data/briefs.json';
 import candidatesJson from '@/data/candidates.json';
 import contractsJson from '@/data/contracts.json';
+import deliverablesJson from '@/data/deliverables.json';
 import freelancersJson from '@/data/freelancers.json';
 import messagesJson from '@/data/messages.json';
 import offersJson from '@/data/offers.json';
+import paymentsJson from '@/data/payments.json';
 import projectsJson from '@/data/projects.json';
 import roomsJson from '@/data/rooms.json';
+import tasksJson from '@/data/tasks.json';
 import usersJson from '@/data/users.json';
+import { getKanbanProgress, nextTaskCode } from '@/lib/kanban';
 import type {
     AppUser,
     Brief,
     BriefDraft,
     Candidate,
     Contract,
+    Deliverable,
     Freelancer,
+    KanbanTask,
     Message,
     MessageSenderType,
     Offer,
     Project,
+    ProjectPayment,
     Room,
+    TaskAttachment,
+    TaskChecklistItem,
+    TaskPriority,
+    TaskStatus,
 } from '@/types/models';
 
 export const DEFAULT_BRIEF_ID = '4c8e128f-57b3-450c-9356-f590aadfca77';
@@ -32,9 +43,28 @@ let projects = projectsJson as unknown as Project[];
 let rooms = roomsJson as unknown as Room[];
 let messages = messagesJson as unknown as Message[];
 let contracts = contractsJson as unknown as Contract[];
+let tasks = tasksJson as unknown as KanbanTask[];
+let deliverables = deliverablesJson as unknown as Deliverable[];
+let payments = paymentsJson as unknown as ProjectPayment[];
 
 function copy<T>(value: T): T {
     return structuredClone(value);
+}
+
+function withTaskProgress(project: Project): Project {
+    const projectTasks = tasks.filter((task) => task.projectId === project.id);
+
+    if (projectTasks.length === 0) {
+        return project;
+    }
+
+    const progress = getKanbanProgress(projectTasks);
+
+    return {
+        ...project,
+        progress: progress.done,
+        taskTotal: progress.total,
+    };
 }
 
 export async function getUsers(): Promise<AppUser[]> {
@@ -90,20 +120,59 @@ export async function getProjects(filters?: {
     freelancerId?: string;
 }): Promise<Project[]> {
     return copy(
-        projects.filter((project) => {
-            if (filters?.clientId && project.clientId !== filters.clientId) {
-                return false;
-            }
+        projects
+            .filter((project) => {
+                if (
+                    filters?.clientId &&
+                    project.clientId !== filters.clientId
+                ) {
+                    return false;
+                }
 
-            if (
-                filters?.freelancerId &&
-                project.freelancerId !== filters.freelancerId
-            ) {
-                return false;
-            }
+                if (
+                    filters?.freelancerId &&
+                    project.freelancerId !== filters.freelancerId
+                ) {
+                    return false;
+                }
 
-            return true;
-        }),
+                return true;
+            })
+            .map(withTaskProgress),
+    );
+}
+
+export async function getProjectById(
+    projectId: string,
+): Promise<Project | null> {
+    const project = projects.find((item) => item.id === projectId);
+
+    return project ? copy(withTaskProgress(project)) : null;
+}
+
+export async function getTasksByProjectId(
+    projectId: string,
+): Promise<KanbanTask[]> {
+    return copy(tasks.filter((task) => task.projectId === projectId));
+}
+
+export async function getDeliverablesByProjectId(
+    projectId: string,
+): Promise<Deliverable[]> {
+    return copy(
+        deliverables
+            .filter((deliverable) => deliverable.projectId === projectId)
+            .sort((first, second) =>
+                second.createdAt.localeCompare(first.createdAt),
+            ),
+    );
+}
+
+export async function getPaymentByProjectId(
+    projectId: string,
+): Promise<ProjectPayment | null> {
+    return copy(
+        payments.find((payment) => payment.projectId === projectId) ?? null,
     );
 }
 
@@ -390,6 +459,167 @@ export async function updateContract(
 
     contracts = contracts.map((item) =>
         item.id === contractId ? updated : item,
+    );
+
+    return copy(updated);
+}
+
+export async function createTask(input: {
+    projectId: string;
+    title: string;
+    description: string;
+    status: TaskStatus;
+    priority: TaskPriority;
+    dueDate: string | null;
+    labels: string[];
+    checklist: Array<Pick<TaskChecklistItem, 'text' | 'done'>>;
+    attachments?: Array<Omit<TaskAttachment, 'id'>>;
+    assigneeId: string;
+    actorId?: string;
+}): Promise<KanbanTask | null> {
+    const project = projects.find((item) => item.id === input.projectId);
+
+    if (!project) {
+        return null;
+    }
+
+    const now = new Date().toISOString();
+    const projectTasks = tasks.filter(
+        (task) => task.projectId === input.projectId,
+    );
+    const task: KanbanTask = {
+        id: crypto.randomUUID(),
+        projectId: input.projectId,
+        code: nextTaskCode(projectTasks),
+        title: input.title,
+        description: input.description,
+        status: input.status,
+        priority: input.priority,
+        dueDate: input.dueDate,
+        labels: input.labels,
+        checklist: input.checklist.map((item) => ({
+            id: crypto.randomUUID(),
+            text: item.text,
+            done: item.done,
+        })),
+        attachments: (input.attachments ?? []).map((item) => ({
+            ...item,
+            id: crypto.randomUUID(),
+        })),
+        assigneeId: input.assigneeId,
+        revisionNumber: null,
+        revisionResolved: false,
+        activities: [
+            {
+                id: crypto.randomUUID(),
+                actorId: input.actorId ?? input.assigneeId,
+                action: 'membuat tugas',
+                createdAt: now,
+            },
+        ],
+        createdAt: now,
+        updatedAt: now,
+    };
+
+    tasks = [...tasks, task];
+
+    return copy(task);
+}
+
+export async function updateTask(
+    taskId: string,
+    patch: Partial<
+        Pick<
+            KanbanTask,
+            | 'title'
+            | 'description'
+            | 'status'
+            | 'priority'
+            | 'dueDate'
+            | 'labels'
+            | 'checklist'
+            | 'attachments'
+            | 'revisionNumber'
+            | 'revisionResolved'
+        >
+    >,
+    actorId?: string,
+): Promise<KanbanTask | null> {
+    const task = tasks.find((item) => item.id === taskId);
+
+    if (!task) {
+        return null;
+    }
+
+    const now = new Date().toISOString();
+    const statusChanged =
+        patch.status !== undefined && patch.status !== task.status;
+    const activities = statusChanged
+        ? [
+              ...task.activities,
+              {
+                  id: crypto.randomUUID(),
+                  actorId: actorId ?? task.assigneeId,
+                  action: `memindahkan ke ${patch.status ?? task.status}`,
+                  createdAt: now,
+              },
+          ]
+        : task.activities;
+    const updated: KanbanTask = {
+        ...task,
+        ...patch,
+        activities,
+        updatedAt: now,
+    };
+
+    tasks = tasks.map((item) => (item.id === taskId ? updated : item));
+
+    return copy(updated);
+}
+
+export async function moveTask(
+    taskId: string,
+    status: TaskStatus,
+    actorId?: string,
+): Promise<KanbanTask | null> {
+    return updateTask(taskId, { status }, actorId);
+}
+
+export async function toggleTaskChecklistItem(
+    taskId: string,
+    itemId: string,
+    done: boolean,
+): Promise<KanbanTask | null> {
+    const task = tasks.find((item) => item.id === taskId);
+
+    if (!task) {
+        return null;
+    }
+
+    const checklist = task.checklist.map((item) =>
+        item.id === itemId ? { ...item, done } : item,
+    );
+
+    return updateTask(taskId, { checklist });
+}
+
+export async function payProjectFinal(
+    projectId: string,
+): Promise<ProjectPayment | null> {
+    const payment = payments.find((item) => item.projectId === projectId);
+
+    if (!payment) {
+        return null;
+    }
+
+    const updated: ProjectPayment = {
+        ...payment,
+        paidAmount: payment.totalAmount,
+        updatedAt: new Date().toISOString(),
+    };
+
+    payments = payments.map((item) =>
+        item.id === payment.id ? updated : item,
     );
 
     return copy(updated);
