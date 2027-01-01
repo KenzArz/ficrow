@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
-import { JobCard } from '@/components/jobs/JobCard';
+import { ClientJobCard } from '@/components/jobs/ClientJobCard';
+import { ClientJobsSidebar } from '@/components/jobs/ClientJobsSidebar';
 import { WorkerApplicationCard } from '@/components/jobs/WorkerApplicationCard';
 import { WorkerDraftCard } from '@/components/jobs/WorkerDraftCard';
 import { WorkerJobsSidebar } from '@/components/jobs/WorkerJobsSidebar';
@@ -24,9 +25,18 @@ import type {
     JobApplication,
     JobChatMessage,
     JobPost,
+    JobStatus,
 } from '@/types/models';
 
 type StatusFilter = 'Semua' | 'Draft' | ApplicationStatus;
+type ClientStatusFilter = 'Semua' | JobStatus;
+
+const clientStatusTabs: Array<{ value: ClientStatusFilter; label: string }> = [
+    { value: 'Semua', label: 'Semua' },
+    { value: 'Terbuka', label: 'Terbuka' },
+    { value: 'Ditutup', label: 'Ditutup' },
+    { value: 'Terisi', label: 'Terisi' },
+];
 
 type LowonganPageData = {
     jobs: JobPost[];
@@ -47,9 +57,10 @@ const statusTabs: Array<{ value: StatusFilter; label: string }> = [
 
 async function loadLowonganPageData(user: AppUser): Promise<LowonganPageData> {
     if (user.role === 'Klien') {
-        const [jobItems, applicationsResult] = await Promise.all([
+        const [jobItems, applicationsResult, userItems] = await Promise.all([
             getJobPosts({ clientId: user.id }),
             getApplications({ actorId: user.id, role: 'Klien' }),
+            getUsers(),
         ]);
 
         if (!applicationsResult.success) {
@@ -59,7 +70,7 @@ async function loadLowonganPageData(user: AppUser): Promise<LowonganPageData> {
         return {
             jobs: jobItems,
             applications: applicationsResult.data,
-            users: [],
+            users: userItems,
             freelancers: [],
             jobChatMessages: [],
         };
@@ -148,6 +159,8 @@ export default function Jobs() {
     const [error, setError] = useState<string | null>(null);
     const [actionError, setActionError] = useState<string | null>(null);
     const [statusFilter, setStatusFilter] = useState<StatusFilter>('Semua');
+    const [clientStatusFilter, setClientStatusFilter] =
+        useState<ClientStatusFilter>('Semua');
     const [pendingCancel, setPendingCancel] = useState<JobApplication | null>(
         null,
     );
@@ -262,6 +275,17 @@ export default function Jobs() {
               ).length;
     }
 
+    const clientFilteredJobs =
+        clientStatusFilter === 'Semua'
+            ? jobs
+            : jobs.filter((job) => job.status === clientStatusFilter);
+
+    function getClientStatusCount(status: ClientStatusFilter): number {
+        return status === 'Semua'
+            ? jobs.length
+            : jobs.filter((job) => job.status === status).length;
+    }
+
     async function handleCancel(): Promise<void> {
         if (!user || !pendingCancel || processing) {
             return;
@@ -287,10 +311,21 @@ export default function Jobs() {
             <MainLayout>
                 <div className="pt-10 pb-16">
                     {isClient ? (
-                        <>
-                            <h1 className="mb-6 font-heading text-h4 font-semibold text-text-primary">
-                                Lowongan anda ({jobs.length})
-                            </h1>
+                        <div className="flex flex-col gap-6">
+                            <div className="flex flex-col gap-1">
+                                <div className="flex flex-wrap items-center gap-3">
+                                    <h1 className="font-heading text-h4 font-semibold text-text-primary">
+                                        Lowongan Anda
+                                    </h1>
+                                    <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-pill bg-surface-elevated px-2 text-caption font-medium text-text-secondary">
+                                        {jobs.length}
+                                    </span>
+                                </div>
+                                <p className="text-small text-text-secondary">
+                                    Pantau lowongan yang Anda buka dan pelamar
+                                    yang masuk.
+                                </p>
+                            </div>
 
                             {isLoading ? (
                                 <p
@@ -306,23 +341,91 @@ export default function Jobs() {
                                         setReloadKey((value) => value + 1)
                                     }
                                 />
-                            ) : jobs.length === 0 ? (
-                                <EmptyState
-                                    title="Belum ada lowongan"
-                                    description="Buka lowongan dari brief yang sudah lengkap melalui Asisten."
-                                />
                             ) : (
-                                <div className="grid grid-cols-1 gap-x-project-grid-gap gap-y-project-row-gap md:grid-cols-2 xl:grid-cols-3">
-                                    {jobs.map((job) => (
-                                        <JobCard
-                                            key={job.id}
-                                            job={job}
-                                            meta={`${applications.filter((application) => application.jobId === job.id).length} pelamar`}
-                                        />
-                                    ))}
-                                </div>
+                                <>
+                                    <div
+                                        role="tablist"
+                                        aria-label="Filter status lowongan"
+                                        className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border-default"
+                                    >
+                                        {clientStatusTabs.map((tab) => {
+                                            const active =
+                                                clientStatusFilter ===
+                                                tab.value;
+
+                                            return (
+                                                <button
+                                                    key={tab.value}
+                                                    type="button"
+                                                    role="tab"
+                                                    aria-selected={active}
+                                                    onClick={() =>
+                                                        setClientStatusFilter(
+                                                            tab.value,
+                                                        )
+                                                    }
+                                                    className={cn(
+                                                        'inline-flex h-10 items-center gap-1.5 border-b-2 text-small font-medium transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none focus-visible:ring-inset',
+                                                        active
+                                                            ? 'border-base-turquoise text-text-primary'
+                                                            : 'border-transparent text-text-secondary hover:text-text-primary',
+                                                    )}
+                                                >
+                                                    {tab.label}
+                                                    <span className="text-caption font-normal text-text-muted">
+                                                        (
+                                                        {getClientStatusCount(
+                                                            tab.value,
+                                                        )}
+                                                        )
+                                                    </span>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+
+                                    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+                                        <div className="flex min-w-0 flex-col gap-4">
+                                            {jobs.length === 0 ? (
+                                                <EmptyState
+                                                    title="Belum ada lowongan"
+                                                    description="Buka lowongan dari brief yang sudah lengkap melalui Asisten."
+                                                />
+                                            ) : clientFilteredJobs.length ===
+                                              0 ? (
+                                                <EmptyState
+                                                    title="Belum ada lowongan"
+                                                    description={`Belum ada lowongan dengan status ${clientStatusFilter}.`}
+                                                />
+                                            ) : (
+                                                clientFilteredJobs.map(
+                                                    (job) => (
+                                                        <ClientJobCard
+                                                            key={job.id}
+                                                            job={job}
+                                                            applications={
+                                                                applications
+                                                            }
+                                                            usersById={
+                                                                usersById
+                                                            }
+                                                        />
+                                                    ),
+                                                )
+                                            )}
+                                        </div>
+
+                                        <aside aria-label="Informasi lowongan">
+                                            <ClientJobsSidebar
+                                                jobs={jobs}
+                                                applications={applications}
+                                                usersById={usersById}
+                                            />
+                                        </aside>
+                                    </div>
+                                </>
                             )}
-                        </>
+                        </div>
                     ) : (
                         <div className="flex flex-col gap-6">
                             <div className="flex flex-col gap-1">
