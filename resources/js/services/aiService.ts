@@ -490,6 +490,7 @@ export async function compareApplicants(input: {
                 applicationId: application.id,
                 freelancerId: freelancer.id,
                 fullName: user.fullName,
+                avatarUrl: user.avatarUrl,
                 title: freelancer.title,
                 rating: freelancer.rating,
                 reviewCount: freelancer.reviewCount,

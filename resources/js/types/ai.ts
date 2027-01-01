@@ -60,6 +60,7 @@ export type ApplicantComparisonItem = {
     applicationId: string;
     freelancerId: string;
     fullName: string;
+    avatarUrl: string;
     title: string;
     rating: number;
     reviewCount: number;

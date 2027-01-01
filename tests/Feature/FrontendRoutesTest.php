@@ -17,6 +17,11 @@ test('renders inertia pages', function (string $uri, string $component) {
     'assistant' => ['/asisten', 'assistant'],
     'assistant with brief' => ['/asisten/143bb683-4b0f-4a89-b67d-e52224284ee5', 'assistant'],
     'room' => ['/room/bad7572b-3752-43a2-9f75-653abadcb3c5', 'room'],
+    'jobs' => ['/lowongan', 'jobs'],
+    'job' => [
+        '/lowongan/43c8811b-30fb-472f-8a5c-c00fad2214b6',
+        'job',
+    ],
 ]);
 
 test('rejects non-uuid-v4 ids', function (string $uri) {
@@ -28,4 +33,8 @@ test('rejects non-uuid-v4 ids', function (string $uri) {
     'assistant with non-v4 uuid' => ['/asisten/143bb683-4b0f-1a89-b67d-e52224284ee5'],
     'room with short id' => ['/room/room-1'],
     'room with non-v4 uuid' => ['/room/bad7572b-3752-13a2-9f75-653abadcb3c5'],
+    'job with short id' => ['/lowongan/lowongan-1'],
+    'job with non-v4 uuid' => [
+        '/lowongan/43c8811b-30fb-472f-1a5c-c00fad2214b6',
+    ],
 ]);

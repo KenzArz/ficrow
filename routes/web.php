@@ -12,6 +12,10 @@ Route::inertia('/proyek', 'projects')->name('projects');
 Route::inertia('/proyek/{projectId}', 'project')
     ->where('projectId', $uuidV4Pattern)
     ->name('project');
+Route::inertia('/lowongan', 'jobs')->name('jobs');
+Route::inertia('/lowongan/{jobId}', 'job')
+    ->where('jobId', $uuidV4Pattern)
+    ->name('job');
 Route::inertia('/asisten/{briefId?}', 'assistant')
     ->where('briefId', $uuidV4Pattern)
     ->name('assistant');
