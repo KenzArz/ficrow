@@ -265,7 +265,12 @@ export function JobChatSidebar({
                     )}
                 </div>
             ) : (
-                <div className="min-h-0 flex-1 overflow-y-auto bg-surface-page px-3 py-4">
+                <div
+                    className="min-h-0 flex-1 overflow-y-auto bg-surface-page bg-cover bg-center px-3 py-4"
+                    style={{
+                        backgroundImage: "url('/images/background-chat.webp')",
+                    }}
+                >
                     <div className="flex flex-col gap-3">
                         {threadMessages.length === 0 ? (
                             <p className="py-8 text-center text-small text-text-secondary">

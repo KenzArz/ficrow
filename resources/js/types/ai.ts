@@ -68,7 +68,6 @@ export type ApplicantComparisonItem = {
     skills: string[];
     matchingSkills: string[];
     proposedAmount: number;
-    message: string;
     createdAt: string;
 };
 

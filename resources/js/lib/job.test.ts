@@ -123,16 +123,13 @@ describe('job utilities', () => {
         ).toEqual({
             proposedAmount:
                 'Harga yang diajukan harus berupa bilangan bulat lebih dari 0.',
-            message: 'Pesan lamaran wajib diisi.',
         });
         expect(
             validateApplicationInput({
                 proposedAmount: 500000,
                 message: 'a'.repeat(501),
             }),
-        ).toEqual({
-            message: 'Pesan lamaran maksimal 500 karakter.',
-        });
+        ).toEqual({});
     });
 
     it('builds brief snapshot and category skills', () => {

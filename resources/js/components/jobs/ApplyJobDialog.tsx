@@ -4,10 +4,7 @@ import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { formatCurrency } from '@/lib/format';
-import {
-    APPLICATION_MESSAGE_MAX_LENGTH,
-    validateApplicationInput,
-} from '@/lib/job';
+import { validateApplicationInput } from '@/lib/job';
 import { useFocusTrap } from '@/lib/useFocusTrap';
 import { createApplication } from '@/services/dataService';
 import type { JobPost } from '@/types/models';
@@ -27,10 +24,8 @@ export function ApplyJobDialog({
 }: ApplyJobDialogProps) {
     const titleId = useId();
     const amountId = useId();
-    const messageId = useId();
     const dialogRef = useRef<HTMLDivElement>(null);
     const [amount, setAmount] = useState(String(job.budget));
-    const [message, setMessage] = useState('');
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [formError, setFormError] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState(false);
@@ -63,7 +58,6 @@ export function ApplyJobDialog({
         const proposedAmount = Number(amount);
         const validationErrors = validateApplicationInput({
             proposedAmount,
-            message,
         });
 
         setErrors(validationErrors);
@@ -79,7 +73,6 @@ export function ApplyJobDialog({
             jobId: job.id,
             freelancerId,
             proposedAmount,
-            message,
         });
 
         if (!result.success) {
@@ -146,7 +139,8 @@ export function ApplyJobDialog({
                                 {formatCurrency(job.budget)}
                             </span>
                             . Anda dapat menyetujui budget tersebut atau
-                            mengajukan harga lain.
+                            mengajukan harga lain. Diskusikan detailnya dengan
+                            klien melalui chat di sidebar.
                         </p>
 
                         <div className="flex flex-col gap-1.5">
@@ -189,61 +183,6 @@ export function ApplyJobDialog({
                             {errors.proposedAmount && (
                                 <p className="text-caption text-semantic-error-shade">
                                     {errors.proposedAmount}
-                                </p>
-                            )}
-                        </div>
-
-                        <div className="flex flex-col gap-1.5">
-                            <div className="flex items-center justify-between gap-2">
-                                <label
-                                    htmlFor={messageId}
-                                    className="text-small font-medium text-text-primary"
-                                >
-                                    Pesan lamaran{' '}
-                                    <span
-                                        aria-hidden="true"
-                                        className="text-semantic-error-shade"
-                                    >
-                                        *
-                                    </span>
-                                </label>
-                                <span
-                                    className={
-                                        message.length >
-                                        APPLICATION_MESSAGE_MAX_LENGTH
-                                            ? 'text-caption text-semantic-error-shade'
-                                            : 'text-caption text-text-muted'
-                                    }
-                                >
-                                    {message.length}/
-                                    {APPLICATION_MESSAGE_MAX_LENGTH}
-                                </span>
-                            </div>
-                            <textarea
-                                id={messageId}
-                                value={message}
-                                rows={4}
-                                required
-                                disabled={submitting}
-                                aria-invalid={Boolean(errors.message)}
-                                placeholder="Ceritakan singkat pendekatan dan pengalaman Anda..."
-                                onChange={(event) => {
-                                    setMessage(event.target.value);
-
-                                    if (errors.message) {
-                                        setErrors((current) => {
-                                            const next = { ...current };
-                                            delete next.message;
-
-                                            return next;
-                                        });
-                                    }
-                                }}
-                                className="min-h-24 w-full resize-none rounded-sm border border-border-strong bg-surface-page p-3 text-small leading-relaxed text-text-primary placeholder:text-text-muted focus-visible:border-base-turquoise focus-visible:ring-1 focus-visible:ring-base-turquoise focus-visible:outline-none disabled:opacity-50"
-                            />
-                            {errors.message && (
-                                <p className="text-caption text-semantic-error-shade">
-                                    {errors.message}
                                 </p>
                             )}
                         </div>

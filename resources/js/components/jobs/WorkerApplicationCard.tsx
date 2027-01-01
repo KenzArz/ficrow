@@ -119,15 +119,6 @@ export function WorkerApplicationCard({
                 </div>
             </div>
 
-            <div className="flex flex-col gap-1 text-small">
-                <span className="text-caption text-text-muted">
-                    Pesan lamaran
-                </span>
-                <p className="leading-relaxed text-text-secondary">
-                    {application.message}
-                </p>
-            </div>
-
             <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border-default pt-3">
                 <Link
                     href={jobRoute.url(job.id)}

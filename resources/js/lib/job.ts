@@ -7,7 +7,6 @@ import type {
 } from '@/types/models';
 
 export const APPLICATION_EXPIRY_HOURS = 36;
-export const APPLICATION_MESSAGE_MAX_LENGTH = 500;
 export const JOB_CHAT_MESSAGE_MAX_LENGTH = 1000;
 
 const CATEGORY_SKILLS: Record<string, string[]> = {
@@ -244,7 +243,7 @@ export function validateJobPostInput(
 
 export type JobApplicationInput = {
     proposedAmount: number;
-    message: string;
+    message?: string;
 };
 
 export function validateApplicationInput(
@@ -258,14 +257,6 @@ export function validateApplicationInput(
     ) {
         errors.proposedAmount =
             'Harga yang diajukan harus berupa bilangan bulat lebih dari 0.';
-    }
-
-    const message = typeof input.message === 'string' ? input.message : '';
-
-    if (!message.trim()) {
-        errors.message = 'Pesan lamaran wajib diisi.';
-    } else if (message.length > APPLICATION_MESSAGE_MAX_LENGTH) {
-        errors.message = `Pesan lamaran maksimal ${APPLICATION_MESSAGE_MAX_LENGTH} karakter.`;
     }
 
     return errors;

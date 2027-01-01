@@ -223,10 +223,6 @@ export function ApplicantComparisonDialog({
                                                 )}
                                             </div>
 
-                                            <p className="text-small leading-relaxed text-text-secondary">
-                                                {applicant.message}
-                                            </p>
-
                                             <span className="text-caption text-text-muted">
                                                 Dikirim{' '}
                                                 {formatRelativeTime(

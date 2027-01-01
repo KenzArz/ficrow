@@ -501,7 +501,6 @@ export async function compareApplicants(input: {
                     freelancer.skills,
                 ),
                 proposedAmount: application.proposedAmount,
-                message: application.message,
                 createdAt: application.createdAt,
             };
         })

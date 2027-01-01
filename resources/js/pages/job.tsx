@@ -6,12 +6,10 @@ import { ApplyJobDialog } from '@/components/jobs/ApplyJobDialog';
 import { JobApplicantList } from '@/components/jobs/JobApplicantList';
 import { JobChatSidebar } from '@/components/jobs/JobChatSidebar';
 import { JobSummaryCard } from '@/components/jobs/JobSummaryCard';
-import { ApplicationStatusBadge } from '@/components/jobs/JobStatusBadge';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useAuth } from '@/context/AuthContext';
 import MainLayout from '@/layouts/MainLayout';
-import { formatCurrency, formatDateTime } from '@/lib/format';
 import { jobs as jobsRoute, room as roomRoute } from '@/routes';
 import {
     acceptApplication,
@@ -529,110 +527,42 @@ export default function JobPage() {
                                         />
                                     </section>
                                 </>
-                            ) : (
-                                <section className="flex flex-col gap-4 rounded-card border border-border-default bg-surface-elevated p-5">
-                                    {ownApplication ? (
-                                        <>
-                                            <div className="flex flex-wrap items-center justify-between gap-3">
-                                                <h2 className="font-heading text-h5 font-semibold text-text-primary">
-                                                    Status Lamaran
-                                                </h2>
-                                                <ApplicationStatusBadge
-                                                    status={
-                                                        ownApplication.status
-                                                    }
-                                                />
-                                            </div>
-                                            <div className="grid grid-cols-1 gap-x-6 gap-y-2 rounded-sm bg-surface-page px-4 py-3 sm:grid-cols-2">
-                                                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-small">
-                                                    <span className="text-text-secondary">
-                                                        Harga diajukan
-                                                    </span>
-                                                    <span className="font-medium text-text-primary">
-                                                        {formatCurrency(
-                                                            ownApplication.proposedAmount,
-                                                        )}
-                                                    </span>
-                                                </div>
-                                                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-small">
-                                                    <span className="text-text-secondary">
-                                                        Dikirim
-                                                    </span>
-                                                    <span className="text-text-primary">
-                                                        {formatDateTime(
-                                                            ownApplication.createdAt,
-                                                        )}
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div className="flex flex-col gap-1 text-small">
-                                                <span className="text-caption text-text-muted">
-                                                    Pesan lamaran
-                                                </span>
-                                                <p className="leading-relaxed text-text-secondary">
-                                                    {ownApplication.message}
-                                                </p>
-                                            </div>
-                                            {ownApplication.status ===
-                                                'Diterima' &&
-                                                ownApplication.roomId && (
-                                                    <div>
-                                                        <Button
-                                                            variant="primary"
-                                                            size="md"
-                                                            onClick={() => {
-                                                                if (
-                                                                    ownApplication.roomId
-                                                                ) {
-                                                                    router.visit(
-                                                                        roomRoute.url(
-                                                                            ownApplication.roomId,
-                                                                        ),
-                                                                    );
-                                                                }
-                                                            }}
-                                                        >
-                                                            Buka Room
-                                                        </Button>
-                                                    </div>
-                                                )}
-                                            {ownApplication.status ===
-                                                'Terkirim' && (
-                                                <p className="text-caption text-text-muted">
-                                                    Lamaran akan otomatis
-                                                    ditolak jika tidak diproses
-                                                    dalam 36 jam.
-                                                </p>
-                                            )}
-                                        </>
-                                    ) : job.status === 'Terbuka' ? (
-                                        <div className="flex flex-col items-start gap-3">
-                                            <h2 className="font-heading text-h5 font-semibold text-text-primary">
-                                                Tertarik dengan lowongan ini?
-                                            </h2>
-                                            <p className="text-small text-text-secondary">
-                                                Kirim lamaran dengan harga yang
-                                                Anda ajukan dan pesan singkat.
-                                            </p>
-                                            <Button
-                                                variant="primary"
-                                                size="md"
-                                                onClick={() =>
-                                                    setApplyDialogOpen(true)
-                                                }
-                                            >
-                                                Lamar
-                                            </Button>
-                                        </div>
-                                    ) : (
-                                        <p className="text-small text-text-secondary">
-                                            {job.status === 'Terisi'
-                                                ? 'Lowongan ini sudah terisi.'
-                                                : 'Lowongan ini sudah ditutup sehingga tidak dapat dilamar.'}
-                                        </p>
-                                    )}
-                                </section>
-                            )}
+                            ) : ownApplication?.status === 'Diterima' &&
+                              ownApplication.roomId ? (
+                                <div className="flex flex-wrap items-center justify-end gap-2">
+                                    <Button
+                                        variant="primary"
+                                        size="md"
+                                        onClick={() => {
+                                            if (ownApplication.roomId) {
+                                                router.visit(
+                                                    roomRoute.url(
+                                                        ownApplication.roomId,
+                                                    ),
+                                                );
+                                            }
+                                        }}
+                                    >
+                                        Buka Room
+                                    </Button>
+                                </div>
+                            ) : !ownApplication && job.status === 'Terbuka' ? (
+                                <div className="flex flex-wrap items-center justify-end gap-2">
+                                    <Button
+                                        variant="primary"
+                                        size="md"
+                                        onClick={() => setApplyDialogOpen(true)}
+                                    >
+                                        Lamar
+                                    </Button>
+                                </div>
+                            ) : !ownApplication ? (
+                                <p className="text-small text-text-secondary">
+                                    {job.status === 'Terisi'
+                                        ? 'Lowongan ini sudah terisi.'
+                                        : 'Lowongan ini sudah ditutup sehingga tidak dapat dilamar.'}
+                                </p>
+                            ) : null}
                         </div>
 
                         <aside

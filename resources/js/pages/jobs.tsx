@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import { JobCard } from '@/components/jobs/JobCard';
 import { WorkerApplicationCard } from '@/components/jobs/WorkerApplicationCard';
+import { WorkerDraftCard } from '@/components/jobs/WorkerDraftCard';
 import { WorkerJobsSidebar } from '@/components/jobs/WorkerJobsSidebar';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -11,6 +12,7 @@ import { cn } from '@/lib/utils';
 import {
     cancelApplication,
     getApplications,
+    getFreelancerJobChatMessages,
     getFreelancers,
     getJobPosts,
     getUsers,
@@ -20,20 +22,23 @@ import type {
     ApplicationStatus,
     Freelancer,
     JobApplication,
+    JobChatMessage,
     JobPost,
 } from '@/types/models';
 
-type StatusFilter = 'Semua' | ApplicationStatus;
+type StatusFilter = 'Semua' | 'Draft' | ApplicationStatus;
 
 type LowonganPageData = {
     jobs: JobPost[];
     applications: JobApplication[];
     users: AppUser[];
     freelancers: Freelancer[];
+    jobChatMessages: JobChatMessage[];
 };
 
 const statusTabs: Array<{ value: StatusFilter; label: string }> = [
     { value: 'Semua', label: 'Semua' },
+    { value: 'Draft', label: 'Draft' },
     { value: 'Terkirim', label: 'Terkirim' },
     { value: 'Diterima', label: 'Diterima' },
     { value: 'Ditolak', label: 'Ditolak' },
@@ -56,19 +61,30 @@ async function loadLowonganPageData(user: AppUser): Promise<LowonganPageData> {
             applications: applicationsResult.data,
             users: [],
             freelancers: [],
+            jobChatMessages: [],
         };
     }
 
-    const [jobItems, applicationsResult, userItems, freelancerItems] =
-        await Promise.all([
-            getJobPosts(),
-            getApplications({ actorId: user.id, role: 'Freelancer' }),
-            getUsers(),
-            getFreelancers(),
-        ]);
+    const [
+        jobItems,
+        applicationsResult,
+        userItems,
+        freelancerItems,
+        chatMessagesResult,
+    ] = await Promise.all([
+        getJobPosts(),
+        getApplications({ actorId: user.id, role: 'Freelancer' }),
+        getUsers(),
+        getFreelancers(),
+        getFreelancerJobChatMessages(user.id),
+    ]);
 
     if (!applicationsResult.success) {
         throw new Error(applicationsResult.error.message);
+    }
+
+    if (!chatMessagesResult.success) {
+        throw new Error(chatMessagesResult.error.message);
     }
 
     return {
@@ -76,6 +92,7 @@ async function loadLowonganPageData(user: AppUser): Promise<LowonganPageData> {
         applications: applicationsResult.data,
         users: userItems,
         freelancers: freelancerItems,
+        jobChatMessages: chatMessagesResult.data,
     };
 }
 
@@ -124,6 +141,9 @@ export default function Jobs() {
     const [applications, setApplications] = useState<JobApplication[]>([]);
     const [users, setUsers] = useState<AppUser[]>([]);
     const [freelancers, setFreelancers] = useState<Freelancer[]>([]);
+    const [jobChatMessages, setJobChatMessages] = useState<JobChatMessage[]>(
+        [],
+    );
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [actionError, setActionError] = useState<string | null>(null);
@@ -153,6 +173,7 @@ export default function Jobs() {
                 setApplications(data.applications);
                 setUsers(data.users);
                 setFreelancers(data.freelancers);
+                setJobChatMessages(data.jobChatMessages);
             })
             .catch((loadError: unknown) => {
                 if (!active) {
@@ -188,14 +209,52 @@ export default function Jobs() {
     const jobsById = new Map(jobs.map((job) => [job.id, job] as const));
     const usersById = new Map(users.map((item) => [item.id, item] as const));
     const freelancer = freelancers.find((item) => item.id === user.id);
+    const appliedJobIds = new Set(
+        applications.map((application) => application.jobId),
+    );
+    const draftEntries = Array.from(
+        jobChatMessages.reduce((map, message) => {
+            if (appliedJobIds.has(message.jobId)) {
+                return map;
+            }
+
+            const existing = map.get(message.jobId);
+
+            if (
+                !existing ||
+                message.createdAt.localeCompare(existing.createdAt) > 0
+            ) {
+                map.set(message.jobId, message);
+            }
+
+            return map;
+        }, new Map<string, JobChatMessage>()),
+    )
+        .map(([jobId, lastMessage]) => ({
+            job: jobsById.get(jobId),
+            lastMessage,
+        }))
+        .filter(
+            (entry): entry is { job: JobPost; lastMessage: JobChatMessage } =>
+                Boolean(entry.job),
+        )
+        .sort((first, second) =>
+            second.lastMessage.createdAt.localeCompare(
+                first.lastMessage.createdAt,
+            ),
+        );
     const filteredApplications =
-        statusFilter === 'Semua'
+        statusFilter === 'Semua' || statusFilter === 'Draft'
             ? applications
             : applications.filter(
                   (application) => application.status === statusFilter,
               );
 
     function getStatusCount(status: StatusFilter): number {
+        if (status === 'Draft') {
+            return draftEntries.length;
+        }
+
         return status === 'Semua'
             ? applications.length
             : applications.filter(
@@ -348,8 +407,36 @@ export default function Jobs() {
 
                                     <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
                                         <div className="flex min-w-0 flex-col gap-4">
-                                            {filteredApplications.length ===
-                                            0 ? (
+                                            {statusFilter === 'Draft' ? (
+                                                draftEntries.length === 0 ? (
+                                                    <EmptyState
+                                                        title="Belum ada draft"
+                                                        description="Lowongan yang sudah Anda chat tetapi belum dilamar akan muncul di sini."
+                                                    />
+                                                ) : (
+                                                    draftEntries.map(
+                                                        ({
+                                                            job,
+                                                            lastMessage,
+                                                        }) => (
+                                                            <WorkerDraftCard
+                                                                key={job.id}
+                                                                job={job}
+                                                                client={usersById.get(
+                                                                    job.clientId,
+                                                                )}
+                                                                lastMessage={
+                                                                    lastMessage
+                                                                }
+                                                                currentUserId={
+                                                                    user.id
+                                                                }
+                                                            />
+                                                        ),
+                                                    )
+                                                )
+                                            ) : filteredApplications.length ===
+                                              0 ? (
                                                 <EmptyState
                                                     title="Belum ada lamaran"
                                                     description={

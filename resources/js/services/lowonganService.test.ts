@@ -10,6 +10,7 @@ import {
     getApplications,
     getFreelancerChatById,
     getFreelancerChats,
+    getFreelancerJobChatMessages,
     getJobChatMessages,
     getJobPostById,
     getJobPosts,
@@ -150,6 +151,31 @@ describe('lowongan dataService', () => {
         expect(after.success).toBe(true);
         if (after.success) {
             expect(after.data).toHaveLength(4);
+        }
+
+        const nadiaChats = await getFreelancerJobChatMessages(nadia);
+        expect(nadiaChats.success).toBe(true);
+        if (nadiaChats.success) {
+            expect(nadiaChats.data).toHaveLength(2);
+            expect(
+                nadiaChats.data.every(
+                    (message) =>
+                        message.freelancerId === nadia &&
+                        message.jobId === uxJobId,
+                ),
+            ).toBe(true);
+        }
+
+        const sintaChats = await getFreelancerJobChatMessages(sinta);
+        expect(sintaChats.success).toBe(true);
+        if (sintaChats.success) {
+            expect(sintaChats.data).toEqual([]);
+        }
+
+        const wrongRoleChats = await getFreelancerJobChatMessages(rafi);
+        expect(wrongRoleChats.success).toBe(false);
+        if (!wrongRoleChats.success) {
+            expect(wrongRoleChats.error.code).toBe('FORBIDDEN');
         }
     });
 
@@ -423,7 +449,7 @@ describe('lowongan dataService', () => {
         if (!invalid.success) {
             expect(invalid.error.code).toBe('VALIDATION_FAILED');
             expect(invalid.error.details).toHaveProperty('proposedAmount');
-            expect(invalid.error.details).toHaveProperty('message');
+            expect(invalid.error.details).not.toHaveProperty('message');
         }
 
         const wrongRole = await createApplication(

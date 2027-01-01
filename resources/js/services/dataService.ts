@@ -919,7 +919,7 @@ export async function createApplication(
         jobId: string;
         freelancerId: string;
         proposedAmount: number;
-        message: string;
+        message?: string;
     },
     now: Date = new Date(),
 ): Promise<ServiceResult<JobApplication>> {
@@ -981,7 +981,7 @@ export async function createApplication(
         jobId: job.id,
         freelancerId: freelancer.id,
         proposedAmount: input.proposedAmount,
-        message: input.message.trim(),
+        message: input.message?.trim() ?? '',
         status: 'Terkirim',
         roomId: null,
         createdAt: now.toISOString(),
@@ -1264,6 +1264,31 @@ export async function getJobChatMessages(input: {
                 message.jobId === input.jobId &&
                 (!freelancerId || message.freelancerId === freelancerId),
         )
+        .sort((first, second) =>
+            first.createdAt.localeCompare(second.createdAt),
+        );
+
+    return { success: true, data: copy(messages) };
+}
+
+export async function getFreelancerJobChatMessages(
+    freelancerId: string,
+): Promise<ServiceResult<JobChatMessage[]>> {
+    const freelancer = users.find((item) => item.id === freelancerId);
+
+    if (!freelancer) {
+        return serviceFailure('NOT_FOUND', 'Pengguna tidak ditemukan.');
+    }
+
+    if (freelancer.role !== 'Freelancer') {
+        return serviceFailure(
+            'FORBIDDEN',
+            'Hanya freelancer yang dapat melihat daftar chat ini.',
+        );
+    }
+
+    const messages = jobChatMessages
+        .filter((message) => message.freelancerId === freelancerId)
         .sort((first, second) =>
             first.createdAt.localeCompare(second.createdAt),
         );

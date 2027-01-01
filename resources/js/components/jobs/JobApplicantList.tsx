@@ -91,10 +91,6 @@ export function JobApplicantList({
 
                         <SkillPills skills={freelancer.skills} />
 
-                        <p className="text-small leading-relaxed text-text-secondary">
-                            {application.message}
-                        </p>
-
                         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-default pt-3">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-text-secondary">
                                 <span>
