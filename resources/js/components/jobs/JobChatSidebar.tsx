@@ -266,10 +266,9 @@ export function JobChatSidebar({
                 </div>
             ) : (
                 <div
-                    className="min-h-0 flex-1 overflow-y-auto bg-surface-elevated bg-cover bg-center px-3 py-4"
+                    className="min-h-0 flex-1 overflow-y-auto bg-surface-page bg-cover bg-center px-3 py-4"
                     style={{
-                        backgroundImage:
-                            "linear-gradient(rgba(35, 46, 56, 0.84), rgba(35, 46, 56, 0.84)), url('/images/background-chat.webp')",
+                        backgroundImage: "url('/images/background-chat.webp')",
                     }}
                 >
                     <div className="flex flex-col gap-3">
@@ -293,9 +292,7 @@ export function JobChatSidebar({
                                         <div
                                             className={cn(
                                                 'max-w-[85%] rounded-card px-3 py-2 text-small leading-relaxed whitespace-pre-wrap',
-                                                own
-                                                    ? 'bg-base-turquoise text-text-on-primary'
-                                                    : 'bg-surface-raised text-text-primary',
+                                                'bg-surface-raised text-text-primary',
                                             )}
                                         >
                                             {message.content}
