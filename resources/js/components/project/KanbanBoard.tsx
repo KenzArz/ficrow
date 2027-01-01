@@ -201,7 +201,7 @@ function KanbanColumn({
                     <button
                         type="button"
                         onClick={onAdd}
-                        className="mt-2 inline-flex shrink-0 items-center gap-1.5 self-start rounded-sm px-2 py-1.5 text-left text-small font-medium text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
+                        className="mt-2 inline-flex shrink-0 items-center gap-1.5 self-start rounded-sm px-2 py-1.5 text-left text-small font-medium text-text-primary transition-colors hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
                     >
                         <Plus
                             aria-hidden="true"
