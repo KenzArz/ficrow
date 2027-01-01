@@ -1,18 +1,31 @@
 import { SkillPills } from '@/components/assistant/SkillPills';
-import { JobStatusBadge } from '@/components/jobs/JobStatusBadge';
+import {
+    ApplicationStatusBadge,
+    JobStatusBadge,
+} from '@/components/jobs/JobStatusBadge';
 import { Avatar } from '@/components/ui/Avatar';
-import { formatCurrency, formatDate, formatDurationDays } from '@/lib/format';
-import type { AppUser, JobPost } from '@/types/models';
+import {
+    formatCurrency,
+    formatDate,
+    formatDateTime,
+    formatDurationDays,
+} from '@/lib/format';
+import type { AppUser, JobApplication, JobPost } from '@/types/models';
 
 type JobSummaryCardProps = {
     job: JobPost;
     client?: AppUser;
+    application?: JobApplication;
 };
 
 const detailItemClassName =
     'flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-small';
 
-export function JobSummaryCard({ job, client }: JobSummaryCardProps) {
+export function JobSummaryCard({
+    job,
+    client,
+    application,
+}: JobSummaryCardProps) {
     return (
         <article className="flex flex-col gap-4 rounded-card border border-border-default bg-surface-elevated p-5">
             <div className="flex flex-col gap-3">
@@ -20,7 +33,15 @@ export function JobSummaryCard({ job, client }: JobSummaryCardProps) {
                     <span className="inline-flex h-6 items-center rounded-pill border border-border-strong bg-surface-raised px-2.5 text-caption text-text-secondary">
                         {job.category}
                     </span>
-                    <JobStatusBadge status={job.status} size="sm" />
+                    <div className="flex flex-wrap items-center gap-1.5">
+                        <JobStatusBadge status={job.status} size="sm" />
+                        {application && (
+                            <ApplicationStatusBadge
+                                status={application.status}
+                                size="sm"
+                            />
+                        )}
+                    </div>
                 </div>
 
                 <div className="flex flex-col gap-1.5">
@@ -53,8 +74,26 @@ export function JobSummaryCard({ job, client }: JobSummaryCardProps) {
             {job.skills.length > 0 && <SkillPills skills={job.skills} />}
 
             <div className="grid grid-cols-1 gap-x-6 gap-y-2 rounded-sm bg-surface-page px-4 py-3 sm:grid-cols-2">
+                {application && (
+                    <>
+                        <div className={detailItemClassName}>
+                            <span className="text-text-secondary">
+                                Penawaran Anda
+                            </span>
+                            <span className="font-medium text-text-primary">
+                                {formatCurrency(application.proposedAmount)}
+                            </span>
+                        </div>
+                        <div className={detailItemClassName}>
+                            <span className="text-text-secondary">Dikirim</span>
+                            <span className="text-text-primary">
+                                {formatDateTime(application.createdAt)}
+                            </span>
+                        </div>
+                    </>
+                )}
                 <div className={detailItemClassName}>
-                    <span className="text-text-secondary">Budget</span>
+                    <span className="text-text-secondary">Budget klien</span>
                     <span className="font-medium text-text-primary">
                         {formatCurrency(job.budget)}
                     </span>

@@ -464,6 +464,7 @@ export default function JobPage() {
                                         ? undefined
                                         : usersById.get(job.clientId)
                                 }
+                                application={ownApplication ?? undefined}
                             />
 
                             {actionError && (
