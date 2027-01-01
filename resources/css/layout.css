@@ -11,7 +11,7 @@
     --layout-dashboard-hero-height: clamp(260px, 42svh, 340px);
     --layout-hero-input-width: 616px;
     --layout-offer-card-height: 106px;
-    --layout-filter-height: 50px;
+    --layout-filter-height: 44px;
     --layout-chat-input-min-height: 50px;
     --layout-project-grid-columns: 3;
     --layout-project-card-width: 360px;

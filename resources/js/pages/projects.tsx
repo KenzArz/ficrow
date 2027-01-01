@@ -79,8 +79,8 @@ export default function Projects() {
         <>
             <Head title="Proyek" />
             <MainLayout>
-                <div className="pt-16 pb-20">
-                    <h1 className="mb-8 font-heading text-h3 font-semibold text-text-primary">
+                <div className="pt-10 pb-16">
+                    <h1 className="mb-6 font-heading text-h4 font-semibold text-text-primary">
                         Proyek anda ({visibleProjects.length})
                     </h1>
 
@@ -96,12 +96,12 @@ export default function Projects() {
                                         </span>
                                         <ChevronDown
                                             aria-hidden="true"
-                                            className="size-5"
+                                            className="size-4"
                                             strokeWidth={1.75}
                                         />
                                     </>
                                 }
-                                triggerClassName="h-filter gap-3 rounded-pill border border-base-white/70 px-6 text-h4 font-medium text-text-primary hover:opacity-100 hover:bg-surface-raised"
+                                triggerClassName="h-filter gap-2 rounded-pill border border-base-white/70 px-5 text-body font-medium text-text-primary hover:opacity-100 hover:bg-surface-raised"
                                 items={[
                                     {
                                         label: 'Semua Kategori',
@@ -126,12 +126,12 @@ export default function Projects() {
                                         </span>
                                         <ChevronDown
                                             aria-hidden="true"
-                                            className="size-5"
+                                            className="size-4"
                                             strokeWidth={1.75}
                                         />
                                     </>
                                 }
-                                triggerClassName="h-filter gap-3 rounded-pill border border-base-white/70 px-6 text-h4 font-medium text-text-primary hover:opacity-100 hover:bg-surface-raised"
+                                triggerClassName="h-filter gap-2 rounded-pill border border-base-white/70 px-5 text-body font-medium text-text-primary hover:opacity-100 hover:bg-surface-raised"
                                 items={[
                                     {
                                         label: 'Semua Status',
@@ -159,12 +159,12 @@ export default function Projects() {
                                     </span>
                                     <ChevronDown
                                         aria-hidden="true"
-                                        className="size-5"
+                                        className="size-4"
                                         strokeWidth={1.75}
                                     />
                                 </>
                             }
-                            triggerClassName="gap-2 rounded-pill text-h4 font-medium text-text-primary"
+                            triggerClassName="gap-1.5 rounded-pill text-body font-medium text-text-primary"
                             items={[
                                 {
                                     label: 'Deadline',

@@ -76,7 +76,7 @@ export function ProjectTopbar({
                         />
                     </IconButton>
                 )}
-                <h1 className="truncate text-body font-semibold text-text-primary">
+                <h1 className="truncate text-h5 font-medium text-text-primary">
                     {project.title}
                 </h1>
                 <span className="inline-flex shrink-0 items-center gap-1.5 text-caption text-text-secondary">
