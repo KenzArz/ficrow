@@ -109,7 +109,7 @@ export function FreelancerJobPanel({
                             Detail Lowongan
                         </h2>
 
-                        <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                        <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
                             <div className="flex min-h-0 flex-col gap-4 xl:overflow-y-auto xl:pr-1">
                                 <section className="flex flex-col gap-4 rounded-card border border-border-default bg-surface-elevated p-5">
                                     <div className="flex flex-wrap items-center justify-between gap-2">

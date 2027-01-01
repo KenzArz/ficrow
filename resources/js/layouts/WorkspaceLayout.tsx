@@ -36,15 +36,27 @@ export default function WorkspaceLayout({
                 {children}
             </main>
 
+            {!isPanelCollapsed && panel && panelMode === 'overlay' && (
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-y-0 right-0 z-10 bg-base-charcoal/60"
+                    style={{
+                        left: isSidebarCollapsed
+                            ? 0
+                            : 'var(--layout-workspace-sidebar-width)',
+                    }}
+                />
+            )}
+
             {!isPanelCollapsed &&
                 panel &&
                 (panelMode === 'overlay' ? (
                     <aside
-                        className="absolute inset-y-0 right-0 z-20 flex flex-col overflow-hidden border-l border-border-default bg-surface-raised shadow-2xl"
+                        className="absolute inset-y-0 right-0 z-20 flex w-[min(1160px,calc(100vw-var(--layout-workspace-sidebar-width)-200px))] flex-col overflow-hidden border-l border-border-default bg-surface-raised shadow-2xl"
                         style={{
-                            left: isSidebarCollapsed
-                                ? 0
-                                : 'var(--layout-workspace-sidebar-width)',
+                            width: isSidebarCollapsed
+                                ? 'min(1160px, calc(100vw - 200px))'
+                                : 'min(1160px, calc(100vw - var(--layout-workspace-sidebar-width) - 200px))',
                         }}
                     >
                         {panel}
