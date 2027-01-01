@@ -7,6 +7,8 @@ import {
     Link2,
     ListChecks,
     Paperclip,
+    Plus,
+    Upload,
     X,
 } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -14,7 +16,9 @@ import type { ChangeEvent, FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { DropdownMenu } from '@/components/ui/DropdownMenu';
 import { IconButton } from '@/components/ui/IconButton';
+import { AddLinkDialog } from '@/components/project/AddLinkDialog';
 import { DueDatePicker } from '@/components/project/DueDatePicker';
+import { getLinkHostname, LinkFavicon } from '@/components/project/LinkFavicon';
 import { TaskLabelPicker } from '@/components/project/TaskLabelPicker';
 import { TaskPriority } from '@/components/project/TaskPriority';
 import { TaskStatusIcon } from '@/components/project/TaskStatusIcon';
@@ -102,6 +106,8 @@ export function AddTaskDialog({
     const [checklistOpen, setChecklistOpen] = useState(false);
     const [linksOpen, setLinksOpen] = useState(false);
     const [attachmentsOpen, setAttachmentsOpen] = useState(false);
+    const [linkDialogOpen, setLinkDialogOpen] = useState(false);
+    const [isDraggingFiles, setIsDraggingFiles] = useState(false);
     const [titleError, setTitleError] = useState<string | null>(null);
     const [dueDateError, setDueDateError] = useState<string | null>(null);
     const [formError, setFormError] = useState<string | null>(null);
@@ -163,20 +169,12 @@ export function AddTaskDialog({
         setChecklist((items) => items.filter((item) => item.id !== id));
     }
 
-    function addLink(): void {
+    function handleAddLink(link: { title: string; url: string }): void {
         setLinks((items) => [
             ...items,
-            { id: crypto.randomUUID(), title: '', url: '' },
+            { id: crypto.randomUUID(), title: link.title, url: link.url },
         ]);
         setLinksOpen(true);
-    }
-
-    function updateLink(id: string, patch: Partial<LinkDraft>): void {
-        setLinks((items) =>
-            items.map((item) =>
-                item.id === id ? { ...item, ...patch } : item,
-            ),
-        );
     }
 
     function removeLink(id: string): void {
@@ -195,9 +193,7 @@ export function AddTaskDialog({
         });
     }
 
-    function handleFilesSelected(event: ChangeEvent<HTMLInputElement>): void {
-        const files = Array.from(event.target.files ?? []);
-
+    function addFiles(files: File[]): void {
         if (files.length === 0) {
             return;
         }
@@ -216,6 +212,10 @@ export function AddTaskDialog({
 
         setAttachments((items) => [...items, ...next]);
         setAttachmentsOpen(true);
+    }
+
+    function handleFilesSelected(event: ChangeEvent<HTMLInputElement>): void {
+        addFiles(Array.from(event.target.files ?? []));
         event.target.value = '';
     }
 
@@ -290,6 +290,7 @@ export function AddTaskDialog({
             setChecklistOpen(false);
             setLinksOpen(false);
             setAttachmentsOpen(false);
+            setLinkDialogOpen(false);
             setTitleError(null);
             setDueDateError(null);
 
@@ -470,167 +471,83 @@ export function AddTaskDialog({
                                 </section>
                             )}
 
-                            {linksOpen && (
+                            {(linksOpen || links.length > 0) && (
                                 <section className="mt-3">
                                     <div className="flex items-center justify-between gap-2">
-                                        <h3 className="text-small font-semibold text-text-primary">
-                                            Tautan
-                                        </h3>
                                         <button
                                             type="button"
-                                            aria-label="Lipat tautan"
-                                            onClick={() => setLinksOpen(false)}
-                                            className="inline-flex size-7 items-center justify-center rounded-sm text-text-muted transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none"
-                                        >
-                                            <ChevronDown
-                                                aria-hidden="true"
-                                                className="size-4"
-                                                strokeWidth={1.75}
-                                            />
-                                        </button>
-                                    </div>
-                                    <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                        {links.map((link) => (
-                                            <div
-                                                key={link.id}
-                                                className="flex items-start gap-2 rounded-card border border-border-strong bg-surface-overlay p-2.5"
-                                            >
-                                                <Link2
-                                                    aria-hidden="true"
-                                                    className="mt-0.5 size-4 shrink-0 text-text-secondary"
-                                                    strokeWidth={1.75}
-                                                />
-                                                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                                                    <input
-                                                        type="text"
-                                                        value={link.title}
-                                                        aria-label="Judul tautan"
-                                                        placeholder="Judul tautan"
-                                                        onChange={(event) =>
-                                                            updateLink(
-                                                                link.id,
-                                                                {
-                                                                    title: event
-                                                                        .target
-                                                                        .value,
-                                                                },
-                                                            )
-                                                        }
-                                                        className="w-full bg-transparent text-small font-medium text-text-primary placeholder:text-text-muted focus-visible:outline-none"
-                                                    />
-                                                    <input
-                                                        type="text"
-                                                        value={link.url}
-                                                        aria-label="URL tautan"
-                                                        placeholder="https://contoh.com"
-                                                        onChange={(event) =>
-                                                            updateLink(
-                                                                link.id,
-                                                                {
-                                                                    url: event
-                                                                        .target
-                                                                        .value,
-                                                                },
-                                                            )
-                                                        }
-                                                        className="w-full bg-transparent text-caption text-text-secondary placeholder:text-text-muted focus-visible:outline-none"
-                                                    />
-                                                </div>
-                                                <IconButton
-                                                    aria-label="Hapus tautan"
-                                                    size="sm"
-                                                    onClick={() =>
-                                                        removeLink(link.id)
-                                                    }
-                                                    className="shrink-0 text-text-secondary hover:text-text-primary"
-                                                >
-                                                    <X
-                                                        aria-hidden="true"
-                                                        className="size-4"
-                                                    />
-                                                </IconButton>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </section>
-                            )}
-
-                            {attachmentsOpen && (
-                                <section className="mt-3">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <h3 className="text-small font-semibold text-text-primary">
-                                            Lampiran
-                                        </h3>
-                                        <button
-                                            type="button"
-                                            aria-label="Lipat lampiran"
-                                            onClick={() =>
-                                                setAttachmentsOpen(false)
+                                            aria-expanded={linksOpen}
+                                            aria-label={
+                                                linksOpen
+                                                    ? 'Lipat tautan'
+                                                    : 'Buka tautan'
                                             }
-                                            className="inline-flex size-7 items-center justify-center rounded-sm text-text-muted transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none"
+                                            onClick={() =>
+                                                setLinksOpen((value) => !value)
+                                            }
+                                            className="inline-flex items-center gap-1.5 rounded-sm text-small font-semibold text-text-primary transition-colors hover:text-base-turquoise focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none"
                                         >
+                                            Tautan
+                                            {links.length > 0 &&
+                                                ` ${links.length}`}
                                             <ChevronDown
+                                                aria-hidden="true"
+                                                className={cn(
+                                                    'size-4 text-text-muted transition-transform',
+                                                    linksOpen && 'rotate-180',
+                                                )}
+                                                strokeWidth={1.75}
+                                            />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            aria-label="Tambah tautan"
+                                            onClick={() =>
+                                                setLinkDialogOpen(true)
+                                            }
+                                            className="inline-flex size-7 items-center justify-center rounded-sm text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none"
+                                        >
+                                            <Plus
                                                 aria-hidden="true"
                                                 className="size-4"
                                                 strokeWidth={1.75}
                                             />
                                         </button>
                                     </div>
-                                    <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                        {attachments.map((attachment) => (
-                                            <div
-                                                key={attachment.id}
-                                                className="relative overflow-hidden rounded-card border border-border-strong bg-surface-overlay p-2.5"
-                                            >
-                                                {attachment.kind === 'image' &&
-                                                    attachment.url && (
-                                                        <img
-                                                            src={attachment.url}
-                                                            alt={
-                                                                attachment.name
-                                                            }
-                                                            className="mb-2 aspect-[16/9] w-full rounded-sm bg-surface-elevated object-cover"
-                                                        />
-                                                    )}
-                                                <div className="flex items-center gap-2.5">
-                                                    {attachment.kind ===
-                                                    'pdf' ? (
-                                                        <FileText
-                                                            aria-hidden="true"
-                                                            className="size-6 shrink-0 text-text-secondary"
-                                                            strokeWidth={1.5}
-                                                        />
-                                                    ) : attachment.kind ===
-                                                      'image' ? (
-                                                        <ImageIcon
-                                                            aria-hidden="true"
-                                                            className="size-4 shrink-0 text-text-secondary"
-                                                            strokeWidth={1.75}
-                                                        />
-                                                    ) : (
-                                                        <FileArchive
-                                                            aria-hidden="true"
-                                                            className="size-6 shrink-0 text-text-secondary"
-                                                            strokeWidth={1.5}
-                                                        />
-                                                    )}
-                                                    <div className="min-w-0 flex-1">
+                                    {linksOpen && (
+                                        <div className="mt-2 flex flex-col gap-2">
+                                            {links.map((link) => (
+                                                <div
+                                                    key={link.id}
+                                                    className="flex items-center gap-2.5 rounded-card border border-border-strong bg-surface-overlay p-2.5"
+                                                >
+                                                    <LinkFavicon
+                                                        url={link.url}
+                                                    />
+                                                    <div className="flex min-w-0 flex-1 flex-col">
                                                         <p className="truncate text-small font-medium text-text-primary">
-                                                            {attachment.name}
+                                                            {link.title ||
+                                                                getLinkHostname(
+                                                                    link.url,
+                                                                ) ||
+                                                                link.url}
                                                         </p>
-                                                        <p className="text-caption text-text-muted">
-                                                            {formatFileSize(
-                                                                attachment.size,
+                                                        {link.title &&
+                                                            getLinkHostname(
+                                                                link.url,
+                                                            ) && (
+                                                                <p className="truncate text-caption text-text-muted">
+                                                                    {getLinkHostname(
+                                                                        link.url,
+                                                                    )}
+                                                                </p>
                                                             )}
-                                                        </p>
                                                     </div>
                                                     <IconButton
-                                                        aria-label={`Hapus lampiran ${attachment.name}`}
+                                                        aria-label="Hapus tautan"
                                                         size="sm"
                                                         onClick={() =>
-                                                            removeAttachment(
-                                                                attachment.id,
-                                                            )
+                                                            removeLink(link.id)
                                                         }
                                                         className="shrink-0 text-text-secondary hover:text-text-primary"
                                                     >
@@ -640,9 +557,182 @@ export function AddTaskDialog({
                                                         />
                                                     </IconButton>
                                                 </div>
-                                            </div>
-                                        ))}
+                                            ))}
+                                        </div>
+                                    )}
+                                </section>
+                            )}
+
+                            {(attachmentsOpen || attachments.length > 0) && (
+                                <section className="mt-3">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <button
+                                            type="button"
+                                            aria-expanded={attachmentsOpen}
+                                            aria-label={
+                                                attachmentsOpen
+                                                    ? 'Lipat lampiran'
+                                                    : 'Buka lampiran'
+                                            }
+                                            onClick={() =>
+                                                setAttachmentsOpen(
+                                                    (value) => !value,
+                                                )
+                                            }
+                                            className="inline-flex items-center gap-1.5 rounded-sm text-small font-semibold text-text-primary transition-colors hover:text-base-turquoise focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none"
+                                        >
+                                            Lampiran
+                                            {attachments.length > 0 &&
+                                                ` ${attachments.length}`}
+                                            <ChevronDown
+                                                aria-hidden="true"
+                                                className={cn(
+                                                    'size-4 text-text-muted transition-transform',
+                                                    attachmentsOpen &&
+                                                        'rotate-180',
+                                                )}
+                                                strokeWidth={1.75}
+                                            />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            aria-label="Tambah lampiran"
+                                            onClick={() =>
+                                                fileInputRef.current?.click()
+                                            }
+                                            className="inline-flex size-7 items-center justify-center rounded-sm text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none"
+                                        >
+                                            <Plus
+                                                aria-hidden="true"
+                                                className="size-4"
+                                                strokeWidth={1.75}
+                                            />
+                                        </button>
                                     </div>
+                                    {attachmentsOpen && (
+                                        <>
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    fileInputRef.current?.click()
+                                                }
+                                                onDragOver={(event) => {
+                                                    event.preventDefault();
+                                                    setIsDraggingFiles(true);
+                                                }}
+                                                onDragLeave={() =>
+                                                    setIsDraggingFiles(false)
+                                                }
+                                                onDrop={(event) => {
+                                                    event.preventDefault();
+                                                    setIsDraggingFiles(false);
+                                                    addFiles(
+                                                        Array.from(
+                                                            event.dataTransfer
+                                                                .files,
+                                                        ),
+                                                    );
+                                                }}
+                                                className={cn(
+                                                    'mt-2 flex w-full items-center justify-center gap-2 rounded-card border border-dashed px-3 py-4 text-small transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none',
+                                                    isDraggingFiles
+                                                        ? 'border-base-turquoise bg-surface-raised text-text-primary'
+                                                        : 'border-border-strong text-text-muted hover:border-base-turquoise hover:text-text-primary',
+                                                )}
+                                            >
+                                                <Upload
+                                                    aria-hidden="true"
+                                                    className="size-4"
+                                                    strokeWidth={1.75}
+                                                />
+                                                Klik atau seret file ke sini
+                                            </button>
+                                            {attachments.length > 0 && (
+                                                <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                                    {attachments.map(
+                                                        (attachment) => (
+                                                            <div
+                                                                key={
+                                                                    attachment.id
+                                                                }
+                                                                className="relative overflow-hidden rounded-card border border-border-strong bg-surface-overlay p-2.5"
+                                                            >
+                                                                {attachment.kind ===
+                                                                    'image' &&
+                                                                    attachment.url && (
+                                                                        <img
+                                                                            src={
+                                                                                attachment.url
+                                                                            }
+                                                                            alt={
+                                                                                attachment.name
+                                                                            }
+                                                                            className="mb-2 aspect-[16/9] w-full rounded-sm bg-surface-elevated object-cover"
+                                                                        />
+                                                                    )}
+                                                                <div className="flex items-center gap-2.5">
+                                                                    {attachment.kind ===
+                                                                    'pdf' ? (
+                                                                        <FileText
+                                                                            aria-hidden="true"
+                                                                            className="size-6 shrink-0 text-text-secondary"
+                                                                            strokeWidth={
+                                                                                1.5
+                                                                            }
+                                                                        />
+                                                                    ) : attachment.kind ===
+                                                                      'image' ? (
+                                                                        <ImageIcon
+                                                                            aria-hidden="true"
+                                                                            className="size-4 shrink-0 text-text-secondary"
+                                                                            strokeWidth={
+                                                                                1.75
+                                                                            }
+                                                                        />
+                                                                    ) : (
+                                                                        <FileArchive
+                                                                            aria-hidden="true"
+                                                                            className="size-6 shrink-0 text-text-secondary"
+                                                                            strokeWidth={
+                                                                                1.5
+                                                                            }
+                                                                        />
+                                                                    )}
+                                                                    <div className="min-w-0 flex-1">
+                                                                        <p className="truncate text-small font-medium text-text-primary">
+                                                                            {
+                                                                                attachment.name
+                                                                            }
+                                                                        </p>
+                                                                        <p className="text-caption text-text-muted">
+                                                                            {formatFileSize(
+                                                                                attachment.size,
+                                                                            )}
+                                                                        </p>
+                                                                    </div>
+                                                                    <IconButton
+                                                                        aria-label={`Hapus lampiran ${attachment.name}`}
+                                                                        size="sm"
+                                                                        onClick={() =>
+                                                                            removeAttachment(
+                                                                                attachment.id,
+                                                                            )
+                                                                        }
+                                                                        className="shrink-0 text-text-secondary hover:text-text-primary"
+                                                                    >
+                                                                        <X
+                                                                            aria-hidden="true"
+                                                                            className="size-4"
+                                                                        />
+                                                                    </IconButton>
+                                                                </div>
+                                                            </div>
+                                                        ),
+                                                    )}
+                                                </div>
+                                            )}
+                                        </>
+                                    )}
                                 </section>
                             )}
 
@@ -667,7 +757,7 @@ export function AddTaskDialog({
                                     <button
                                         type="button"
                                         aria-label="Tambah tautan"
-                                        onClick={addLink}
+                                        onClick={() => setLinkDialogOpen(true)}
                                         className="inline-flex size-8 items-center justify-center rounded-sm text-text-primary transition-colors hover:bg-surface-overlay focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none"
                                     >
                                         <Link2
@@ -859,6 +949,13 @@ export function AddTaskDialog({
                     </div>
                 </footer>
             </div>
+
+            {linkDialogOpen && (
+                <AddLinkDialog
+                    onSubmit={handleAddLink}
+                    onClose={() => setLinkDialogOpen(false)}
+                />
+            )}
         </div>
     );
 }
