@@ -79,7 +79,7 @@ export function FreelancerJobChat({
     }
 
     return (
-        <div className="flex h-[540px] flex-col overflow-hidden bg-surface-elevated">
+        <div className="flex h-[540px] flex-col overflow-hidden rounded-card bg-surface-elevated">
             <header className="flex min-h-16 shrink-0 items-center gap-2 border-b border-border-default px-3 py-2">
                 {client && (
                     <Avatar
