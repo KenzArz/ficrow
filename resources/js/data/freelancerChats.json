@@ -12,5 +12,12 @@
         "title": "Lowongan desain grafis",
         "createdAt": "2027-01-01T09:15:00+07:00",
         "updatedAt": "2027-01-01T09:16:00+07:00"
+    },
+    {
+        "id": "de9dcf43-f6d7-4581-8ee4-b64d0acf3764",
+        "freelancerId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "title": "Cari lowongan konten UMKM",
+        "createdAt": "2027-01-01T12:00:00+07:00",
+        "updatedAt": "2027-01-01T12:01:00+07:00"
     }
 ]

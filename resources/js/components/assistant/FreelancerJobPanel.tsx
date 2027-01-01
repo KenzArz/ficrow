@@ -1,4 +1,4 @@
-import { Link, router } from '@inertiajs/react';
+import { router } from '@inertiajs/react';
 import {
     ArrowLeft,
     Briefcase,
@@ -8,7 +8,10 @@ import {
     Clock,
     PanelRightClose,
 } from 'lucide-react';
+import { FreelancerApplyCard } from '@/components/assistant/FreelancerApplyCard';
+import { FreelancerJobChat } from '@/components/assistant/FreelancerJobChat';
 import { SkillPills } from '@/components/assistant/SkillPills';
+import { JobDescriptionText } from '@/components/jobs/JobDescriptionText';
 import {
     ApplicationStatusBadge,
     JobStatusBadge,
@@ -22,17 +25,28 @@ import {
     formatDateTime,
     formatDurationDays,
 } from '@/lib/format';
-import { job as jobRoute, room as roomRoute } from '@/routes';
-import type { AppUser, JobApplication, JobPost } from '@/types/models';
+import { room as roomRoute } from '@/routes';
+import type {
+    AppUser,
+    JobApplication,
+    JobChatMessage,
+    JobPost,
+} from '@/types/models';
 
 type FreelancerJobPanelProps = {
     jobs: JobPost[];
     usersById: Map<string, AppUser>;
     applicationsByJobId: Map<string, JobApplication>;
+    jobChatMessages: JobChatMessage[];
+    currentUserId: string;
     selectedJobId: string | null;
     onSelectJob: (jobId: string) => void;
     onBack: () => void;
-    onApply: (job: JobPost) => void;
+    onApply: (jobId: string, proposedAmount: number) => Promise<string | null>;
+    onSendJobChatMessage: (
+        jobId: string,
+        content: string,
+    ) => Promise<string | null>;
     onCollapse: () => void;
 };
 
@@ -43,10 +57,13 @@ export function FreelancerJobPanel({
     jobs,
     usersById,
     applicationsByJobId,
+    jobChatMessages,
+    currentUserId,
     selectedJobId,
     onSelectJob,
     onBack,
     onApply,
+    onSendJobChatMessage,
     onCollapse,
 }: FreelancerJobPanelProps) {
     const selectedJob = selectedJobId
@@ -56,6 +73,11 @@ export function FreelancerJobPanel({
     if (selectedJob) {
         const client = usersById.get(selectedJob.clientId);
         const application = applicationsByJobId.get(selectedJob.id);
+        const selectedJobMessages = jobChatMessages.filter(
+            (message) =>
+                message.jobId === selectedJob.id &&
+                message.freelancerId === currentUserId,
+        );
 
         return (
             <div className="flex h-full min-h-0 flex-col">
@@ -87,7 +109,7 @@ export function FreelancerJobPanel({
                             Detail Lowongan
                         </h2>
 
-                        <div className="flex flex-col gap-3">
+                        <section className="flex flex-col gap-4 rounded-card border border-border-default bg-surface-elevated p-5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <span className="inline-flex h-6 items-center rounded-pill border border-border-strong bg-surface-raised px-2.5 text-caption text-text-secondary">
                                     {selectedJob.category}
@@ -128,104 +150,127 @@ export function FreelancerJobPanel({
                                 </div>
                             </div>
 
-                            {selectedJob.summary && (
+                            <div className="flex flex-col gap-1">
+                                <span className="text-small font-medium text-text-primary">
+                                    Deskripsi Singkat
+                                </span>
                                 <p className="text-small leading-relaxed text-text-secondary">
                                     {selectedJob.summary}
                                 </p>
-                            )}
-                        </div>
+                            </div>
 
-                        {selectedJob.skills.length > 0 && (
-                            <SkillPills skills={selectedJob.skills} />
+                            {selectedJob.skills.length > 0 && (
+                                <SkillPills skills={selectedJob.skills} wrap />
+                            )}
+
+                            <div className="grid grid-cols-1 gap-x-6 gap-y-2 rounded-sm bg-surface-page px-4 py-3 sm:grid-cols-2">
+                                <div className={detailItemClassName}>
+                                    <span className="text-text-secondary">
+                                        Budget Klien
+                                    </span>
+                                    <span className="font-medium text-text-primary">
+                                        {formatCurrency(selectedJob.budget)}
+                                    </span>
+                                </div>
+                                <div className={detailItemClassName}>
+                                    <span className="text-text-secondary">
+                                        Batas Lamaran
+                                    </span>
+                                    <span className="text-text-primary">
+                                        {formatDate(selectedJob.closesAt)}
+                                    </span>
+                                </div>
+                                <div className={detailItemClassName}>
+                                    <span className="text-text-secondary">
+                                        Durasi
+                                    </span>
+                                    <span className="text-text-primary">
+                                        {formatDurationDays(
+                                            selectedJob.durationDays,
+                                        )}
+                                    </span>
+                                </div>
+                                {application && (
+                                    <>
+                                        <div className={detailItemClassName}>
+                                            <span className="text-text-secondary">
+                                                Penawaran Anda
+                                            </span>
+                                            <span className="font-medium text-text-primary">
+                                                {formatCurrency(
+                                                    application.proposedAmount,
+                                                )}
+                                            </span>
+                                        </div>
+                                        <div className={detailItemClassName}>
+                                            <span className="text-text-secondary">
+                                                Tanggal Dikirim
+                                            </span>
+                                            <span className="text-text-primary">
+                                                {formatDateTime(
+                                                    application.createdAt,
+                                                )}
+                                            </span>
+                                        </div>
+                                    </>
+                                )}
+                            </div>
+
+                            {application?.status === 'Diterima' &&
+                                application.roomId && (
+                                    <div className="flex justify-end">
+                                        <Button
+                                            variant="primary"
+                                            size="md"
+                                            onClick={() => {
+                                                if (application.roomId) {
+                                                    router.visit(
+                                                        roomRoute.url(
+                                                            application.roomId,
+                                                        ),
+                                                    );
+                                                }
+                                            }}
+                                        >
+                                            Buka Room
+                                        </Button>
+                                    </div>
+                                )}
+                        </section>
+
+                        {selectedJob.description && (
+                            <section className="flex flex-col gap-3 rounded-card border border-border-default bg-surface-elevated p-5">
+                                <h3 className="font-heading text-body font-semibold text-text-primary">
+                                    Deskripsi Lengkap
+                                </h3>
+                                <JobDescriptionText
+                                    text={selectedJob.description}
+                                />
+                            </section>
                         )}
 
-                        <div className="grid grid-cols-1 gap-x-6 gap-y-2 rounded-sm bg-surface-page px-4 py-3 sm:grid-cols-2">
-                            <div className={detailItemClassName}>
-                                <span className="text-text-secondary">
-                                    Budget Klien
-                                </span>
-                                <span className="font-medium text-text-primary">
-                                    {formatCurrency(selectedJob.budget)}
-                                </span>
-                            </div>
-                            <div className={detailItemClassName}>
-                                <span className="text-text-secondary">
-                                    Batas Lamaran
-                                </span>
-                                <span className="text-text-primary">
-                                    {formatDate(selectedJob.closesAt)}
-                                </span>
-                            </div>
-                            <div className={detailItemClassName}>
-                                <span className="text-text-secondary">
-                                    Durasi
-                                </span>
-                                <span className="text-text-primary">
-                                    {formatDurationDays(
-                                        selectedJob.durationDays,
-                                    )}
-                                </span>
-                            </div>
-                            {application && (
-                                <>
-                                    <div className={detailItemClassName}>
-                                        <span className="text-text-secondary">
-                                            Penawaran Anda
-                                        </span>
-                                        <span className="font-medium text-text-primary">
-                                            {formatCurrency(
-                                                application.proposedAmount,
-                                            )}
-                                        </span>
-                                    </div>
-                                    <div className={detailItemClassName}>
-                                        <span className="text-text-secondary">
-                                            Tanggal Dikirim
-                                        </span>
-                                        <span className="text-text-primary">
-                                            {formatDateTime(
-                                                application.createdAt,
-                                            )}
-                                        </span>
-                                    </div>
-                                </>
-                            )}
-                        </div>
+                        {!application && selectedJob.status === 'Terbuka' && (
+                            <FreelancerApplyCard
+                                key={`apply-${selectedJob.id}`}
+                                job={selectedJob}
+                                onApply={(proposedAmount) =>
+                                    onApply(selectedJob.id, proposedAmount)
+                                }
+                            />
+                        )}
+
+                        <FreelancerJobChat
+                            key={`chat-${selectedJob.id}`}
+                            jobId={selectedJob.id}
+                            clientName={client?.fullName ?? 'Klien'}
+                            messages={selectedJobMessages}
+                            currentUserId={currentUserId}
+                            onSend={(content) =>
+                                onSendJobChatMessage(selectedJob.id, content)
+                            }
+                        />
                     </div>
                 </div>
-
-                <footer className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border-default px-6 py-4">
-                    {application?.status === 'Diterima' &&
-                    application.roomId ? (
-                        <Button
-                            variant="primary"
-                            size="md"
-                            onClick={() => {
-                                if (application.roomId) {
-                                    router.visit(
-                                        roomRoute.url(application.roomId),
-                                    );
-                                }
-                            }}
-                        >
-                            Buka Room
-                        </Button>
-                    ) : !application && selectedJob.status === 'Terbuka' ? (
-                        <Button
-                            variant="primary"
-                            size="md"
-                            onClick={() => onApply(selectedJob)}
-                        >
-                            Lamar
-                        </Button>
-                    ) : null}
-                    <Link
-                        href={jobRoute.url(selectedJob.id)}
-                        className="inline-flex h-9 items-center justify-center rounded-pill border border-border-default bg-transparent px-4 text-small font-medium text-text-primary transition-colors hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
-                    >
-                        Buka di Halaman Penuh
-                    </Link>
-                </footer>
             </div>
         );
     }
@@ -329,7 +374,7 @@ export function FreelancerJobPanel({
                                     )}
 
                                     {job.skills.length > 0 && (
-                                        <SkillPills skills={job.skills} />
+                                        <SkillPills skills={job.skills} wrap />
                                     )}
 
                                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-text-secondary">

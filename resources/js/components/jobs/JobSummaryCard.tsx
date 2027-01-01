@@ -1,4 +1,5 @@
 import { SkillPills } from '@/components/assistant/SkillPills';
+import { JobDescriptionText } from '@/components/jobs/JobDescriptionText';
 import {
     ApplicationStatusBadge,
     JobStatusBadge,
@@ -66,12 +67,28 @@ export function JobSummaryCard({
                     )}
                 </div>
 
-                <p className="text-small leading-relaxed text-text-secondary">
-                    {job.summary}
-                </p>
+                <div className="flex flex-col gap-1">
+                    {job.description && (
+                        <h2 className="text-small font-medium text-text-primary">
+                            Deskripsi Singkat
+                        </h2>
+                    )}
+                    <p className="text-small leading-relaxed text-text-secondary">
+                        {job.summary}
+                    </p>
+                </div>
+
+                {job.description && (
+                    <div className="flex flex-col gap-2">
+                        <h2 className="text-small font-medium text-text-primary">
+                            Deskripsi Lengkap
+                        </h2>
+                        <JobDescriptionText text={job.description} />
+                    </div>
+                )}
             </div>
 
-            {job.skills.length > 0 && <SkillPills skills={job.skills} />}
+            {job.skills.length > 0 && <SkillPills skills={job.skills} wrap />}
 
             <div className="grid grid-cols-1 gap-x-6 gap-y-2 rounded-sm bg-surface-page px-4 py-3 sm:grid-cols-2">
                 {application && (

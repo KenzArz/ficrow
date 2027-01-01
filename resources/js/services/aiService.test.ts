@@ -173,6 +173,19 @@ describe('aiService', () => {
             ).toBe(true);
         }
 
+        const contentJobs = await searchOpenJobs({ query: 'konten', now });
+
+        expect(contentJobs.success).toBe(true);
+        if (contentJobs.success) {
+            expect(contentJobs.data.jobs).toHaveLength(1);
+            expect(contentJobs.data.jobs[0]?.title).toContain(
+                'Kampanye Konten',
+            );
+            expect(
+                (contentJobs.data.jobs[0]?.description ?? '').length,
+            ).toBeGreaterThan(300);
+        }
+
         const empty = await searchOpenJobs({ query: 'tidak ada', now });
 
         expect(empty.success).toBe(true);

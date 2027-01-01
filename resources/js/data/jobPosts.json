@@ -101,5 +101,20 @@
         "closesAt": "2027-01-25T23:59:59+07:00",
         "status": "Terbuka",
         "createdAt": "2027-01-01T08:00:00+07:00"
+    },
+    {
+        "id": "92370d3c-4528-4a26-b5c4-21a84f73f6a5",
+        "briefId": "46ac16cb-db03-4234-ae1c-de569aded324",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "title": "Kampanye Konten Media Sosial UMKM Kopi Nusantara",
+        "category": "Content Creation",
+        "summary": "Menyusun dan memproduksi rangkaian konten media sosial untuk peluncuran produk kopi UMKM, mulai dari perencanaan konten, copywriting, hingga laporan performa sederhana.",
+        "description": "## Ringkasan Proyek\nUMKM Kopi Nusantara sedang menyiapkan peluncuran varian kopi susu gula aren dan membutuhkan dukungan konten media sosial selama satu bulan penuh. Proyek ini mencakup penyusunan strategi konten, produksi materi promosi, penulisan caption, serta evaluasi performa sederhana agar peluncuran berjalan konsisten di Instagram dan TikTok.\n\n## Tujuan & Sasaran\n- Meningkatkan kesadaran merek Kopi Nusantara di kalangan pekerja kantoran dan mahasiswa di area kota.\n- Menghasilkan minimal 20 konten siap unggah dalam satu bulan peluncuran.\n- Menyampaikan pesan utama produk secara konsisten: bahan lokal, rasa seimbang, dan kemasan ramah lingkungan.\n- Mendorong interaksi audiens melalui konten edukasi, behind the scene, dan ajakan mencoba produk.\n\n## Ruang Lingkup Pekerjaan\n1. Riset audiens dan kompetitor lokal untuk menentukan gaya bahasa serta jenis konten yang relevan.\n2. Menyusun kalender konten 30 hari yang memuat tema, format, hook, dan jadwal unggah.\n3. Menulis copywriting untuk caption, headline, dan call-to-action dalam Bahasa Indonesia yang santai namun tetap informatif.\n4. Membuat panduan visual ringkas berisi palet warna, tipografi, dan contoh komposisi konten.\n5. Memproduksi konten statis dan video pendek sesuai kalender yang telah disetujui.\n6. Menyusun laporan performa mingguan berisi ringkasan jangkauan, interaksi, dan rekomendasi konten berikutnya.\n\n## Deliverables\n- Dokumen strategi dan kalender konten 30 hari dalam format yang mudah dibaca tim internal.\n- Minimal 20 aset konten siap unggah untuk Instagram dan TikTok.\n- 20 caption final yang sudah disetujui klien.\n- Panduan visual ringkas untuk menjaga konsistensi tampilan konten.\n- Laporan performa akhir proyek berisi evaluasi dan rekomendasi.\n\n## Kriteria Selesai\n- Seluruh konten dalam kalender telah diproduksi dan disetujui klien.\n- Tidak ada konten yang mengandung klaim berlebihan atau informasi yang belum diverifikasi.\n- Klien menerima seluruh file sumber dan caption dalam folder yang rapi.\n- Laporan akhir diserahkan paling lambat satu minggu setelah konten terakhir tayang.\n\n## Catatan Tambahan\nFreelancer akan berkomunikasi rutin melalui chat untuk konfirmasi konsep dan revisi minor. Klien sudah menyiapkan logo, foto produk dasar, serta informasi harga dan varian produk sebagai bahan awal produksi konten.",
+        "skills": ["Content Planning", "Copywriting", "Social Media", "Canva"],
+        "budget": 1250000,
+        "durationDays": 30,
+        "closesAt": "2027-01-25T23:59:59+07:00",
+        "status": "Terbuka",
+        "createdAt": "2027-01-01T13:00:00+07:00"
     }
 ]

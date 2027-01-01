@@ -247,5 +247,28 @@
             "aecc4142-30a1-49bf-869f-71a71cd05f95"
         ],
         "createdAt": "2027-01-01T09:16:00+07:00"
+    },
+    {
+        "id": "97e02853-3f47-4540-929a-5e67c69bbbfa",
+        "roomId": null,
+        "briefId": null,
+        "chatId": "de9dcf43-f6d7-4581-8ee4-b64d0acf3764",
+        "senderType": "user",
+        "senderId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "content": "Ada lowongan konten media sosial yang sedang buka?",
+        "imageUrl": null,
+        "createdAt": "2027-01-01T12:00:00+07:00"
+    },
+    {
+        "id": "f7f8f0b4-eee4-4b87-86c4-82a8356af4a8",
+        "roomId": null,
+        "briefId": null,
+        "chatId": "de9dcf43-f6d7-4581-8ee4-b64d0acf3764",
+        "senderType": "ai",
+        "senderId": null,
+        "content": "Saya menemukan satu lowongan konten media sosial yang masih terbuka: Kampanye Konten Media Sosial UMKM Kopi Nusantara.",
+        "imageUrl": null,
+        "jobIds": ["92370d3c-4528-4a26-b5c4-21a84f73f6a5"],
+        "createdAt": "2027-01-01T12:01:00+07:00"
     }
 ]

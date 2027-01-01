@@ -250,6 +250,7 @@ export type JobPost = {
     title: string;
     category: string;
     summary: string;
+    description?: string;
     skills: string[];
     budget: number;
     durationDays: number;

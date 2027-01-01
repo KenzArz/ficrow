@@ -3,26 +3,29 @@ import { useEffect, useState } from 'react';
 import { FreelancerAssistantChat } from '@/components/assistant/FreelancerAssistantChat';
 import { FreelancerAssistantSidebar } from '@/components/assistant/FreelancerAssistantSidebar';
 import { FreelancerJobPanel } from '@/components/assistant/FreelancerJobPanel';
-import { ApplyJobDialog } from '@/components/jobs/ApplyJobDialog';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/AuthContext';
 import WorkspaceLayout from '@/layouts/WorkspaceLayout';
 import { assistant } from '@/routes';
 import { searchOpenJobs } from '@/services/aiService';
 import {
+    createApplication,
     createFreelancerChat,
     getApplications,
     getFreelancerChatById,
     getFreelancerChats,
+    getFreelancerJobChatMessages,
     getJobPosts,
     getMessages,
     getUsers,
+    sendJobChatMessage,
     sendMessage,
 } from '@/services/dataService';
 import type {
     AppUser,
     FreelancerChat,
     JobApplication,
+    JobChatMessage,
     JobPost,
     Message,
 } from '@/types/models';
@@ -40,6 +43,9 @@ export default function FreelancerAssistant() {
     const [jobs, setJobs] = useState<JobPost[]>([]);
     const [users, setUsers] = useState<AppUser[]>([]);
     const [applications, setApplications] = useState<JobApplication[]>([]);
+    const [jobChatMessages, setJobChatMessages] = useState<JobChatMessage[]>(
+        [],
+    );
     const [isLoading, setIsLoading] = useState(true);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [chatError, setChatError] = useState<string | null>(null);
@@ -48,7 +54,6 @@ export default function FreelancerAssistant() {
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isPanelCollapsed, setIsPanelCollapsed] = useState(false);
     const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
-    const [applyJob, setApplyJob] = useState<JobPost | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
 
     useEffect(() => {
@@ -67,20 +72,25 @@ export default function FreelancerAssistant() {
         setMessages([]);
         setIsPanelCollapsed(false);
         setSelectedJobId(null);
-        setApplyJob(null);
 
         async function load(): Promise<void> {
             try {
-                const [chatItems, jobItems, userItems, applicationsResult] =
-                    await Promise.all([
-                        getFreelancerChats(actor.id),
-                        getJobPosts(),
-                        getUsers(),
-                        getApplications({
-                            actorId: actor.id,
-                            role: 'Freelancer',
-                        }),
-                    ]);
+                const [
+                    chatItems,
+                    jobItems,
+                    userItems,
+                    applicationsResult,
+                    jobChatMessagesResult,
+                ] = await Promise.all([
+                    getFreelancerChats(actor.id),
+                    getJobPosts(),
+                    getUsers(),
+                    getApplications({
+                        actorId: actor.id,
+                        role: 'Freelancer',
+                    }),
+                    getFreelancerJobChatMessages(actor.id),
+                ]);
 
                 if (!active) {
                     return;
@@ -90,10 +100,15 @@ export default function FreelancerAssistant() {
                     throw new Error(applicationsResult.error.message);
                 }
 
+                if (!jobChatMessagesResult.success) {
+                    throw new Error(jobChatMessagesResult.error.message);
+                }
+
                 setChats(chatItems);
                 setJobs(jobItems);
                 setUsers(userItems);
                 setApplications(applicationsResult.data);
+                setJobChatMessages(jobChatMessagesResult.data);
 
                 if (chatId) {
                     const chatItem = await getFreelancerChatById(
@@ -165,37 +180,51 @@ export default function FreelancerAssistant() {
         .filter((job): job is JobPost => Boolean(job));
     const showPanel = chat !== null && messages.length > 0;
 
-    async function refreshJobState(): Promise<void> {
+    async function handleApplyJob(
+        jobId: string,
+        proposedAmount: number,
+    ): Promise<string | null> {
         if (!user) {
-            return;
+            return 'Terjadi kesalahan.';
         }
 
-        try {
-            const [jobItems, userItems, applicationsResult] = await Promise.all(
-                [
-                    getJobPosts(),
-                    getUsers(),
-                    getApplications({
-                        actorId: user.id,
-                        role: 'Freelancer',
-                    }),
-                ],
-            );
+        const result = await createApplication({
+            jobId,
+            freelancerId: user.id,
+            proposedAmount,
+        });
 
-            if (!applicationsResult.success) {
-                throw new Error(applicationsResult.error.message);
-            }
-
-            setJobs(jobItems);
-            setUsers(userItems);
-            setApplications(applicationsResult.data);
-        } catch (error: unknown) {
-            setActionError(
-                error instanceof Error
-                    ? error.message
-                    : 'Gagal memuat data lowongan.',
-            );
+        if (!result.success) {
+            return result.error.message;
         }
+
+        setApplications((current) => [...current, result.data]);
+
+        return null;
+    }
+
+    async function handleSendJobChatMessage(
+        jobId: string,
+        content: string,
+    ): Promise<string | null> {
+        if (!user) {
+            return 'Terjadi kesalahan.';
+        }
+
+        const result = await sendJobChatMessage({
+            jobId,
+            freelancerId: user.id,
+            senderId: user.id,
+            content,
+        });
+
+        if (!result.success) {
+            return result.error.message;
+        }
+
+        setJobChatMessages((current) => [...current, result.data]);
+
+        return null;
     }
 
     async function handleNewChat(): Promise<void> {
@@ -330,10 +359,13 @@ export default function FreelancerAssistant() {
                             jobs={recommendedJobs}
                             usersById={usersById}
                             applicationsByJobId={applicationsByJobId}
+                            jobChatMessages={jobChatMessages}
+                            currentUserId={user.id}
                             selectedJobId={selectedJobId}
                             onSelectJob={setSelectedJobId}
                             onBack={() => setSelectedJobId(null)}
-                            onApply={setApplyJob}
+                            onApply={handleApplyJob}
+                            onSendJobChatMessage={handleSendJobChatMessage}
                             onCollapse={() => setIsPanelCollapsed(true)}
                         />
                     ) : undefined
@@ -398,15 +430,6 @@ export default function FreelancerAssistant() {
                     />
                 )}
             </WorkspaceLayout>
-
-            {applyJob && (
-                <ApplyJobDialog
-                    job={applyJob}
-                    freelancerId={user.id}
-                    onApplied={() => void refreshJobState()}
-                    onClose={() => setApplyJob(null)}
-                />
-            )}
         </>
     );
 }
