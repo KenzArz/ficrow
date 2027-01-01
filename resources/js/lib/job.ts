@@ -8,6 +8,7 @@ import type {
 
 export const APPLICATION_EXPIRY_HOURS = 36;
 export const APPLICATION_MESSAGE_MAX_LENGTH = 500;
+export const JOB_CHAT_MESSAGE_MAX_LENGTH = 1000;
 
 const CATEGORY_SKILLS: Record<string, string[]> = {
     'Web Development': ['Next.js', 'Laravel', 'Tailwind CSS', 'TypeScript'],

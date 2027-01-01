@@ -5,6 +5,7 @@ import deliverablesJson from '@/data/deliverables.json';
 import freelancerChatsJson from '@/data/freelancerChats.json';
 import freelancersJson from '@/data/freelancers.json';
 import jobApplicationsJson from '@/data/jobApplications.json';
+import jobChatMessagesJson from '@/data/jobChatMessages.json';
 import jobPostsJson from '@/data/jobPosts.json';
 import messagesJson from '@/data/messages.json';
 import offersJson from '@/data/offers.json';
@@ -15,6 +16,7 @@ import tasksJson from '@/data/tasks.json';
 import usersJson from '@/data/users.json';
 import { getBriefProgress } from '@/lib/brief';
 import {
+    JOB_CHAT_MESSAGE_MAX_LENGTH,
     addDaysToDateString,
     getEffectiveApplicationStatus,
     getEffectiveJobStatus,
@@ -36,6 +38,7 @@ import type {
     Freelancer,
     FreelancerChat,
     JobApplication,
+    JobChatMessage,
     JobPost,
     KanbanTask,
     Message,
@@ -69,6 +72,7 @@ let deliverables = deliverablesJson as unknown as Deliverable[];
 let payments = paymentsJson as unknown as ProjectPayment[];
 let jobPosts = jobPostsJson as unknown as JobPost[];
 let jobApplications = jobApplicationsJson as unknown as JobApplication[];
+let jobChatMessages = jobChatMessagesJson as unknown as JobChatMessage[];
 let freelancerChats = freelancerChatsJson as unknown as FreelancerChat[];
 
 function copy<T>(value: T): T {
@@ -1219,6 +1223,119 @@ export async function acceptApplication(
             project,
         }),
     };
+}
+
+export async function getJobChatMessages(input: {
+    jobId: string;
+    freelancerId?: string;
+    actor: { userId: string; role: UserRole };
+}): Promise<ServiceResult<JobChatMessage[]>> {
+    const job = jobPosts.find((item) => item.id === input.jobId);
+
+    if (!job) {
+        return serviceFailure('NOT_FOUND', 'Lowongan tidak ditemukan.');
+    }
+
+    if (input.actor.role === 'Klien') {
+        if (input.actor.userId !== job.clientId) {
+            return serviceFailure(
+                'FORBIDDEN',
+                'Klien tidak memiliki akses ke percakapan ini.',
+            );
+        }
+    } else if (
+        input.freelancerId &&
+        input.freelancerId !== input.actor.userId
+    ) {
+        return serviceFailure(
+            'FORBIDDEN',
+            'Freelancer tidak memiliki akses ke percakapan ini.',
+        );
+    }
+
+    const freelancerId =
+        input.actor.role === 'Freelancer'
+            ? input.actor.userId
+            : input.freelancerId;
+
+    const messages = jobChatMessages
+        .filter(
+            (message) =>
+                message.jobId === input.jobId &&
+                (!freelancerId || message.freelancerId === freelancerId),
+        )
+        .sort((first, second) =>
+            first.createdAt.localeCompare(second.createdAt),
+        );
+
+    return { success: true, data: copy(messages) };
+}
+
+export async function sendJobChatMessage(
+    input: {
+        jobId: string;
+        freelancerId: string;
+        senderId: string;
+        content: string;
+    },
+    now: Date = new Date(),
+): Promise<ServiceResult<JobChatMessage>> {
+    const job = jobPosts.find((item) => item.id === input.jobId);
+
+    if (!job) {
+        return serviceFailure('NOT_FOUND', 'Lowongan tidak ditemukan.');
+    }
+
+    const freelancer = users.find((item) => item.id === input.freelancerId);
+
+    if (!freelancer) {
+        return serviceFailure('NOT_FOUND', 'Freelancer tidak ditemukan.');
+    }
+
+    if (freelancer.role !== 'Freelancer') {
+        return serviceFailure('VALIDATION_FAILED', 'Penerima tidak valid.', {
+            freelancerId: 'Penerima harus freelancer.',
+        });
+    }
+
+    const senderIsClient = input.senderId === job.clientId;
+    const senderIsFreelancer = input.senderId === input.freelancerId;
+
+    if (!senderIsClient && !senderIsFreelancer) {
+        return serviceFailure(
+            'FORBIDDEN',
+            'Anda tidak memiliki akses ke percakapan ini.',
+        );
+    }
+
+    const content =
+        typeof input.content === 'string' ? input.content.trim() : '';
+
+    if (!content) {
+        return serviceFailure('VALIDATION_FAILED', 'Pesan tidak valid.', {
+            content: 'Pesan wajib diisi.',
+        });
+    }
+
+    if (content.length > JOB_CHAT_MESSAGE_MAX_LENGTH) {
+        return serviceFailure('VALIDATION_FAILED', 'Pesan tidak valid.', {
+            content: `Pesan maksimal ${JOB_CHAT_MESSAGE_MAX_LENGTH} karakter.`,
+        });
+    }
+
+    const message: JobChatMessage = {
+        id: crypto.randomUUID(),
+        jobId: job.id,
+        clientId: job.clientId,
+        freelancerId: input.freelancerId,
+        senderId: input.senderId,
+        content,
+        createdAt: now.toISOString(),
+    };
+
+    jobChatMessages = [...jobChatMessages, message];
+
+    return { success: true, data: copy(message) };
 }
 
 export async function payProjectFinal(

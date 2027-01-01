@@ -282,3 +282,13 @@ export type FreelancerChat = {
     createdAt: string;
     updatedAt: string;
 };
+
+export type JobChatMessage = {
+    id: string;
+    jobId: string;
+    clientId: string;
+    freelancerId: string;
+    senderId: string;
+    content: string;
+    createdAt: string;
+};

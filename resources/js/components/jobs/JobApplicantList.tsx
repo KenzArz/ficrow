@@ -1,4 +1,4 @@
-import { Star } from 'lucide-react';
+import { MessageSquare, Star } from 'lucide-react';
 import { SkillPills } from '@/components/assistant/SkillPills';
 import { ApplicationStatusBadge } from '@/components/jobs/JobStatusBadge';
 import { Avatar } from '@/components/ui/Avatar';
@@ -14,6 +14,7 @@ type JobApplicantListProps = {
     processingId: string | null;
     onAccept: (application: JobApplication) => void;
     onReject: (application: JobApplication) => void;
+    onChat?: (application: JobApplication) => void;
 };
 
 export function JobApplicantList({
@@ -24,6 +25,7 @@ export function JobApplicantList({
     processingId,
     onAccept,
     onReject,
+    onChat,
 }: JobApplicantListProps) {
     if (applications.length === 0) {
         return (
@@ -51,7 +53,7 @@ export function JobApplicantList({
                 return (
                     <article
                         key={application.id}
-                        className="flex flex-col gap-4 rounded-card bg-surface-elevated p-5"
+                        className="flex flex-col gap-4 rounded-card border border-border-default bg-surface-elevated p-5"
                     >
                         <div className="flex items-start gap-3">
                             <Avatar
@@ -109,26 +111,46 @@ export function JobApplicantList({
                                 </span>
                             </div>
 
-                            {canAct && (
-                                <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2">
+                                {onChat && (
                                     <Button
                                         variant="outlineNeutral"
                                         size="sm"
-                                        disabled={busy}
-                                        onClick={() => onReject(application)}
+                                        onClick={() => onChat(application)}
                                     >
-                                        Tolak
+                                        <MessageSquare
+                                            aria-hidden="true"
+                                            className="size-4"
+                                            strokeWidth={1.75}
+                                        />
+                                        Chat
                                     </Button>
-                                    <Button
-                                        variant="primary"
-                                        size="sm"
-                                        disabled={busy}
-                                        onClick={() => onAccept(application)}
-                                    >
-                                        Terima
-                                    </Button>
-                                </div>
-                            )}
+                                )}
+                                {canAct && (
+                                    <>
+                                        <Button
+                                            variant="outlineNeutral"
+                                            size="sm"
+                                            disabled={busy}
+                                            onClick={() =>
+                                                onReject(application)
+                                            }
+                                        >
+                                            Tolak
+                                        </Button>
+                                        <Button
+                                            variant="primary"
+                                            size="sm"
+                                            disabled={busy}
+                                            onClick={() =>
+                                                onAccept(application)
+                                            }
+                                        >
+                                            Terima
+                                        </Button>
+                                    </>
+                                )}
+                            </div>
                         </div>
                     </article>
                 );

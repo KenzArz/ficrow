@@ -10,12 +10,14 @@ import {
     getApplications,
     getFreelancerChatById,
     getFreelancerChats,
+    getJobChatMessages,
     getJobPostById,
     getJobPosts,
     getMessages,
     getProjectById,
     getRoomById,
     rejectApplication,
+    sendJobChatMessage,
     sendMessage,
 } from './dataService';
 
@@ -47,6 +49,108 @@ describe('lowongan dataService', () => {
             expect(applications.data).toEqual([]);
         }
         expect(await getFreelancerChats(sinta)).toEqual([]);
+    });
+
+    it('handles direct job chat with access control and validation', async () => {
+        const raikaMessages = await getJobChatMessages({
+            jobId: webJobId,
+            actor: { userId: raika, role: 'Freelancer' },
+        });
+        expect(raikaMessages.success).toBe(true);
+        if (raikaMessages.success) {
+            expect(raikaMessages.data).toHaveLength(3);
+            expect(
+                raikaMessages.data.every(
+                    (message) => message.freelancerId === raika,
+                ),
+            ).toBe(true);
+        }
+
+        const clientMessages = await getJobChatMessages({
+            jobId: webJobId,
+            actor: { userId: rafi, role: 'Klien' },
+        });
+        expect(clientMessages.success).toBe(true);
+        if (clientMessages.success) {
+            expect(
+                new Set(
+                    clientMessages.data.map((message) => message.freelancerId),
+                ),
+            ).toEqual(new Set([raika, abdul]));
+        }
+
+        const forbiddenFreelancer = await getJobChatMessages({
+            jobId: webJobId,
+            freelancerId: raika,
+            actor: { userId: abdul, role: 'Freelancer' },
+        });
+        expect(forbiddenFreelancer.success).toBe(false);
+        if (!forbiddenFreelancer.success) {
+            expect(forbiddenFreelancer.error.code).toBe('FORBIDDEN');
+        }
+
+        const forbiddenClient = await getJobChatMessages({
+            jobId: webJobId,
+            actor: { userId: amanda, role: 'Klien' },
+        });
+        expect(forbiddenClient.success).toBe(false);
+
+        const missing = await getJobChatMessages({
+            jobId: '00000000-0000-4000-8000-000000000000',
+            actor: { userId: rafi, role: 'Klien' },
+        });
+        expect(missing.success).toBe(false);
+        if (!missing.success) {
+            expect(missing.error.code).toBe('NOT_FOUND');
+        }
+
+        const invalid = await sendJobChatMessage({
+            jobId: webJobId,
+            freelancerId: raika,
+            senderId: rafi,
+            content: '   ',
+        });
+        expect(invalid.success).toBe(false);
+        if (!invalid.success) {
+            expect(invalid.error.code).toBe('VALIDATION_FAILED');
+            expect(invalid.error.details).toHaveProperty('content');
+        }
+
+        const forbiddenSend = await sendJobChatMessage({
+            jobId: webJobId,
+            freelancerId: raika,
+            senderId: amanda,
+            content: 'Halo',
+        });
+        expect(forbiddenSend.success).toBe(false);
+        if (!forbiddenSend.success) {
+            expect(forbiddenSend.error.code).toBe('FORBIDDEN');
+        }
+
+        const sent = await sendJobChatMessage(
+            {
+                jobId: webJobId,
+                freelancerId: raika,
+                senderId: raika,
+                content: '  Baik, saya tunggu kabarnya.  ',
+            },
+            now,
+        );
+        expect(sent.success).toBe(true);
+        if (sent.success) {
+            expect(sent.data.content).toBe('Baik, saya tunggu kabarnya.');
+            expect(sent.data.clientId).toBe(rafi);
+            expect(sent.data.freelancerId).toBe(raika);
+        }
+
+        const after = await getJobChatMessages({
+            jobId: webJobId,
+            actor: { userId: raika, role: 'Freelancer' },
+        });
+        expect(after.success).toBe(true);
+        if (after.success) {
+            expect(after.data).toHaveLength(4);
+        }
     });
 
     it('provides job posts, applications, and all statuses from dummy data', async () => {
