@@ -1,13 +1,14 @@
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
+import { Avatar } from '@/components/ui/Avatar';
 import { formatRelativeTime } from '@/lib/format';
 import { cn } from '@/lib/utils';
-import type { JobChatMessage } from '@/types/models';
+import type { AppUser, JobChatMessage } from '@/types/models';
 
 type FreelancerJobChatProps = {
     jobId: string;
-    clientName: string;
+    client?: AppUser;
     messages: JobChatMessage[];
     currentUserId: string;
     onSend: (content: string) => Promise<string | null>;
@@ -15,7 +16,7 @@ type FreelancerJobChatProps = {
 
 export function FreelancerJobChat({
     jobId,
-    clientName,
+    client,
     messages,
     currentUserId,
     onSend,
@@ -24,6 +25,7 @@ export function FreelancerJobChat({
     const [sending, setSending] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const listRef = useRef<HTMLDivElement>(null);
+    const clientName = client?.fullName ?? 'Klien';
 
     useEffect(() => {
         setText('');
@@ -77,19 +79,29 @@ export function FreelancerJobChat({
     }
 
     return (
-        <section className="flex min-h-[420px] flex-1 flex-col gap-3 rounded-card border border-border-default bg-surface-elevated p-4">
-            <div className="flex flex-col gap-1">
-                <h3 className="font-heading text-body font-semibold text-text-primary">
-                    Hubungi Klien
-                </h3>
-                <p className="text-small text-text-secondary">
-                    Chat langsung dengan {clientName} tentang lowongan ini.
-                </p>
-            </div>
+        <div className="flex min-h-[420px] flex-1 flex-col overflow-hidden bg-surface-elevated xl:min-h-0">
+            <header className="flex min-h-16 shrink-0 items-center gap-2 border-b border-border-default px-3 py-2">
+                {client && (
+                    <Avatar
+                        src={client.avatarUrl}
+                        alt=""
+                        name={client.fullName}
+                        size="sm"
+                    />
+                )}
+                <div className="min-w-0 flex-1">
+                    <h3 className="truncate text-small font-semibold text-text-primary">
+                        {clientName}
+                    </h3>
+                    <p className="truncate text-caption text-text-secondary">
+                        Klien
+                    </p>
+                </div>
+            </header>
 
             <div
                 ref={listRef}
-                className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-sm bg-surface-page bg-cover bg-center p-3"
+                className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-surface-page bg-cover bg-center px-3 py-4"
                 style={{
                     backgroundImage: "url('/images/background-chat.webp')",
                 }}
@@ -125,7 +137,7 @@ export function FreelancerJobChat({
             {error && (
                 <p
                     role="alert"
-                    className="text-caption text-semantic-error-shade"
+                    className="shrink-0 px-3 pt-2 text-caption text-semantic-error-shade"
                 >
                     {error}
                 </p>
@@ -133,35 +145,37 @@ export function FreelancerJobChat({
 
             <form
                 onSubmit={(event) => void handleSubmit(event)}
-                className="flex items-end gap-2 rounded-chat-input bg-surface-page px-3 py-1.5 focus-within:ring-2 focus-within:ring-base-turquoise focus-within:ring-offset-2 focus-within:ring-offset-surface-elevated"
+                className="shrink-0 border-t border-border-default p-3"
             >
-                <textarea
-                    rows={1}
-                    value={text}
-                    onChange={(event) => setText(event.target.value)}
-                    onKeyDown={handleKeyDown}
-                    placeholder={`Tulis pesan ke ${clientName}...`}
-                    aria-label="Tulis pesan chat"
-                    className="max-h-28 min-h-8 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent py-1 text-small leading-6 text-text-primary placeholder:text-text-muted focus:outline-none"
-                />
-                <button
-                    type="submit"
-                    aria-label="Kirim pesan"
-                    disabled={!canSend}
-                    className={cn(
-                        'inline-flex size-8 shrink-0 items-center justify-center rounded-pill transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-page focus-visible:outline-none disabled:cursor-not-allowed',
-                        canSend
-                            ? 'bg-base-turquoise text-text-on-primary hover:bg-turquoise-400'
-                            : 'bg-neutral-500 text-text-on-primary',
-                    )}
-                >
-                    <ArrowUp
-                        aria-hidden="true"
-                        className="size-5"
-                        strokeWidth={2}
+                <div className="flex items-end gap-2 rounded-chat-input bg-surface-page px-3 py-1.5 focus-within:ring-2 focus-within:ring-base-turquoise focus-within:ring-offset-2 focus-within:ring-offset-surface-elevated">
+                    <textarea
+                        rows={1}
+                        value={text}
+                        onChange={(event) => setText(event.target.value)}
+                        onKeyDown={handleKeyDown}
+                        placeholder={`Tulis pesan ke ${clientName}...`}
+                        aria-label="Tulis pesan chat"
+                        className="max-h-28 min-h-8 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent py-1 text-small leading-6 text-text-primary placeholder:text-text-muted focus:outline-none"
                     />
-                </button>
+                    <button
+                        type="submit"
+                        aria-label="Kirim pesan"
+                        disabled={!canSend}
+                        className={cn(
+                            'inline-flex size-8 shrink-0 items-center justify-center rounded-pill transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-page focus-visible:outline-none disabled:cursor-not-allowed',
+                            canSend
+                                ? 'bg-base-turquoise text-text-on-primary hover:bg-turquoise-400'
+                                : 'bg-neutral-500 text-text-on-primary',
+                        )}
+                    >
+                        <ArrowUp
+                            aria-hidden="true"
+                            className="size-5"
+                            strokeWidth={2}
+                        />
+                    </button>
+                </div>
             </form>
-        </section>
+        </div>
     );
 }
