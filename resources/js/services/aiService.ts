@@ -1,23 +1,29 @@
 import aiResponsesJson from '@/data/aiResponses.json';
 import {
     createOffer,
+    getApplications,
     getBriefById,
     getCandidates,
     getFreelancers,
+    getJobPosts,
     getProjectById,
     getTasksByProjectId,
     getUsers,
     updateBrief,
 } from '@/services/dataService';
-import { calculateDaysRemaining } from '@/lib/format';
+import { calculateDaysRemaining, formatCurrency } from '@/lib/format';
+import { filterOpenJobs, getMatchingSkills } from '@/lib/job';
 import { getKanbanProgress } from '@/lib/kanban';
 import type {
     AiChatResponse,
     AiToolCall,
     AiToolName,
     AiToolResponse,
+    ApplicantComparison,
+    ApplicantComparisonItem,
     BoardRecommendation,
     BoardRecommendationItem,
+    JobSearchToolResult,
 } from '@/types/ai';
 import type { Brief, BriefDraft, Offer } from '@/types/models';
 
@@ -341,6 +347,188 @@ export async function sendOffer(input: {
     });
 
     return { success: true, data: { offer } };
+}
+
+export async function searchOpenJobs(input: {
+    query?: string;
+    category?: string;
+    minBudget?: number;
+    now?: Date;
+}): Promise<AiToolResponse<JobSearchToolResult>> {
+    if (input.query !== undefined && typeof input.query !== 'string') {
+        return {
+            success: false,
+            error: {
+                code: 'INVALID_INPUT',
+                message: 'Query pencarian lowongan harus berupa teks.',
+            },
+        };
+    }
+
+    if (input.category !== undefined && typeof input.category !== 'string') {
+        return {
+            success: false,
+            error: {
+                code: 'INVALID_INPUT',
+                message: 'Kategori lowongan harus berupa teks.',
+            },
+        };
+    }
+
+    if (
+        input.minBudget !== undefined &&
+        (!Number.isInteger(input.minBudget) || input.minBudget < 0)
+    ) {
+        return {
+            success: false,
+            error: {
+                code: 'INVALID_INPUT',
+                message:
+                    'Minimal budget harus berupa bilangan bulat 0 atau lebih.',
+            },
+        };
+    }
+
+    const now = input.now ?? new Date();
+    const query = input.query?.trim() ?? '';
+    const category = input.category?.trim() || undefined;
+    const jobs = await getJobPosts(undefined, now);
+    const filteredJobs = filterOpenJobs(jobs, {
+        query,
+        ...(category ? { category } : {}),
+        ...(input.minBudget !== undefined
+            ? { minBudget: input.minBudget }
+            : {}),
+        now,
+    });
+
+    return {
+        success: true,
+        data: {
+            query,
+            count: filteredJobs.length,
+            jobs: filteredJobs,
+        },
+    };
+}
+
+export async function compareApplicants(input: {
+    jobId: string;
+    clientId?: string;
+    now?: Date;
+}): Promise<AiToolResponse<ApplicantComparison>> {
+    if (!input.jobId?.trim()) {
+        return {
+            success: false,
+            error: {
+                code: 'INVALID_INPUT',
+                message: 'ID lowongan wajib diisi.',
+            },
+        };
+    }
+
+    const now = input.now ?? new Date();
+    const jobs = await getJobPosts(undefined, now);
+    const job = jobs.find((item) => item.id === input.jobId);
+
+    if (!job) {
+        return {
+            success: false,
+            error: {
+                code: 'NOT_FOUND',
+                message: 'Lowongan tidak ditemukan.',
+            },
+        };
+    }
+
+    if (input.clientId && job.clientId !== input.clientId) {
+        return {
+            success: false,
+            error: {
+                code: 'FORBIDDEN',
+                message: 'Klien tidak memiliki akses ke lowongan ini.',
+            },
+        };
+    }
+
+    const applicationsResult = await getApplications(
+        {
+            actorId: job.clientId,
+            role: 'Klien',
+            jobId: job.id,
+        },
+        now,
+    );
+
+    if (!applicationsResult.success) {
+        return {
+            success: false,
+            error: applicationsResult.error,
+        };
+    }
+
+    const [users, freelancers] = await Promise.all([
+        getUsers(),
+        getFreelancers(),
+    ]);
+
+    const applicants: ApplicantComparisonItem[] = applicationsResult.data
+        .filter((application) => application.status === 'Terkirim')
+        .map((application) => {
+            const user = users.find(
+                (item) => item.id === application.freelancerId,
+            );
+            const freelancer = freelancers.find(
+                (item) => item.id === application.freelancerId,
+            );
+
+            if (!user || !freelancer) {
+                return null;
+            }
+
+            return {
+                applicationId: application.id,
+                freelancerId: freelancer.id,
+                fullName: user.fullName,
+                title: freelancer.title,
+                rating: freelancer.rating,
+                reviewCount: freelancer.reviewCount,
+                projectCount: freelancer.projectCount,
+                skills: freelancer.skills,
+                matchingSkills: getMatchingSkills(
+                    job.skills,
+                    freelancer.skills,
+                ),
+                proposedAmount: application.proposedAmount,
+                message: application.message,
+                createdAt: application.createdAt,
+            };
+        })
+        .filter((item): item is ApplicantComparisonItem => item !== null)
+        .sort((first, second) =>
+            first.createdAt.localeCompare(second.createdAt),
+        );
+
+    const summary =
+        applicants.length === 0
+            ? 'Belum ada pelamar aktif untuk lowongan ini.'
+            : `Terdapat ${applicants.length} pelamar aktif. Harga diajukan terendah ${formatCurrency(
+                  Math.min(...applicants.map((item) => item.proposedAmount)),
+              )} dan tertinggi ${formatCurrency(
+                  Math.max(...applicants.map((item) => item.proposedAmount)),
+              )}. Data ini hanya memuat lamaran berstatus Terkirim.`;
+
+    return {
+        success: true,
+        data: {
+            jobId: job.id,
+            title: job.title,
+            category: job.category,
+            budget: job.budget,
+            summary,
+            applicants,
+        },
+    };
 }
 
 export async function recommendBoardTasks(input: {
