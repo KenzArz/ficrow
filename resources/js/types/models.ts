@@ -6,6 +6,7 @@ export type AppUser = {
     preferredName: string;
     role: UserRole;
     avatarUrl: string;
+    email?: string;
 };
 
 export type Freelancer = {
@@ -34,6 +35,8 @@ export type Brief = {
     title: string;
     clientId: string;
     category: string;
+    status?: 'draft' | 'finalized';
+    finalizedAt?: string | null;
     draft: BriefDraft;
     createdAt: string;
     updatedAt: string;
@@ -148,6 +151,7 @@ export type Contract = {
     maxRevisions: number;
     additionalRevisionFee: number;
     otherTerms: string;
+    dpPaid?: boolean;
     createdAt: string;
 };
 
@@ -169,6 +173,7 @@ export type TaskAttachment = {
     kind: TaskAttachmentKind;
     size: number;
     url: string | null;
+    downloadUrl?: string | null;
 };
 
 export type TaskLink = {
@@ -236,5 +241,7 @@ export type ProjectPayment = {
     projectId: string;
     totalAmount: number;
     paidAmount: number;
+    dpPaid?: boolean;
+    isPaidOff?: boolean;
     updatedAt: string;
 };

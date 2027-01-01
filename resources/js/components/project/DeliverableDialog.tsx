@@ -10,12 +10,16 @@ import type { Deliverable } from '@/types/models';
 type DeliverableDialogProps = {
     deliverable: Deliverable | null;
     coverImageUrl: string;
+    canApprove?: boolean;
+    onApprove?: (deliverableId: string) => Promise<void>;
     onClose: () => void;
 };
 
 export function DeliverableDialog({
     deliverable,
     coverImageUrl,
+    canApprove = false,
+    onApprove,
     onClose,
 }: DeliverableDialogProps) {
     const titleId = useId();
@@ -123,13 +127,37 @@ export function DeliverableDialog({
                     <p className="mt-1 text-small text-text-secondary">
                         Diunggah {formatDateTime(deliverable.createdAt)}
                     </p>
-                    <p className="mt-4 rounded-sm border border-dashed border-border-default px-3 py-2 text-caption text-text-muted">
-                        Pratinjau simulasi lokal. File asli belum diunggah pada
-                        data mock.
-                    </p>
+                    {deliverable.fileUrl ? (
+                        <div className="mt-4">
+                            <a
+                                href={deliverable.fileUrl}
+                                download={deliverable.fileName}
+                                className="inline-flex items-center gap-2 rounded-sm border border-base-turquoise px-3 py-2 text-small font-medium text-base-turquoise transition-colors hover:bg-base-turquoise/10"
+                            >
+                                Unduh {deliverable.fileName}
+                            </a>
+                        </div>
+                    ) : (
+                        <p className="mt-4 rounded-sm border border-dashed border-border-default px-3 py-2 text-caption text-text-muted">
+                            Pratinjau simulasi lokal. File asli belum diunggah
+                            pada data mock.
+                        </p>
+                    )}
                 </div>
 
-                <footer className="flex shrink-0 justify-end border-t border-border-default px-5 py-4">
+                <footer className="flex shrink-0 justify-end gap-2 border-t border-border-default px-5 py-4">
+                    {canApprove &&
+                        isPreview &&
+                        deliverable.status === 'Menunggu Review' &&
+                        onApprove && (
+                            <Button
+                                variant="primary"
+                                size="sm"
+                                onClick={() => void onApprove(deliverable.id)}
+                            >
+                                Setujui Preview
+                            </Button>
+                        )}
                     <Button
                         variant="outlineNeutral"
                         size="sm"

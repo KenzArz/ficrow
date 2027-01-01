@@ -34,6 +34,10 @@ import { DueDatePicker } from '@/components/project/DueDatePicker';
 import { TaskLabelPicker } from '@/components/project/TaskLabelPicker';
 import { TaskPriority } from '@/components/project/TaskPriority';
 import { TaskStatusIcon } from '@/components/project/TaskStatusIcon';
+import {
+    deleteTaskAttachment,
+    uploadTaskAttachments,
+} from '@/services/dataService';
 import type {
     AppUser,
     KanbanTask,
@@ -65,6 +69,7 @@ type TaskDetailPanelProps = {
     onClose: () => void;
     onAskInChat: () => void;
     onUpdateTask: (taskId: string, patch: TaskPatch) => Promise<void>;
+    onTaskReplaced?: (task: KanbanTask) => void;
 };
 
 function AttachmentIcon({ attachment }: { attachment: TaskAttachment }) {
@@ -106,6 +111,7 @@ export function TaskDetailPanel({
     onClose,
     onAskInChat,
     onUpdateTask,
+    onTaskReplaced,
 }: TaskDetailPanelProps) {
     const [title, setTitle] = useState(task.title);
     const [description, setDescription] = useState(task.description);
@@ -234,10 +240,20 @@ export function TaskDetailPanel({
         void onUpdateTask(task.id, { links: next });
     }
 
-    function handleFilesSelected(event: ChangeEvent<HTMLInputElement>): void {
+    async function handleFilesSelected(
+        event: ChangeEvent<HTMLInputElement>,
+    ): Promise<void> {
         const files = Array.from(event.target.files ?? []);
+        event.target.value = '';
 
         if (files.length === 0) {
+            return;
+        }
+
+        const uploadedTask = await uploadTaskAttachments(task.id, files);
+        if (uploadedTask && onTaskReplaced) {
+            onTaskReplaced(uploadedTask);
+
             return;
         }
 
@@ -263,18 +279,24 @@ export function TaskDetailPanel({
             }),
         ];
 
-        void onUpdateTask(task.id, { attachments: next });
-        event.target.value = '';
+        await onUpdateTask(task.id, { attachments: next });
     }
 
-    function removeAttachment(id: string): void {
+    async function removeAttachment(id: string): Promise<void> {
         const target = task.attachments.find((item) => item.id === id);
 
         if (target?.url?.startsWith('blob:')) {
             URL.revokeObjectURL(target.url);
         }
 
-        void onUpdateTask(task.id, {
+        const updatedTask = await deleteTaskAttachment(id);
+        if (updatedTask && onTaskReplaced) {
+            onTaskReplaced(updatedTask);
+
+            return;
+        }
+
+        await onUpdateTask(task.id, {
             attachments: task.attachments.filter((item) => item.id !== id),
         });
     }
@@ -748,7 +770,9 @@ export function TaskDetailPanel({
                                         type="file"
                                         multiple
                                         className="hidden"
-                                        onChange={handleFilesSelected}
+                                        onChange={(event) =>
+                                            void handleFilesSelected(event)
+                                        }
                                     />
                                 </>
                             )}
@@ -756,10 +780,27 @@ export function TaskDetailPanel({
                         {task.attachments.length > 0 && (
                             <div className="mt-2.5 grid grid-cols-2 gap-3">
                                 {task.attachments.map((attachment) => {
-                                    const downloadButton = (
+                                    const downloadHref =
+                                        attachment.downloadUrl ??
+                                        attachment.url;
+                                    const downloadButton = downloadHref ? (
+                                        <a
+                                            href={downloadHref}
+                                            download={attachment.name}
+                                            aria-label={`Unduh ${attachment.name}`}
+                                            className="inline-flex size-8 shrink-0 items-center justify-center rounded-sm text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none"
+                                        >
+                                            <Download
+                                                aria-hidden="true"
+                                                className="size-4"
+                                                strokeWidth={1.75}
+                                            />
+                                        </a>
+                                    ) : (
                                         <IconButton
                                             aria-label={`Unduh ${attachment.name}`}
                                             size="sm"
+                                            disabled
                                             className="shrink-0 text-text-secondary hover:text-text-primary"
                                         >
                                             <Download
@@ -774,7 +815,9 @@ export function TaskDetailPanel({
                                             aria-label={`Hapus lampiran ${attachment.name}`}
                                             size="sm"
                                             onClick={() =>
-                                                removeAttachment(attachment.id)
+                                                void removeAttachment(
+                                                    attachment.id,
+                                                )
                                             }
                                             className="shrink-0 text-text-secondary hover:text-text-primary"
                                         >

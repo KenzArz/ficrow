@@ -1,117 +1,85 @@
 # ficrow
 
-Platform marketplace freelancer dengan perantara AI. Klien menceritakan kebutuhan proyeknya ke asisten AI, AI menyusun brief/PRD, merekomendasikan freelancer, lalu proses berlanjut ke tawaran, room chat, kontrak, pembayaran bertahap, dan papan progres proyek.
+Platform marketplace freelancer dengan perantara AI. Klien menceritakan kebutuhan proyeknya ke asisten AI, AI menyusun brief/PRD 7 bagian, merekomendasikan freelancer dari database, lalu proses berlanjut ke tawaran, room chat, kontrak, pembayaran escrow bertahap (DP 40% & pelunasan 60%), papan Kanban proyek, dan deliverable terkunci hingga pelunasan.
 
-Saat ini proyek berfokus pada **prototipe frontend**: seluruh halaman, state, dan interaksi menggunakan data dummy di memori. Belum ada database domain, autentikasi nyata, pembayaran nyata, upload file, atau pemanggilan model AI.
+## Fitur Utama (Full-Stack Laravel 13 + React 19)
 
-## Fitur
-
-- **Login palsu** (`/login`): pilih peran Klien atau Freelancer dan nama pengguna; sesi disimpan di `localStorage`.
-- **Dashboard** (`/dashboard`): sapaan, hero pencarian ide proyek (Klien), kartu tawaran, dan daftar proyek aktif.
-- **Daftar proyek** (`/proyek`): grid kartu proyek dengan filter kategori/status dan urutan.
-- **Asisten AI** (`/asisten`): chat, draft brief 7 bagian, dan panel kandidat freelancer.
-- **Room proyek** (`/room/{roomId}`): chat, brief awal, dan panel kontrak dengan simulasi DP.
-- **Papan Kanban proyek** (`/proyek/{projectId}`): ringkasan progres, tenggat, pembayaran, hasil akhir, papan tugas per kolom, tambah/edit tugas, drag-and-drop, checklist, tautan, lampiran (metadata mock), label berwarna, kalender tenggat, dan rekomendasi AI mock.
+- **Autentikasi Nyata & Demo Cepat** (`/login`, `/register`, `/logout`): sesi Laravel berbasis cookie + CSRF, login email/kata sandi, registrasi akun baru (`Klien` / `Freelancer`), serta mode Demo Cepat untuk lingkungan pengembangan (`DEMO_LOGIN_ENABLED=true`).
+- **Database Domain UUID v4 + Seeder**: 15 tabel relasional (`users`, `freelancer_profiles`, `briefs`, `candidates`, `projects`, `rooms`, `offers`, `messages`, `contracts`, `kanban_tasks`, `task_checklist_items`, `task_links`, `task_attachments`, `task_activities`, `deliverables`, `project_payments`, `payment_transactions`) dengan seeder lengkap dari data awal.
+- **Otorisasi Granular (Laravel Policies)**:
+    - Akses `Brief`, `Offer`, `Room`, `Contract`, `Project`, `KanbanTask`, dan `Deliverable` tervalidasi di server.
+    - Papan Kanban hanya dapat diubah oleh `Freelancer` proyek; `Klien` melihat progres, menyetujui/merevisi preview, dan melakukan pembayaran.
+    - File deliverable `final` terkunci oleh policy dan hanya bisa diunduh klien setelah pelunasan 100%.
+- **Asisten AI & Rekomendasi Kanban (NVIDIA NIM OpenAI-Compatible API)**:
+    - Mendukung tool calling nyata (`update_brief_draft`, `recommend_freelancers`, serta guard `approvedByClient` untuk `send_offer`) melalui `NVIDIA_API_KEY` & `NVIDIA_MODEL`, dengan fallback deterministik berbasis database jika API key belum diisi.
+    - Endpoint rekomendasi papan Kanban berbasis data tugas aktual di database.
+- **Escrow Pembayaran Bertahap & Upload File Nyata**:
+    - Pencatatan transaksi DP 40% (mengaktifkan proyek `Menunggu DP` → `Berjalan`) dan Pelunasan 60% (`Selesai` + membuka akses file final) pada tabel `project_payments` & `payment_transactions`.
+    - Upload & download terotorisasi untuk lampiran tugas dan deliverable di penyimpanan privat (`storage/app/private`).
 
 ## Teknologi
 
-- **Backend**: Laravel 13, PHP 8.3+ (dikembangkan dengan PHP 8.5), Inertia Laravel 3, Wayfinder
+- **Backend**: Laravel 13, PHP 8.3+ (diuji pada PHP 8.5), Inertia Laravel 3, Wayfinder
 - **Frontend**: React 19, TypeScript 5.7, Inertia React 3, Tailwind CSS 4, Vite (`vite-plus`)
 - **Ikon & font**: `lucide-react`, Plus Jakarta Sans
-- **Pengujian**: Pest (PHP), Vitest (`vp test`)
-- **Format & analisis**: Pint, PHPStan/Larastan, `vp check`, `tsc --noEmit`
-
-## Kebutuhan Sistem
-
-- PHP 8.3 atau lebih baru (disarankan 8.5) beserta ekstensi umum Laravel (`pdo_sqlite`, `mbstring`, `openssl`, dll.)
-- Composer 2
-- Node.js 22+ dan npm
-- SQLite (default database untuk session/cache/queue saat pengembangan)
+- **Pengujian**: Pest 5 (PHP), Vitest (`vp test`)
+- **Format & analisis**: Laravel Pint, PHPStan/Larastan (Level 7), `vp check`, `tsc --noEmit`
 
 ## Panduan Instalasi
 
 1. Clone repositori:
 
 ```bash
-git clone https://github.com/KenzArz/ficrow.git
+git clone https://github.com/AbdulHalim26/ficrow.git
 cd ficrow
 ```
 
-2. Install dependensi PHP dan siapkan environment:
+2. Install dependensi dan siapkan database:
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
 touch database/database.sqlite
-php artisan migrate --force
+php artisan migrate --seed --force
 ```
 
-3. Install dependensi frontend dan build aset:
+3. (Opsional) Konfigurasi AI NVIDIA NIM di `.env`:
+
+```env
+NVIDIA_API_KEY=nvapi-...
+NVIDIA_MODEL=meta/llama-3.3-70b-instruct
+NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
+```
+
+4. Install dependensi frontend & build aset:
 
 ```bash
 npm install
 npm run build
 ```
 
-Alternatif: setelah clone, jalankan `composer setup` yang menjalankan `composer install`, menyalin `.env` jika belum ada, `key:generate`, `migrate`, `npm install`, dan `npm run build` sekaligus. Pastikan file `database/database.sqlite` sudah ada sebelum migrasi.
-
-4. Jalankan aplikasi:
+5. Jalankan aplikasi:
 
 ```bash
 composer dev
 ```
 
-Perintah ini menjalankan server Laravel, queue listener, log viewer, dan Vite dev server sekaligus. Alternatif manual di dua terminal:
+### Akun Demo Hasil Seeder (Password: `password`)
 
-```bash
-php artisan serve
-npm run dev
-```
+- **Klien**: `rafi@ficrow.test`, `amanda@ficrow.test`
+- **Freelancer**: `raika@ficrow.test`, `abdul@ficrow.test`, `nadia@ficrow.test`, `farhan@ficrow.test`
 
-5. Buka `http://localhost:8000` lalu masuk melalui halaman `/login` dengan memilih peran dan pengguna dummy.
-
-## Perintah Pengembangan
+## Perintah Pengembangan & Pengujian
 
 ```bash
 npm run dev          # Vite dev server
 npm run build        # build aset produksi
 npm run check        # lint + format check frontend
-npm run check:fix    # perbaiki format/lint frontend
 npm run types:check  # TypeScript type check
 npx vp test --run    # unit test frontend (Vitest)
-php artisan test     # test Laravel (Pest)
-composer ci:check    # lint, type check, PHPStan, dan seluruh test
-vendor/bin/pint      # format PHP
+php artisan test     # feature & unit test Laravel (Pest)
+composer types:check # PHPStan/Larastan level 7
+composer lint:check  # cek format Laravel Pint
+composer ci:check    # jalankan seluruh lint, type check, PHPStan, dan test
 ```
-
-## Struktur Proyek
-
-```
-app/                         # kode Laravel (minimal, tanpa controller domain)
-routes/web.php               # route Inertia
-resources/
-  css/                       # tokens.css, layout.css, app.css (Tailwind 4)
-  js/
-    pages/                   # login, dashboard, projects, assistant, room, project
-    components/              # ui, dashboard, assistant, room, project
-    context/                 # AuthContext (login palsu)
-    data/                    # data dummy JSON
-    services/                # dataService.ts, aiService.ts (mock)
-    lib/                     # helper format, kanban, brief, utils
-    types/                   # tipe data bersama
-  views/app.blade.php
-tests/                       # test feature/unit Laravel
-docs/
-  PRD.md                     # kebutuhan produk dan rencana batch
-  ai-tools.md                # spesifikasi tools AI
-  design/                    # referensi desain
-```
-
-## Catatan dan Batasan
-
-- Semua perubahan data (tugas, checklist, lampiran, pembayaran, kontrak, dll.) hanya tersimpan di memori dan hilang saat halaman di-refresh.
-- Login bukan autentikasi nyata; peran dan pengguna disimpan di `localStorage`.
-- `resources/js/services/aiService.ts` mengembalikan respons tiruan; tidak ada SDK/API AI yang dipanggil. Placeholder `NVIDIA_API_KEY` dan `NVIDIA_MODEL` di `.env.example` belum digunakan.
-- Lampiran tugas hanya metadata mock (nama, ukuran, jenis); tidak ada upload ke server.
-- Halaman Tagihan & Escrow, Profil, dan Pengaturan belum tersedia.

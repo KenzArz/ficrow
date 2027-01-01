@@ -161,8 +161,9 @@ export function RoomSidebar({
                         {
                             label: 'Keluar',
                             onSelect: () => {
-                                logout();
-                                router.visit(login.url());
+                                void logout().then(() =>
+                                    router.visit(login.url()),
+                                );
                             },
                         },
                         {

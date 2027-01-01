@@ -1,3 +1,5 @@
+import type { Brief, Candidate, Message } from '@/types/models';
+
 export type AiToolName =
     | 'update_brief_draft'
     | 'recommend_freelancers'
@@ -12,6 +14,10 @@ export type AiToolCall = {
 export type AiChatResponse = {
     message: string;
     toolCalls: AiToolCall[];
+    userMessage?: Message;
+    aiMessage?: Message;
+    brief?: Brief;
+    candidates?: Candidate[];
 };
 
 export type AiToolError = {

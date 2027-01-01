@@ -12,6 +12,7 @@ import { assistant } from '@/routes';
 import { sendAssistantMessage } from '@/services/aiService';
 import {
     DEFAULT_BRIEF_ID,
+    createBrief,
     getBriefById,
     getBriefs,
     getCandidates,
@@ -155,12 +156,47 @@ export default function Assistant() {
         );
     }
 
+    async function handleCreateBrief(): Promise<void> {
+        const created = await createBrief();
+
+        if (created) {
+            setBriefs((current) => [created, ...current]);
+            router.visit(assistant.url(created.id));
+        }
+    }
+
     async function handleSend(content: string): Promise<void> {
         if (!brief || !user) {
             return;
         }
 
         const candidateId = attachment?.candidateId ?? null;
+        setAttachment(null);
+
+        const response = await sendAssistantMessage({
+            briefId: brief.id,
+            message: content,
+            candidateId,
+        });
+
+        if (response.userMessage && response.aiMessage) {
+            setMessages((current) => [
+                ...current,
+                response.userMessage!,
+                response.aiMessage!,
+            ]);
+
+            if (response.brief) {
+                handleBriefChange(response.brief);
+            }
+
+            if (response.candidates) {
+                setCandidates(response.candidates);
+            }
+
+            return;
+        }
+
         const message = await sendMessage({
             roomId: null,
             briefId: brief.id,
@@ -170,14 +206,6 @@ export default function Assistant() {
             candidateId,
         });
 
-        setMessages((current) => [...current, message]);
-        setAttachment(null);
-
-        const response = await sendAssistantMessage({
-            briefId: brief.id,
-            message: content,
-            candidateId,
-        });
         const aiMessage = await sendMessage({
             roomId: null,
             briefId: brief.id,
@@ -186,7 +214,7 @@ export default function Assistant() {
             content: response.message,
         });
 
-        setMessages((current) => [...current, aiMessage]);
+        setMessages((current) => [...current, message, aiMessage]);
     }
 
     return (
@@ -197,6 +225,7 @@ export default function Assistant() {
                     <AssistantSidebar
                         briefs={briefs}
                         activeBriefId={briefId}
+                        onCreateBrief={() => void handleCreateBrief()}
                         onCollapse={() => setIsSidebarCollapsed(true)}
                     />
                 }

@@ -20,12 +20,14 @@ import type { Brief } from '@/types/models';
 type AssistantSidebarProps = {
     briefs: Brief[];
     activeBriefId: string | null;
+    onCreateBrief?: () => void;
     onCollapse: () => void;
 };
 
 export function AssistantSidebar({
     briefs,
     activeBriefId,
+    onCreateBrief,
     onCollapse,
 }: AssistantSidebarProps) {
     const { user, logout } = useAuth();
@@ -61,17 +63,32 @@ export function AssistantSidebar({
                     Dashboard
                 </Link>
 
-                <Link
-                    href={assistant.url()}
-                    className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-sm border border-base-turquoise px-4 text-small font-medium text-base-turquoise transition-colors hover:bg-base-turquoise/10 focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
-                >
-                    <Sparkles
-                        aria-hidden="true"
-                        className="size-4"
-                        strokeWidth={1.75}
-                    />
-                    Brief Baru
-                </Link>
+                {onCreateBrief ? (
+                    <button
+                        type="button"
+                        onClick={onCreateBrief}
+                        className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-sm border border-base-turquoise px-4 text-small font-medium text-base-turquoise transition-colors hover:bg-base-turquoise/10 focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
+                    >
+                        <Sparkles
+                            aria-hidden="true"
+                            className="size-4"
+                            strokeWidth={1.75}
+                        />
+                        Brief Baru
+                    </button>
+                ) : (
+                    <Link
+                        href={assistant.url()}
+                        className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-sm border border-base-turquoise px-4 text-small font-medium text-base-turquoise transition-colors hover:bg-base-turquoise/10 focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
+                    >
+                        <Sparkles
+                            aria-hidden="true"
+                            className="size-4"
+                            strokeWidth={1.75}
+                        />
+                        Brief Baru
+                    </Link>
+                )}
 
                 <p className="mt-6 mb-3 text-caption font-medium tracking-wide text-text-muted uppercase">
                     Riwayat Brief
@@ -138,8 +155,9 @@ export function AssistantSidebar({
                         {
                             label: 'Keluar',
                             onSelect: () => {
-                                logout();
-                                router.visit(login.url());
+                                void logout().then(() =>
+                                    router.visit(login.url()),
+                                );
                             },
                         },
                         {

@@ -61,8 +61,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
                 chatCount={chatCount}
                 onSwitchRole={() => router.visit(login.url())}
                 onLogout={() => {
-                    logout();
-                    router.visit(login.url());
+                    void logout().then(() => router.visit(login.url()));
                 }}
             />
             <main className="mx-auto w-full max-w-page px-page-x">
