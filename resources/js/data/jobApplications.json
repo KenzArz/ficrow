@@ -1,0 +1,112 @@
+[
+    {
+        "id": "8789730e-7817-4318-957d-3a7b9030a003",
+        "jobId": "78197140-8a78-4c5e-950e-91f108254d05",
+        "freelancerId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "proposedAmount": 3500000,
+        "message": "Saya bisa mengerjakan website profil restoran sesuai kebutuhan brief.",
+        "status": "Diterima",
+        "roomId": "ddd5cd36-a6e5-4b2b-aaa3-f827ceff224d",
+        "createdAt": "2026-12-21T09:00:00+07:00"
+    },
+    {
+        "id": "076fd7e4-75e3-4223-b688-b084ef813883",
+        "jobId": "78197140-8a78-4c5e-950e-91f108254d05",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "proposedAmount": 3200000,
+        "message": "Saya siap membantu pembuatan website restoran.",
+        "status": "Ditolak",
+        "roomId": null,
+        "createdAt": "2026-12-21T10:00:00+07:00"
+    },
+    {
+        "id": "91b8e15c-d81b-41d3-bcc7-89aa4c2eefb3",
+        "jobId": "43c8811b-30fb-472f-8a5c-c00fad2214b6",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "proposedAmount": 1900000,
+        "message": "Saya berpengalaman membangun website dokumentasi UMKM dengan katalog produk.",
+        "status": "Terkirim",
+        "roomId": null,
+        "createdAt": "2027-01-01T08:00:00+07:00"
+    },
+    {
+        "id": "01bff3fc-2d2e-4240-9863-e47c2b9c0ff9",
+        "jobId": "43c8811b-30fb-472f-8a5c-c00fad2214b6",
+        "freelancerId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "proposedAmount": 2000000,
+        "message": "Saya dapat mengerjakan halaman katalog, galeri, dan profil pengrajin sesuai brief.",
+        "status": "Terkirim",
+        "roomId": null,
+        "createdAt": "2027-01-01T09:00:00+07:00"
+    },
+    {
+        "id": "692f7b56-47fe-4053-ab36-a45def8b1e17",
+        "jobId": "43c8811b-30fb-472f-8a5c-c00fad2214b6",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "proposedAmount": 1700000,
+        "message": "Saya bisa merapikan tampilan dan pengalaman pengguna website dokumentasi ini.",
+        "status": "Terkirim",
+        "roomId": null,
+        "createdAt": "2027-01-01T10:30:00+07:00"
+    },
+    {
+        "id": "1c458085-84d2-446a-9418-837f5a612c67",
+        "jobId": "aecc4142-30a1-49bf-869f-71a71cd05f95",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "proposedAmount": 1200000,
+        "message": "Saya sudah memahami kebutuhan company profile UMKM Batik dan siap mengerjakan desainnya.",
+        "status": "Terkirim",
+        "roomId": null,
+        "createdAt": "2027-01-01T11:00:00+07:00"
+    },
+    {
+        "id": "1c21058e-94d4-497e-a4ef-270264c2b8e2",
+        "jobId": "aecc4142-30a1-49bf-869f-71a71cd05f95",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "proposedAmount": 1150000,
+        "message": "Saya bisa membantu desain grafis dan struktur halaman profil perusahaan.",
+        "status": "Dibatalkan",
+        "roomId": null,
+        "createdAt": "2026-12-31T08:00:00+07:00"
+    },
+    {
+        "id": "5fe223dd-c05f-414b-8386-7b8c7973ea02",
+        "jobId": "aecc4142-30a1-49bf-869f-71a71cd05f95",
+        "freelancerId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "proposedAmount": 1000000,
+        "message": "Saya bisa menyiapkan aset visual untuk company profile.",
+        "status": "Ditolak",
+        "roomId": null,
+        "createdAt": "2026-12-31T09:00:00+07:00"
+    },
+    {
+        "id": "0668a3d2-096b-4391-9935-e1aa05c1957a",
+        "jobId": "56654d3c-1d3c-4d0b-8816-d32a324857b4",
+        "freelancerId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "proposedAmount": 1800000,
+        "message": "Saya siap memproduksi video branding UMKM sesuai durasi dan konsep.",
+        "status": "Terkirim",
+        "roomId": null,
+        "createdAt": "2027-01-01T12:00:00+07:00"
+    },
+    {
+        "id": "b4be19d6-60ea-4929-bb56-968caa8bf2bf",
+        "jobId": "56654d3c-1d3c-4d0b-8816-d32a324857b4",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "proposedAmount": 1600000,
+        "message": "Saya bisa membantu aset visual pendukung video branding.",
+        "status": "Terkirim",
+        "roomId": null,
+        "createdAt": "2027-01-01T12:30:00+07:00"
+    },
+    {
+        "id": "6884d547-972e-4faf-8edd-e54e4ff890c1",
+        "jobId": "0fe94628-0792-4f41-97a5-19480f3b762d",
+        "freelancerId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "proposedAmount": 900000,
+        "message": "Saya bisa mengolah data penjualan menjadi ringkasan yang mudah dipahami.",
+        "status": "Terkirim",
+        "roomId": null,
+        "createdAt": "2026-12-31T20:00:00+07:00"
+    }
+]
