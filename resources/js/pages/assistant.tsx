@@ -6,9 +6,10 @@ import type { AssistantPanelTab } from '@/components/assistant/AssistantPanel';
 import { AssistantSidebar } from '@/components/assistant/AssistantSidebar';
 import { BriefDraftPanel } from '@/components/assistant/BriefDraftPanel';
 import { CandidatePanel } from '@/components/assistant/CandidatePanel';
+import { CreateJobDialog } from '@/components/jobs/CreateJobDialog';
 import { useAuth } from '@/context/AuthContext';
 import WorkspaceLayout from '@/layouts/WorkspaceLayout';
-import { assistant } from '@/routes';
+import { assistant, job as jobRoute } from '@/routes';
 import { sendAssistantMessage } from '@/services/aiService';
 import {
     DEFAULT_BRIEF_ID,
@@ -51,10 +52,12 @@ export default function Assistant() {
     const [activeTab, setActiveTab] = useState<AssistantPanelTab>(initialTab);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isPanelCollapsed, setIsPanelCollapsed] = useState(false);
+    const [createJobOpen, setCreateJobOpen] = useState(false);
 
     useEffect(() => {
         setActiveTab(initialTab);
         setAttachment(null);
+        setCreateJobOpen(false);
     }, [briefId]);
 
     useEffect(() => {
@@ -155,6 +158,11 @@ export default function Assistant() {
         );
     }
 
+    function handleFindCandidates(): void {
+        setActiveTab('kandidat');
+        setIsPanelCollapsed(false);
+    }
+
     async function handleSend(content: string): Promise<void> {
         if (!brief || !user) {
             return;
@@ -210,6 +218,7 @@ export default function Assistant() {
                             <BriefDraftPanel
                                 brief={brief}
                                 onBriefChange={handleBriefChange}
+                                onFinalize={() => setActiveTab('kandidat')}
                             />
                         )}
                         {brief && activeTab === 'kandidat' && (
@@ -222,6 +231,7 @@ export default function Assistant() {
                                     setAttachment(nextAttachment)
                                 }
                                 onCandidatesChange={setCandidates}
+                                onOpenJobPost={() => setCreateJobOpen(true)}
                             />
                         )}
                     </AssistantPanel>
@@ -244,11 +254,25 @@ export default function Assistant() {
                         onExpandSidebar={() => setIsSidebarCollapsed(false)}
                         onExpandPanel={() => setIsPanelCollapsed(false)}
                         onSend={handleSend}
+                        onFindCandidates={handleFindCandidates}
+                        onOpenCreateJob={() => setCreateJobOpen(true)}
                     />
                 ) : (
                     <div className="h-full" />
                 )}
             </WorkspaceLayout>
+
+            {brief && createJobOpen && (
+                <CreateJobDialog
+                    brief={brief}
+                    clientId={user.id}
+                    onCreated={(createdJob) => {
+                        setCreateJobOpen(false);
+                        router.visit(jobRoute.url(createdJob.id));
+                    }}
+                    onClose={() => setCreateJobOpen(false)}
+                />
+            )}
         </>
     );
 }

@@ -1,9 +1,11 @@
 import { ArrowUp, PanelLeftOpen, PanelRightOpen, Plus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
+import { BriefCompleteOptions } from '@/components/assistant/BriefCompleteOptions';
 import { CandidateAttachmentCard } from '@/components/assistant/CandidateAttachmentCard';
 import { ChatMessage } from '@/components/assistant/ChatMessage';
 import { IconButton } from '@/components/ui/IconButton';
+import { getBriefProgress } from '@/lib/brief';
 import { cn } from '@/lib/utils';
 import type {
     AppUser,
@@ -25,6 +27,8 @@ type AssistantChatProps = {
     onExpandSidebar: () => void;
     onExpandPanel: () => void;
     onSend: (content: string) => Promise<void>;
+    onFindCandidates?: () => void;
+    onOpenCreateJob?: () => void;
 };
 
 export function AssistantChat({
@@ -40,6 +44,8 @@ export function AssistantChat({
     onExpandSidebar,
     onExpandPanel,
     onSend,
+    onFindCandidates,
+    onOpenCreateJob,
 }: AssistantChatProps) {
     const [text, setText] = useState(initialPrompt);
     const [sending, setSending] = useState(false);
@@ -153,6 +159,14 @@ export function AssistantChat({
                             }
                         />
                     ))}
+                    {getBriefProgress(brief) === 7 &&
+                        onFindCandidates &&
+                        onOpenCreateJob && (
+                            <BriefCompleteOptions
+                                onFindCandidates={onFindCandidates}
+                                onOpenCreateJob={onOpenCreateJob}
+                            />
+                        )}
                     <div ref={endRef} />
                 </div>
             </div>

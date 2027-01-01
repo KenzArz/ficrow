@@ -27,6 +27,16 @@ describe('aiService', () => {
         expect(response.toolCalls[0]?.arguments.briefId).toBe(briefId);
     });
 
+    it('returns mock chat guidance for opening a lowongan', async () => {
+        const response = await sendAssistantMessage({
+            briefId,
+            message: 'Saya ingin buka lowongan.',
+        });
+
+        expect(response.message).toContain('Buka Lowongan');
+        expect(response.toolCalls).toEqual([]);
+    });
+
     it('recommends freelancers only from available data', async () => {
         const result = await recommendFreelancers({ briefId, limit: 2 });
 
