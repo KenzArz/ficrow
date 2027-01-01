@@ -1,5 +1,6 @@
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import {
+    ArrowLeft,
     Briefcase,
     CalendarDays,
     ChevronRight,
@@ -13,24 +14,222 @@ import {
     JobStatusBadge,
 } from '@/components/jobs/JobStatusBadge';
 import { Avatar } from '@/components/ui/Avatar';
+import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
-import { formatCurrency, formatDate, formatDurationDays } from '@/lib/format';
-import { job as jobRoute } from '@/routes';
+import {
+    formatCurrency,
+    formatDate,
+    formatDateTime,
+    formatDurationDays,
+} from '@/lib/format';
+import { job as jobRoute, room as roomRoute } from '@/routes';
 import type { AppUser, JobApplication, JobPost } from '@/types/models';
 
 type FreelancerJobPanelProps = {
     jobs: JobPost[];
     usersById: Map<string, AppUser>;
     applicationsByJobId: Map<string, JobApplication>;
+    selectedJobId: string | null;
+    onSelectJob: (jobId: string) => void;
+    onBack: () => void;
+    onApply: (job: JobPost) => void;
     onCollapse: () => void;
 };
+
+const detailItemClassName =
+    'flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-small';
 
 export function FreelancerJobPanel({
     jobs,
     usersById,
     applicationsByJobId,
+    selectedJobId,
+    onSelectJob,
+    onBack,
+    onApply,
     onCollapse,
 }: FreelancerJobPanelProps) {
+    const selectedJob = selectedJobId
+        ? (jobs.find((job) => job.id === selectedJobId) ?? null)
+        : null;
+
+    if (selectedJob) {
+        const client = usersById.get(selectedJob.clientId);
+        const application = applicationsByJobId.get(selectedJob.id);
+
+        return (
+            <div className="flex h-full min-h-0 flex-col">
+                <header className="flex h-workspace-header shrink-0 items-center justify-between gap-4 border-b border-border-default pr-4 pl-6">
+                    <Button variant="outlineNeutral" size="sm" onClick={onBack}>
+                        <ArrowLeft
+                            aria-hidden="true"
+                            className="size-4"
+                            strokeWidth={1.75}
+                        />
+                        Kembali ke Daftar
+                    </Button>
+                    <IconButton
+                        aria-label="Lipat panel"
+                        size="sm"
+                        onClick={onCollapse}
+                    >
+                        <PanelRightClose
+                            aria-hidden="true"
+                            className="size-5"
+                            strokeWidth={1.75}
+                        />
+                    </IconButton>
+                </header>
+
+                <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+                    <div className="flex flex-col gap-4">
+                        <h2 className="font-heading text-h5 font-semibold text-text-primary">
+                            Detail Lowongan
+                        </h2>
+
+                        <div className="flex flex-col gap-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="inline-flex h-6 items-center rounded-pill border border-border-strong bg-surface-raised px-2.5 text-caption text-text-secondary">
+                                    {selectedJob.category}
+                                </span>
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    {application && (
+                                        <ApplicationStatusBadge
+                                            status={application.status}
+                                            size="sm"
+                                        />
+                                    )}
+                                    <JobStatusBadge
+                                        status={selectedJob.status}
+                                        size="sm"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="flex flex-col gap-1.5">
+                                <h3 className="font-heading text-h4 font-semibold text-text-primary">
+                                    {selectedJob.title}
+                                </h3>
+                                <div className="flex items-center gap-2 text-small text-text-secondary">
+                                    {client && (
+                                        <Avatar
+                                            src={client.avatarUrl}
+                                            alt=""
+                                            name={client.fullName}
+                                            size="xs"
+                                        />
+                                    )}
+                                    <span>
+                                        Diposting oleh{' '}
+                                        <span className="font-medium text-text-primary">
+                                            {client?.fullName ?? 'Klien'}
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            {selectedJob.summary && (
+                                <p className="text-small leading-relaxed text-text-secondary">
+                                    {selectedJob.summary}
+                                </p>
+                            )}
+                        </div>
+
+                        {selectedJob.skills.length > 0 && (
+                            <SkillPills skills={selectedJob.skills} />
+                        )}
+
+                        <div className="grid grid-cols-1 gap-x-6 gap-y-2 rounded-sm bg-surface-page px-4 py-3 sm:grid-cols-2">
+                            <div className={detailItemClassName}>
+                                <span className="text-text-secondary">
+                                    Budget Klien
+                                </span>
+                                <span className="font-medium text-text-primary">
+                                    {formatCurrency(selectedJob.budget)}
+                                </span>
+                            </div>
+                            <div className={detailItemClassName}>
+                                <span className="text-text-secondary">
+                                    Batas Lamaran
+                                </span>
+                                <span className="text-text-primary">
+                                    {formatDate(selectedJob.closesAt)}
+                                </span>
+                            </div>
+                            <div className={detailItemClassName}>
+                                <span className="text-text-secondary">
+                                    Durasi
+                                </span>
+                                <span className="text-text-primary">
+                                    {formatDurationDays(
+                                        selectedJob.durationDays,
+                                    )}
+                                </span>
+                            </div>
+                            {application && (
+                                <>
+                                    <div className={detailItemClassName}>
+                                        <span className="text-text-secondary">
+                                            Penawaran Anda
+                                        </span>
+                                        <span className="font-medium text-text-primary">
+                                            {formatCurrency(
+                                                application.proposedAmount,
+                                            )}
+                                        </span>
+                                    </div>
+                                    <div className={detailItemClassName}>
+                                        <span className="text-text-secondary">
+                                            Tanggal Dikirim
+                                        </span>
+                                        <span className="text-text-primary">
+                                            {formatDateTime(
+                                                application.createdAt,
+                                            )}
+                                        </span>
+                                    </div>
+                                </>
+                            )}
+                        </div>
+                    </div>
+                </div>
+
+                <footer className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border-default px-6 py-4">
+                    {application?.status === 'Diterima' &&
+                    application.roomId ? (
+                        <Button
+                            variant="primary"
+                            size="md"
+                            onClick={() => {
+                                if (application.roomId) {
+                                    router.visit(
+                                        roomRoute.url(application.roomId),
+                                    );
+                                }
+                            }}
+                        >
+                            Buka Room
+                        </Button>
+                    ) : !application && selectedJob.status === 'Terbuka' ? (
+                        <Button
+                            variant="primary"
+                            size="md"
+                            onClick={() => onApply(selectedJob)}
+                        >
+                            Lamar
+                        </Button>
+                    ) : null}
+                    <Link
+                        href={jobRoute.url(selectedJob.id)}
+                        className="inline-flex h-9 items-center justify-center rounded-pill border border-border-default bg-transparent px-4 text-small font-medium text-text-primary transition-colors hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
+                    >
+                        Buka di Halaman Penuh
+                    </Link>
+                </footer>
+            </div>
+        );
+    }
+
     return (
         <div className="flex h-full min-h-0 flex-col">
             <header className="flex h-workspace-header shrink-0 items-center justify-between gap-4 border-b border-border-default pr-4 pl-6">
@@ -101,12 +300,13 @@ export function FreelancerJobPanel({
                                     </div>
 
                                     <div className="flex flex-col gap-1">
-                                        <Link
-                                            href={jobRoute.url(job.id)}
-                                            className="self-start font-heading text-body font-medium text-text-primary transition-colors hover:text-base-turquoise focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
+                                        <button
+                                            type="button"
+                                            onClick={() => onSelectJob(job.id)}
+                                            className="self-start text-left font-heading text-body font-medium text-text-primary transition-colors hover:text-base-turquoise focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
                                         >
                                             {job.title}
-                                        </Link>
+                                        </button>
                                         <div className="flex items-center gap-2 text-caption text-text-secondary">
                                             {client && (
                                                 <Avatar
@@ -162,8 +362,9 @@ export function FreelancerJobPanel({
                                     </div>
 
                                     <div className="flex items-center justify-end">
-                                        <Link
-                                            href={jobRoute.url(job.id)}
+                                        <button
+                                            type="button"
+                                            onClick={() => onSelectJob(job.id)}
                                             className="inline-flex h-7 items-center justify-center gap-2 rounded-pill bg-surface-inverse px-3 text-small font-medium text-text-on-inverse transition-colors hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
                                         >
                                             Lihat Detail
@@ -172,7 +373,7 @@ export function FreelancerJobPanel({
                                                 className="size-4"
                                                 strokeWidth={1.75}
                                             />
-                                        </Link>
+                                        </button>
                                     </div>
                                 </article>
                             );

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { FreelancerAssistantChat } from '@/components/assistant/FreelancerAssistantChat';
 import { FreelancerAssistantSidebar } from '@/components/assistant/FreelancerAssistantSidebar';
 import { FreelancerJobPanel } from '@/components/assistant/FreelancerJobPanel';
+import { ApplyJobDialog } from '@/components/jobs/ApplyJobDialog';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/AuthContext';
 import WorkspaceLayout from '@/layouts/WorkspaceLayout';
@@ -46,6 +47,8 @@ export default function FreelancerAssistant() {
     const [isCreatingChat, setIsCreatingChat] = useState(false);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isPanelCollapsed, setIsPanelCollapsed] = useState(false);
+    const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
+    const [applyJob, setApplyJob] = useState<JobPost | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
 
     useEffect(() => {
@@ -63,6 +66,8 @@ export default function FreelancerAssistant() {
         setChat(null);
         setMessages([]);
         setIsPanelCollapsed(false);
+        setSelectedJobId(null);
+        setApplyJob(null);
 
         async function load(): Promise<void> {
             try {
@@ -160,6 +165,39 @@ export default function FreelancerAssistant() {
         .filter((job): job is JobPost => Boolean(job));
     const showPanel = chat !== null && messages.length > 0;
 
+    async function refreshJobState(): Promise<void> {
+        if (!user) {
+            return;
+        }
+
+        try {
+            const [jobItems, userItems, applicationsResult] = await Promise.all(
+                [
+                    getJobPosts(),
+                    getUsers(),
+                    getApplications({
+                        actorId: user.id,
+                        role: 'Freelancer',
+                    }),
+                ],
+            );
+
+            if (!applicationsResult.success) {
+                throw new Error(applicationsResult.error.message);
+            }
+
+            setJobs(jobItems);
+            setUsers(userItems);
+            setApplications(applicationsResult.data);
+        } catch (error: unknown) {
+            setActionError(
+                error instanceof Error
+                    ? error.message
+                    : 'Gagal memuat data lowongan.',
+            );
+        }
+    }
+
     async function handleNewChat(): Promise<void> {
         if (!user || isCreatingChat) {
             return;
@@ -229,6 +267,8 @@ export default function FreelancerAssistant() {
                         ? `Saya menemukan ${matchedJobs.length} lowongan yang sedang terbuka. Daftarnya tersedia di panel kanan.`
                         : 'Belum ada lowongan terbuka yang cocok dengan pencarian Anda.';
 
+                setSelectedJobId(null);
+
                 if (matchedJobs.length > 0) {
                     setIsPanelCollapsed(false);
                     setJobs((current) => {
@@ -290,6 +330,10 @@ export default function FreelancerAssistant() {
                             jobs={recommendedJobs}
                             usersById={usersById}
                             applicationsByJobId={applicationsByJobId}
+                            selectedJobId={selectedJobId}
+                            onSelectJob={setSelectedJobId}
+                            onBack={() => setSelectedJobId(null)}
+                            onApply={setApplyJob}
                             onCollapse={() => setIsPanelCollapsed(true)}
                         />
                     ) : undefined
@@ -354,6 +398,15 @@ export default function FreelancerAssistant() {
                     />
                 )}
             </WorkspaceLayout>
+
+            {applyJob && (
+                <ApplyJobDialog
+                    job={applyJob}
+                    freelancerId={user.id}
+                    onApplied={() => void refreshJobState()}
+                    onClose={() => setApplyJob(null)}
+                />
+            )}
         </>
     );
 }
