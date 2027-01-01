@@ -27,6 +27,7 @@ const raika = 'beef7e0b-72c7-46bd-a443-3080c4f66cb0';
 const abdul = 'ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f';
 const nadia = '610269ad-b07e-4a8c-a199-dd5fc6ffeedb';
 const farhan = '4f95df87-5078-4c6a-bd6c-a64c59477b4d';
+const sinta = '01c3644c-174d-4754-9a99-d6ad5a0f33a7';
 
 const webJobId = '43c8811b-30fb-472f-8a5c-c00fad2214b6';
 const uxJobId = '38b85336-8a33-47fd-96fc-a61d26eecf26';
@@ -35,6 +36,19 @@ const closedJobId = '0fe94628-0792-4f41-97a5-19480f3b762d';
 const dataJobId = '7765c927-76e9-4731-a0c8-8119321dd442';
 
 describe('lowongan dataService', () => {
+    it('provides a freelancer dummy account with no applications', async () => {
+        const applications = await getApplications(
+            { actorId: sinta, role: 'Freelancer' },
+            now,
+        );
+
+        expect(applications.success).toBe(true);
+        if (applications.success) {
+            expect(applications.data).toEqual([]);
+        }
+        expect(await getFreelancerChats(sinta)).toEqual([]);
+    });
+
     it('provides job posts, applications, and all statuses from dummy data', async () => {
         const jobs = await getJobPosts(undefined, now);
         const applications = await getApplications(

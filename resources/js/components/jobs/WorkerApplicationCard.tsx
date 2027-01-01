@@ -3,7 +3,6 @@ import { MessageSquare } from 'lucide-react';
 import { SkillPills } from '@/components/assistant/SkillPills';
 import {
     ApplicationStatusBadge,
-    getApplicationCardClassName,
     JobStatusBadge,
 } from '@/components/jobs/JobStatusBadge';
 import { Avatar } from '@/components/ui/Avatar';
@@ -14,7 +13,6 @@ import {
     formatDurationDays,
     formatRelativeTime,
 } from '@/lib/format';
-import { cn } from '@/lib/utils';
 import { job as jobRoute, room as roomRoute } from '@/routes';
 import type { AppUser, JobApplication, JobPost } from '@/types/models';
 
@@ -39,12 +37,7 @@ export function WorkerApplicationCard({
     const accepted = application.status === 'Diterima';
 
     return (
-        <article
-            className={cn(
-                'flex flex-col gap-4 rounded-card border p-5',
-                getApplicationCardClassName(application.status),
-            )}
-        >
+        <article className="flex flex-col gap-4 rounded-card border border-border-default bg-surface-elevated p-5">
             <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">

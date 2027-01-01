@@ -1,31 +1,18 @@
 import { Link } from '@inertiajs/react';
-import { Sparkles, Star } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Star } from 'lucide-react';
 import { SkillPills } from '@/components/assistant/SkillPills';
-import { ApplicationStatusBadge } from '@/components/jobs/JobStatusBadge';
 import { Avatar } from '@/components/ui/Avatar';
-import { formatCurrency, formatDate } from '@/lib/format';
-import { assistant, job as jobRoute } from '@/routes';
-import type {
-    AppUser,
-    Freelancer,
-    JobApplication,
-    JobPost,
-} from '@/types/models';
+import { assistant } from '@/routes';
+import type { AppUser, Freelancer } from '@/types/models';
 
 type WorkerJobsSidebarProps = {
     user: AppUser;
     freelancer?: Freelancer;
-    openJobs: JobPost[];
-    usersById: Map<string, AppUser>;
-    applicationsByJobId: Map<string, JobApplication>;
 };
 
 export function WorkerJobsSidebar({
     user,
     freelancer,
-    openJobs,
-    usersById,
-    applicationsByJobId,
 }: WorkerJobsSidebarProps) {
     return (
         <div className="flex flex-col gap-4">
@@ -69,85 +56,32 @@ export function WorkerJobsSidebar({
                 )}
             </section>
 
-            <section className="flex flex-col gap-4 rounded-card bg-surface-elevated p-5">
-                <div className="flex items-center justify-between gap-2">
+            <section className="flex flex-col gap-3 rounded-card bg-surface-elevated p-5">
+                <div className="flex items-center gap-2">
+                    <Sparkles
+                        aria-hidden="true"
+                        className="size-4 text-base-turquoise"
+                        strokeWidth={1.75}
+                    />
                     <h2 className="text-small font-semibold text-text-primary">
-                        Lowongan Terbuka
+                        Cari Lowongan dengan AI
                     </h2>
-                    <span className="text-caption text-text-muted">
-                        {openJobs.length}
-                    </span>
                 </div>
-
-                {openJobs.length === 0 ? (
-                    <p className="text-small text-text-secondary">
-                        Belum ada lowongan terbuka.
-                    </p>
-                ) : (
-                    <ul className="flex flex-col divide-y divide-border-default">
-                        {openJobs.map((job) => {
-                            const client = usersById.get(job.clientId);
-                            const application = applicationsByJobId.get(job.id);
-
-                            return (
-                                <li
-                                    key={job.id}
-                                    className="py-3 first:pt-0 last:pb-0"
-                                >
-                                    <div className="flex items-start justify-between gap-2">
-                                        <span className="text-caption text-text-secondary">
-                                            {job.category}
-                                        </span>
-                                        {application && (
-                                            <ApplicationStatusBadge
-                                                status={application.status}
-                                                size="sm"
-                                            />
-                                        )}
-                                    </div>
-                                    <Link
-                                        href={jobRoute.url(job.id)}
-                                        className="mt-1 block text-small font-medium text-text-primary transition-colors hover:text-base-turquoise focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
-                                    >
-                                        {job.title}
-                                    </Link>
-                                    <div className="mt-1 flex items-center gap-1.5 text-caption text-text-secondary">
-                                        {client && (
-                                            <Avatar
-                                                src={client.avatarUrl}
-                                                alt=""
-                                                name={client.fullName}
-                                                size="xs"
-                                            />
-                                        )}
-                                        <span className="truncate">
-                                            {client?.fullName ?? 'Klien'}
-                                        </span>
-                                    </div>
-                                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-caption text-text-secondary">
-                                        <span>
-                                            {formatCurrency(job.budget)}
-                                        </span>
-                                        <span>
-                                            Batas {formatDate(job.closesAt)}
-                                        </span>
-                                    </div>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                )}
-
+                <p className="text-small leading-relaxed text-text-secondary">
+                    Ceritakan proyek atau keahlian yang Anda cari. AI akan
+                    membantu brainstorming dan menampilkan lowongan yang
+                    tersedia.
+                </p>
                 <Link
                     href={assistant.url()}
-                    className="inline-flex items-center gap-1.5 self-start rounded-sm text-small font-medium text-base-turquoise transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
+                    className="inline-flex h-9 items-center justify-center gap-2 rounded-pill bg-base-turquoise px-4 text-small font-medium text-text-on-primary transition-colors hover:bg-turquoise-400 focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
                 >
-                    <Sparkles
+                    Mulai Brainstorming
+                    <ArrowUpRight
                         aria-hidden="true"
                         className="size-4"
                         strokeWidth={1.75}
                     />
-                    Cari lowongan lewat Asisten
                 </Link>
             </section>
         </div>

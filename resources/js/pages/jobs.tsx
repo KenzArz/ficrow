@@ -188,15 +188,6 @@ export default function Jobs() {
     const jobsById = new Map(jobs.map((job) => [job.id, job] as const));
     const usersById = new Map(users.map((item) => [item.id, item] as const));
     const freelancer = freelancers.find((item) => item.id === user.id);
-    const applicationsByJobId = new Map(
-        applications.map((application) => [application.jobId, application]),
-    );
-    const openJobs = jobs
-        .filter((job) => job.status === 'Terbuka')
-        .sort(
-            (first, second) =>
-                Date.parse(first.closesAt) - Date.parse(second.closesAt),
-        );
     const filteredApplications =
         statusFilter === 'Semua'
             ? applications
@@ -274,100 +265,101 @@ export default function Jobs() {
                             )}
                         </>
                     ) : (
-                        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
-                            <div className="flex min-w-0 flex-col gap-6">
-                                <div className="flex flex-col gap-1">
-                                    <div className="flex flex-wrap items-center gap-3">
-                                        <h1 className="font-heading text-h4 font-semibold text-text-primary">
-                                            Lamaran Anda
-                                        </h1>
-                                        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-pill bg-surface-elevated px-2 text-caption font-medium text-text-secondary">
-                                            {applications.length}
-                                        </span>
-                                    </div>
-                                    <p className="text-small text-text-secondary">
-                                        Pantau status lamaran dan lanjutkan
-                                        komunikasi dengan klien.
-                                    </p>
+                        <div className="flex flex-col gap-6">
+                            <div className="flex flex-col gap-1">
+                                <div className="flex flex-wrap items-center gap-3">
+                                    <h1 className="font-heading text-h4 font-semibold text-text-primary">
+                                        Lamaran Anda
+                                    </h1>
+                                    <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-pill bg-surface-elevated px-2 text-caption font-medium text-text-secondary">
+                                        {applications.length}
+                                    </span>
                                 </div>
+                                <p className="text-small text-text-secondary">
+                                    Pantau status lamaran dan lanjutkan
+                                    komunikasi dengan klien.
+                                </p>
+                            </div>
 
-                                {actionError && (
-                                    <p
-                                        role="alert"
-                                        className="rounded-card border border-semantic-error-base/40 bg-semantic-error-tint px-4 py-3 text-small text-semantic-error-shade"
+                            {actionError && (
+                                <p
+                                    role="alert"
+                                    className="rounded-card border border-semantic-error-base/40 bg-semantic-error-tint px-4 py-3 text-small text-semantic-error-shade"
+                                >
+                                    {actionError}
+                                </p>
+                            )}
+
+                            {isLoading ? (
+                                <p
+                                    role="status"
+                                    className="text-small text-text-secondary"
+                                >
+                                    Memuat data...
+                                </p>
+                            ) : error ? (
+                                <ErrorState
+                                    message={error}
+                                    onRetry={() =>
+                                        setReloadKey((value) => value + 1)
+                                    }
+                                />
+                            ) : (
+                                <>
+                                    <div
+                                        role="tablist"
+                                        aria-label="Filter status lamaran"
+                                        className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border-default"
                                     >
-                                        {actionError}
-                                    </p>
-                                )}
+                                        {statusTabs.map((tab) => {
+                                            const active =
+                                                statusFilter === tab.value;
 
-                                {isLoading ? (
-                                    <p
-                                        role="status"
-                                        className="text-small text-text-secondary"
-                                    >
-                                        Memuat data...
-                                    </p>
-                                ) : error ? (
-                                    <ErrorState
-                                        message={error}
-                                        onRetry={() =>
-                                            setReloadKey((value) => value + 1)
-                                        }
-                                    />
-                                ) : (
-                                    <>
-                                        <div
-                                            role="tablist"
-                                            aria-label="Filter status lamaran"
-                                            className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border-default"
-                                        >
-                                            {statusTabs.map((tab) => {
-                                                const active =
-                                                    statusFilter === tab.value;
-
-                                                return (
-                                                    <button
-                                                        key={tab.value}
-                                                        type="button"
-                                                        role="tab"
-                                                        aria-selected={active}
-                                                        onClick={() =>
-                                                            setStatusFilter(
-                                                                tab.value,
-                                                            )
-                                                        }
-                                                        className={cn(
-                                                            'inline-flex h-10 items-center gap-1.5 border-b-2 text-small font-medium transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none focus-visible:ring-inset',
-                                                            active
-                                                                ? 'border-base-turquoise text-text-primary'
-                                                                : 'border-transparent text-text-secondary hover:text-text-primary',
+                                            return (
+                                                <button
+                                                    key={tab.value}
+                                                    type="button"
+                                                    role="tab"
+                                                    aria-selected={active}
+                                                    onClick={() =>
+                                                        setStatusFilter(
+                                                            tab.value,
+                                                        )
+                                                    }
+                                                    className={cn(
+                                                        'inline-flex h-10 items-center gap-1.5 border-b-2 text-small font-medium transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none focus-visible:ring-inset',
+                                                        active
+                                                            ? 'border-base-turquoise text-text-primary'
+                                                            : 'border-transparent text-text-secondary hover:text-text-primary',
+                                                    )}
+                                                >
+                                                    {tab.label}
+                                                    <span className="text-caption font-normal text-text-muted">
+                                                        (
+                                                        {getStatusCount(
+                                                            tab.value,
                                                         )}
-                                                    >
-                                                        {tab.label}
-                                                        <span className="text-caption font-normal text-text-muted">
-                                                            (
-                                                            {getStatusCount(
-                                                                tab.value,
-                                                            )}
-                                                            )
-                                                        </span>
-                                                    </button>
-                                                );
-                                            })}
-                                        </div>
+                                                        )
+                                                    </span>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
 
-                                        {filteredApplications.length === 0 ? (
-                                            <EmptyState
-                                                title="Belum ada lamaran"
-                                                description={
-                                                    statusFilter === 'Semua'
-                                                        ? 'Cari lowongan yang sedang buka melalui Asisten, lalu lamar dari halaman detail lowongan.'
-                                                        : `Belum ada lamaran dengan status ${statusFilter}.`
-                                                }
-                                            />
-                                        ) : (
-                                            <div className="flex flex-col gap-4">
-                                                {filteredApplications.map(
+                                    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+                                        <div className="flex min-w-0 flex-col gap-4">
+                                            {filteredApplications.length ===
+                                            0 ? (
+                                                <EmptyState
+                                                    title="Belum ada lamaran"
+                                                    description={
+                                                        statusFilter === 'Semua'
+                                                            ? 'Cari lowongan yang sedang buka melalui Asisten, lalu lamar dari halaman detail lowongan.'
+                                                            : `Belum ada lamaran dengan status ${statusFilter}.`
+                                                    }
+                                                />
+                                            ) : (
+                                                filteredApplications.map(
                                                     (application) => {
                                                         const job =
                                                             jobsById.get(
@@ -404,25 +396,18 @@ export default function Jobs() {
                                                             />
                                                         );
                                                     },
-                                                )}
-                                            </div>
-                                        )}
-                                    </>
-                                )}
-                            </div>
+                                                )
+                                            )}
+                                        </div>
 
-                            {!isLoading && !error && (
-                                <aside aria-label="Informasi lowongan">
-                                    <WorkerJobsSidebar
-                                        user={user}
-                                        freelancer={freelancer}
-                                        openJobs={openJobs}
-                                        usersById={usersById}
-                                        applicationsByJobId={
-                                            applicationsByJobId
-                                        }
-                                    />
-                                </aside>
+                                        <aside aria-label="Informasi akun">
+                                            <WorkerJobsSidebar
+                                                user={user}
+                                                freelancer={freelancer}
+                                            />
+                                        </aside>
+                                    </div>
+                                </>
                             )}
                         </div>
                     )}

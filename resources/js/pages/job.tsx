@@ -5,16 +5,12 @@ import { ApplicantComparisonDialog } from '@/components/jobs/ApplicantComparison
 import { ApplyJobDialog } from '@/components/jobs/ApplyJobDialog';
 import { JobApplicantList } from '@/components/jobs/JobApplicantList';
 import { JobSummaryCard } from '@/components/jobs/JobSummaryCard';
-import {
-    ApplicationStatusBadge,
-    getApplicationCardClassName,
-} from '@/components/jobs/JobStatusBadge';
+import { ApplicationStatusBadge } from '@/components/jobs/JobStatusBadge';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useAuth } from '@/context/AuthContext';
 import MainLayout from '@/layouts/MainLayout';
 import { formatCurrency, formatDateTime } from '@/lib/format';
-import { cn } from '@/lib/utils';
 import { jobs as jobsRoute, room as roomRoute } from '@/routes';
 import {
     acceptApplication,
@@ -461,16 +457,7 @@ export default function JobPage() {
                                 </section>
                             </>
                         ) : (
-                            <section
-                                className={cn(
-                                    'rounded-card border p-6',
-                                    ownApplication
-                                        ? getApplicationCardClassName(
-                                              ownApplication.status,
-                                          )
-                                        : 'border-border-default bg-surface-elevated',
-                                )}
-                            >
+                            <section className="rounded-card border border-border-default bg-surface-elevated p-6">
                                 {ownApplication ? (
                                     <div className="flex flex-col gap-3">
                                         <div className="flex flex-wrap items-center justify-between gap-3">

@@ -40,5 +40,12 @@
         "preferredName": "Farhan",
         "role": "Freelancer",
         "avatarUrl": "https://images.unsplash.com/photo-1702257132480-b8212216a27b?auto=format&fit=crop&crop=faces&w=160&h=160&q=80"
+    },
+    {
+        "id": "01c3644c-174d-4754-9a99-d6ad5a0f33a7",
+        "fullName": "Sinta Maharani",
+        "preferredName": "Sinta",
+        "role": "Freelancer",
+        "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&crop=faces&w=160&h=160&q=80"
     }
 ]
