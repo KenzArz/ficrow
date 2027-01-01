@@ -77,7 +77,7 @@ export function FreelancerJobChat({
     }
 
     return (
-        <section className="flex min-h-[420px] flex-1 flex-col gap-3 rounded-card border border-border-default bg-surface-elevated p-5">
+        <section className="flex min-h-[420px] flex-1 flex-col gap-3 rounded-card border border-border-default bg-surface-elevated p-4">
             <div className="flex flex-col gap-1">
                 <h3 className="font-heading text-body font-semibold text-text-primary">
                     Hubungi Klien

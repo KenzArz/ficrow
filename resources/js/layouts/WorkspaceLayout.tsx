@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useRequireAuth } from '@/context/AuthContext';
 
@@ -7,7 +8,7 @@ type WorkspaceLayoutProps = {
     panel?: ReactNode;
     isSidebarCollapsed?: boolean;
     isPanelCollapsed?: boolean;
-    panelMode?: 'docked' | 'overlay';
+    panelMode?: 'docked' | 'split';
 };
 
 export default function WorkspaceLayout({
@@ -19,13 +20,55 @@ export default function WorkspaceLayout({
     panelMode = 'docked',
 }: WorkspaceLayoutProps) {
     const user = useRequireAuth();
+    const rootRef = useRef<HTMLDivElement>(null);
+    const [layoutWidth, setLayoutWidth] = useState(() =>
+        typeof window === 'undefined' ? 1440 : window.innerWidth,
+    );
+
+    useEffect(() => {
+        if (panelMode !== 'split') {
+            return;
+        }
+
+        const root = rootRef.current;
+
+        if (!root) {
+            return;
+        }
+
+        function update(): void {
+            if (root) {
+                setLayoutWidth(root.getBoundingClientRect().width);
+            }
+        }
+
+        update();
+
+        const observer = new ResizeObserver(update);
+        observer.observe(root);
+
+        return () => observer.disconnect();
+    }, [panelMode]);
 
     if (!user) {
         return null;
     }
 
+    const sidebarWidth = isSidebarCollapsed
+        ? 0
+        : Math.min(225, Math.max(200, layoutWidth * 0.17578125));
+    const splitPanelWidth = Math.min(
+        1080,
+        Math.max(360, layoutWidth - sidebarWidth - 420),
+    );
+    const isSplitPanelOpen =
+        panelMode === 'split' && !isPanelCollapsed && panel !== null;
+
     return (
-        <div className="relative flex h-screen w-full overflow-hidden bg-surface-page text-text-primary">
+        <div
+            ref={rootRef}
+            className="flex h-screen w-full overflow-hidden bg-surface-page text-text-primary"
+        >
             {!isSidebarCollapsed && (
                 <aside className="h-full w-workspace-sidebar shrink-0 overflow-hidden border-r border-border-default bg-surface-elevated">
                     {sidebar}
@@ -36,36 +79,29 @@ export default function WorkspaceLayout({
                 {children}
             </main>
 
-            {!isPanelCollapsed && panel && panelMode === 'overlay' && (
-                <div
-                    aria-hidden="true"
-                    className="absolute inset-y-0 right-0 z-10 bg-base-charcoal/60"
+            {panelMode === 'split' ? (
+                <aside
+                    aria-hidden={!isSplitPanelOpen}
+                    className="h-full shrink-0 overflow-hidden transition-[width] duration-300 ease-in-out"
                     style={{
-                        left: isSidebarCollapsed
-                            ? 0
-                            : 'var(--layout-workspace-sidebar-width)',
+                        width: isSplitPanelOpen ? splitPanelWidth : 0,
                     }}
-                />
-            )}
-
-            {!isPanelCollapsed &&
-                panel &&
-                (panelMode === 'overlay' ? (
-                    <aside
-                        className="absolute inset-y-0 right-0 z-20 flex w-[min(1160px,calc(100vw-var(--layout-workspace-sidebar-width)-200px))] flex-col overflow-hidden border-l border-border-default bg-surface-raised shadow-2xl"
-                        style={{
-                            width: isSidebarCollapsed
-                                ? 'min(1160px, calc(100vw - 200px))'
-                                : 'min(1160px, calc(100vw - var(--layout-workspace-sidebar-width) - 200px))',
-                        }}
+                >
+                    <div
+                        className="flex h-full flex-col overflow-hidden border-l border-border-default bg-surface-raised"
+                        style={{ width: splitPanelWidth }}
                     >
                         {panel}
-                    </aside>
-                ) : (
+                    </div>
+                </aside>
+            ) : (
+                !isPanelCollapsed &&
+                panel && (
                     <aside className="h-full w-workspace-panel shrink-0 overflow-hidden border-l border-border-default bg-surface-raised">
                         {panel}
                     </aside>
-                ))}
+                )
+            )}
         </div>
     );
 }

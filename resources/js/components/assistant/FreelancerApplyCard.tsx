@@ -54,7 +54,7 @@ export function FreelancerApplyCard({
     }
 
     return (
-        <section className="flex flex-col gap-3 rounded-card border border-border-default bg-surface-elevated p-5">
+        <section className="flex flex-col gap-3 rounded-card border border-border-default bg-surface-elevated p-4">
             <div className="flex flex-col gap-1">
                 <h3 className="font-heading text-body font-semibold text-text-primary">
                     Ajukan Penawaran
