@@ -103,172 +103,202 @@ export function FreelancerJobPanel({
                     </IconButton>
                 </header>
 
-                <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
-                    <div className="flex flex-col gap-4">
-                        <h2 className="font-heading text-h5 font-semibold text-text-primary">
+                <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5 xl:overflow-hidden">
+                    <div className="flex min-h-0 flex-col gap-4 xl:h-full">
+                        <h2 className="shrink-0 font-heading text-h5 font-semibold text-text-primary">
                             Detail Lowongan
                         </h2>
 
-                        <section className="flex flex-col gap-4 rounded-card border border-border-default bg-surface-elevated p-5">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="inline-flex h-6 items-center rounded-pill border border-border-strong bg-surface-raised px-2.5 text-caption text-text-secondary">
-                                    {selectedJob.category}
-                                </span>
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                    {application && (
-                                        <ApplicationStatusBadge
-                                            status={application.status}
-                                            size="sm"
-                                        />
-                                    )}
-                                    <JobStatusBadge
-                                        status={selectedJob.status}
-                                        size="sm"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="flex flex-col gap-1.5">
-                                <h3 className="font-heading text-h4 font-semibold text-text-primary">
-                                    {selectedJob.title}
-                                </h3>
-                                <div className="flex items-center gap-2 text-small text-text-secondary">
-                                    {client && (
-                                        <Avatar
-                                            src={client.avatarUrl}
-                                            alt=""
-                                            name={client.fullName}
-                                            size="xs"
-                                        />
-                                    )}
-                                    <span>
-                                        Diposting oleh{' '}
-                                        <span className="font-medium text-text-primary">
-                                            {client?.fullName ?? 'Klien'}
+                        <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                            <div className="flex min-h-0 flex-col gap-4 xl:overflow-y-auto xl:pr-1">
+                                <section className="flex flex-col gap-4 rounded-card border border-border-default bg-surface-elevated p-5">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <span className="inline-flex h-6 items-center rounded-pill border border-border-strong bg-surface-raised px-2.5 text-caption text-text-secondary">
+                                            {selectedJob.category}
                                         </span>
-                                    </span>
-                                </div>
-                            </div>
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                            {application && (
+                                                <ApplicationStatusBadge
+                                                    status={application.status}
+                                                    size="sm"
+                                                />
+                                            )}
+                                            <JobStatusBadge
+                                                status={selectedJob.status}
+                                                size="sm"
+                                            />
+                                        </div>
+                                    </div>
 
-                            <div className="flex flex-col gap-1">
-                                <span className="text-small font-medium text-text-primary">
-                                    Deskripsi Singkat
-                                </span>
-                                <p className="text-small leading-relaxed text-text-secondary">
-                                    {selectedJob.summary}
-                                </p>
-                            </div>
+                                    <div className="flex flex-col gap-1.5">
+                                        <h3 className="font-heading text-h4 font-semibold text-text-primary">
+                                            {selectedJob.title}
+                                        </h3>
+                                        <div className="flex items-center gap-2 text-small text-text-secondary">
+                                            {client && (
+                                                <Avatar
+                                                    src={client.avatarUrl}
+                                                    alt=""
+                                                    name={client.fullName}
+                                                    size="xs"
+                                                />
+                                            )}
+                                            <span>
+                                                Diposting oleh{' '}
+                                                <span className="font-medium text-text-primary">
+                                                    {client?.fullName ??
+                                                        'Klien'}
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </div>
 
-                            {selectedJob.skills.length > 0 && (
-                                <SkillPills skills={selectedJob.skills} wrap />
-                            )}
+                                    <div className="flex flex-col gap-1">
+                                        <span className="text-small font-medium text-text-primary">
+                                            Deskripsi Singkat
+                                        </span>
+                                        <p className="text-small leading-relaxed text-text-secondary">
+                                            {selectedJob.summary}
+                                        </p>
+                                    </div>
 
-                            <div className="grid grid-cols-1 gap-x-6 gap-y-2 rounded-sm bg-surface-page px-4 py-3 sm:grid-cols-2">
-                                <div className={detailItemClassName}>
-                                    <span className="text-text-secondary">
-                                        Budget Klien
-                                    </span>
-                                    <span className="font-medium text-text-primary">
-                                        {formatCurrency(selectedJob.budget)}
-                                    </span>
-                                </div>
-                                <div className={detailItemClassName}>
-                                    <span className="text-text-secondary">
-                                        Batas Lamaran
-                                    </span>
-                                    <span className="text-text-primary">
-                                        {formatDate(selectedJob.closesAt)}
-                                    </span>
-                                </div>
-                                <div className={detailItemClassName}>
-                                    <span className="text-text-secondary">
-                                        Durasi
-                                    </span>
-                                    <span className="text-text-primary">
-                                        {formatDurationDays(
-                                            selectedJob.durationDays,
-                                        )}
-                                    </span>
-                                </div>
-                                {application && (
-                                    <>
+                                    {selectedJob.skills.length > 0 && (
+                                        <SkillPills
+                                            skills={selectedJob.skills}
+                                            wrap
+                                        />
+                                    )}
+
+                                    <div className="grid grid-cols-1 gap-x-6 gap-y-2 rounded-sm bg-surface-page px-4 py-3 sm:grid-cols-2">
                                         <div className={detailItemClassName}>
                                             <span className="text-text-secondary">
-                                                Penawaran Anda
+                                                Budget Klien
                                             </span>
                                             <span className="font-medium text-text-primary">
                                                 {formatCurrency(
-                                                    application.proposedAmount,
+                                                    selectedJob.budget,
                                                 )}
                                             </span>
                                         </div>
                                         <div className={detailItemClassName}>
                                             <span className="text-text-secondary">
-                                                Tanggal Dikirim
+                                                Batas Lamaran
                                             </span>
                                             <span className="text-text-primary">
-                                                {formatDateTime(
-                                                    application.createdAt,
+                                                {formatDate(
+                                                    selectedJob.closesAt,
                                                 )}
                                             </span>
                                         </div>
-                                    </>
+                                        <div className={detailItemClassName}>
+                                            <span className="text-text-secondary">
+                                                Durasi
+                                            </span>
+                                            <span className="text-text-primary">
+                                                {formatDurationDays(
+                                                    selectedJob.durationDays,
+                                                )}
+                                            </span>
+                                        </div>
+                                        {application && (
+                                            <>
+                                                <div
+                                                    className={
+                                                        detailItemClassName
+                                                    }
+                                                >
+                                                    <span className="text-text-secondary">
+                                                        Penawaran Anda
+                                                    </span>
+                                                    <span className="font-medium text-text-primary">
+                                                        {formatCurrency(
+                                                            application.proposedAmount,
+                                                        )}
+                                                    </span>
+                                                </div>
+                                                <div
+                                                    className={
+                                                        detailItemClassName
+                                                    }
+                                                >
+                                                    <span className="text-text-secondary">
+                                                        Tanggal Dikirim
+                                                    </span>
+                                                    <span className="text-text-primary">
+                                                        {formatDateTime(
+                                                            application.createdAt,
+                                                        )}
+                                                    </span>
+                                                </div>
+                                            </>
+                                        )}
+                                    </div>
+
+                                    {application?.status === 'Diterima' &&
+                                        application.roomId && (
+                                            <div className="flex justify-end">
+                                                <Button
+                                                    variant="primary"
+                                                    size="md"
+                                                    onClick={() => {
+                                                        if (
+                                                            application.roomId
+                                                        ) {
+                                                            router.visit(
+                                                                roomRoute.url(
+                                                                    application.roomId,
+                                                                ),
+                                                            );
+                                                        }
+                                                    }}
+                                                >
+                                                    Buka Room
+                                                </Button>
+                                            </div>
+                                        )}
+                                </section>
+
+                                {!application &&
+                                    selectedJob.status === 'Terbuka' && (
+                                        <FreelancerApplyCard
+                                            key={`apply-${selectedJob.id}`}
+                                            job={selectedJob}
+                                            onApply={(proposedAmount) =>
+                                                onApply(
+                                                    selectedJob.id,
+                                                    proposedAmount,
+                                                )
+                                            }
+                                        />
+                                    )}
+                                {selectedJob.description && (
+                                    <section className="flex flex-col gap-3 rounded-card border border-border-default bg-surface-elevated p-5">
+                                        <h3 className="font-heading text-body font-semibold text-text-primary">
+                                            Deskripsi Lengkap
+                                        </h3>
+                                        <JobDescriptionText
+                                            text={selectedJob.description}
+                                        />
+                                    </section>
                                 )}
                             </div>
 
-                            {application?.status === 'Diterima' &&
-                                application.roomId && (
-                                    <div className="flex justify-end">
-                                        <Button
-                                            variant="primary"
-                                            size="md"
-                                            onClick={() => {
-                                                if (application.roomId) {
-                                                    router.visit(
-                                                        roomRoute.url(
-                                                            application.roomId,
-                                                        ),
-                                                    );
-                                                }
-                                            }}
-                                        >
-                                            Buka Room
-                                        </Button>
-                                    </div>
-                                )}
-                        </section>
-
-                        {selectedJob.description && (
-                            <section className="flex flex-col gap-3 rounded-card border border-border-default bg-surface-elevated p-5">
-                                <h3 className="font-heading text-body font-semibold text-text-primary">
-                                    Deskripsi Lengkap
-                                </h3>
-                                <JobDescriptionText
-                                    text={selectedJob.description}
+                            <div className="flex min-h-0 flex-col xl:min-h-0">
+                                <FreelancerJobChat
+                                    key={`chat-${selectedJob.id}`}
+                                    jobId={selectedJob.id}
+                                    clientName={client?.fullName ?? 'Klien'}
+                                    messages={selectedJobMessages}
+                                    currentUserId={currentUserId}
+                                    onSend={(content) =>
+                                        onSendJobChatMessage(
+                                            selectedJob.id,
+                                            content,
+                                        )
+                                    }
                                 />
-                            </section>
-                        )}
-
-                        {!application && selectedJob.status === 'Terbuka' && (
-                            <FreelancerApplyCard
-                                key={`apply-${selectedJob.id}`}
-                                job={selectedJob}
-                                onApply={(proposedAmount) =>
-                                    onApply(selectedJob.id, proposedAmount)
-                                }
-                            />
-                        )}
-
-                        <FreelancerJobChat
-                            key={`chat-${selectedJob.id}`}
-                            jobId={selectedJob.id}
-                            clientName={client?.fullName ?? 'Klien'}
-                            messages={selectedJobMessages}
-                            currentUserId={currentUserId}
-                            onSend={(content) =>
-                                onSendJobChatMessage(selectedJob.id, content)
-                            }
-                        />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -300,131 +330,145 @@ export function FreelancerJobPanel({
             </header>
 
             <div className="min-h-0 flex-1 overflow-y-auto px-6 py-6">
-                {jobs.length === 0 ? (
-                    <div className="flex h-full flex-col items-center justify-center text-center">
-                        <Briefcase
-                            aria-hidden="true"
-                            className="size-10 text-text-muted"
-                            strokeWidth={1.5}
-                        />
-                        <h3 className="mt-3 font-heading text-h5 font-semibold text-text-primary">
-                            Belum ada lowongan yang cocok
-                        </h3>
-                        <p className="mt-2 max-w-xs text-small text-text-secondary">
-                            Coba ceritakan jenis proyek atau keahlian lain di
-                            chat.
-                        </p>
-                    </div>
-                ) : (
-                    <div className="flex flex-col gap-4">
-                        {jobs.map((job) => {
-                            const client = usersById.get(job.clientId);
-                            const application = applicationsByJobId.get(job.id);
+                <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+                    {jobs.length === 0 ? (
+                        <div className="flex h-full flex-col items-center justify-center text-center">
+                            <Briefcase
+                                aria-hidden="true"
+                                className="size-10 text-text-muted"
+                                strokeWidth={1.5}
+                            />
+                            <h3 className="mt-3 font-heading text-h5 font-semibold text-text-primary">
+                                Belum ada lowongan yang cocok
+                            </h3>
+                            <p className="mt-2 max-w-xs text-small text-text-secondary">
+                                Coba ceritakan jenis proyek atau keahlian lain
+                                di chat.
+                            </p>
+                        </div>
+                    ) : (
+                        <div className="flex flex-col gap-4">
+                            {jobs.map((job) => {
+                                const client = usersById.get(job.clientId);
+                                const application = applicationsByJobId.get(
+                                    job.id,
+                                );
 
-                            return (
-                                <article
-                                    key={job.id}
-                                    className="flex flex-col gap-3 rounded-card bg-surface-elevated p-4"
-                                >
-                                    <div className="flex flex-wrap items-center justify-between gap-2">
-                                        <span className="text-small text-text-secondary">
-                                            {job.category}
-                                        </span>
-                                        <div className="flex items-center gap-1.5">
-                                            {application && (
-                                                <ApplicationStatusBadge
-                                                    status={application.status}
+                                return (
+                                    <article
+                                        key={job.id}
+                                        className="flex flex-col gap-3 rounded-card bg-surface-elevated p-4"
+                                    >
+                                        <div className="flex flex-wrap items-center justify-between gap-2">
+                                            <span className="text-small text-text-secondary">
+                                                {job.category}
+                                            </span>
+                                            <div className="flex items-center gap-1.5">
+                                                {application && (
+                                                    <ApplicationStatusBadge
+                                                        status={
+                                                            application.status
+                                                        }
+                                                        size="sm"
+                                                    />
+                                                )}
+                                                <JobStatusBadge
+                                                    status={job.status}
                                                     size="sm"
                                                 />
-                                            )}
-                                            <JobStatusBadge
-                                                status={job.status}
-                                                size="sm"
-                                            />
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    <div className="flex flex-col gap-1">
-                                        <button
-                                            type="button"
-                                            onClick={() => onSelectJob(job.id)}
-                                            className="self-start text-left font-heading text-body font-medium text-text-primary transition-colors hover:text-base-turquoise focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
-                                        >
-                                            {job.title}
-                                        </button>
-                                        <div className="flex items-center gap-2 text-caption text-text-secondary">
-                                            {client && (
-                                                <Avatar
-                                                    src={client.avatarUrl}
-                                                    alt=""
-                                                    name={client.fullName}
-                                                    size="xs"
+                                        <div className="flex flex-col gap-1">
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    onSelectJob(job.id)
+                                                }
+                                                className="self-start text-left font-heading text-body font-medium text-text-primary transition-colors hover:text-base-turquoise focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
+                                            >
+                                                {job.title}
+                                            </button>
+                                            <div className="flex items-center gap-2 text-caption text-text-secondary">
+                                                {client && (
+                                                    <Avatar
+                                                        src={client.avatarUrl}
+                                                        alt=""
+                                                        name={client.fullName}
+                                                        size="xs"
+                                                    />
+                                                )}
+                                                <span className="truncate">
+                                                    {client?.fullName ??
+                                                        'Klien'}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        {job.summary && (
+                                            <p className="line-clamp-2 text-small leading-relaxed text-text-secondary">
+                                                {job.summary}
+                                            </p>
+                                        )}
+
+                                        {job.skills.length > 0 && (
+                                            <SkillPills
+                                                skills={job.skills}
+                                                wrap
+                                            />
+                                        )}
+
+                                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-text-secondary">
+                                            <span className="inline-flex items-center gap-1">
+                                                <CircleDollarSign
+                                                    aria-hidden="true"
+                                                    className="size-3.5"
+                                                    strokeWidth={1.75}
                                                 />
-                                            )}
-                                            <span className="truncate">
-                                                {client?.fullName ?? 'Klien'}
+                                                {formatCurrency(job.budget)}
+                                            </span>
+                                            <span className="inline-flex items-center gap-1">
+                                                <Clock
+                                                    aria-hidden="true"
+                                                    className="size-3.5"
+                                                    strokeWidth={1.75}
+                                                />
+                                                {formatDurationDays(
+                                                    job.durationDays,
+                                                )}
+                                            </span>
+                                            <span className="inline-flex items-center gap-1">
+                                                <CalendarDays
+                                                    aria-hidden="true"
+                                                    className="size-3.5"
+                                                    strokeWidth={1.75}
+                                                />
+                                                Batas {formatDate(job.closesAt)}
                                             </span>
                                         </div>
-                                    </div>
 
-                                    {job.summary && (
-                                        <p className="line-clamp-2 text-small leading-relaxed text-text-secondary">
-                                            {job.summary}
-                                        </p>
-                                    )}
-
-                                    {job.skills.length > 0 && (
-                                        <SkillPills skills={job.skills} wrap />
-                                    )}
-
-                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-text-secondary">
-                                        <span className="inline-flex items-center gap-1">
-                                            <CircleDollarSign
-                                                aria-hidden="true"
-                                                className="size-3.5"
-                                                strokeWidth={1.75}
-                                            />
-                                            {formatCurrency(job.budget)}
-                                        </span>
-                                        <span className="inline-flex items-center gap-1">
-                                            <Clock
-                                                aria-hidden="true"
-                                                className="size-3.5"
-                                                strokeWidth={1.75}
-                                            />
-                                            {formatDurationDays(
-                                                job.durationDays,
-                                            )}
-                                        </span>
-                                        <span className="inline-flex items-center gap-1">
-                                            <CalendarDays
-                                                aria-hidden="true"
-                                                className="size-3.5"
-                                                strokeWidth={1.75}
-                                            />
-                                            Batas {formatDate(job.closesAt)}
-                                        </span>
-                                    </div>
-
-                                    <div className="flex items-center justify-end">
-                                        <button
-                                            type="button"
-                                            onClick={() => onSelectJob(job.id)}
-                                            className="inline-flex h-7 items-center justify-center gap-2 rounded-pill bg-surface-inverse px-3 text-small font-medium text-text-on-inverse transition-colors hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
-                                        >
-                                            Lihat Detail
-                                            <ChevronRight
-                                                aria-hidden="true"
-                                                className="size-4"
-                                                strokeWidth={1.75}
-                                            />
-                                        </button>
-                                    </div>
-                                </article>
-                            );
-                        })}
-                    </div>
-                )}
+                                        <div className="flex items-center justify-end">
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    onSelectJob(job.id)
+                                                }
+                                                className="inline-flex h-7 items-center justify-center gap-2 rounded-pill bg-surface-inverse px-3 text-small font-medium text-text-on-inverse transition-colors hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
+                                            >
+                                                Lihat Detail
+                                                <ChevronRight
+                                                    aria-hidden="true"
+                                                    className="size-4"
+                                                    strokeWidth={1.75}
+                                                />
+                                            </button>
+                                        </div>
+                                    </article>
+                                );
+                            })}
+                        </div>
+                    )}
+                </div>
             </div>
         </div>
     );

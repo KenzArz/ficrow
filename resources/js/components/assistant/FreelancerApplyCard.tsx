@@ -65,7 +65,7 @@ export function FreelancerApplyCard({
                         {formatCurrency(job.budget)}
                     </span>
                     . Tentukan harga yang Anda ajukan; diskusi detail bisa
-                    dilakukan lewat chat di bawah.
+                    dilakukan lewat chat di samping.
                 </p>
             </div>
 

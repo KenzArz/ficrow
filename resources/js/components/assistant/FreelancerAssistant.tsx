@@ -372,6 +372,7 @@ export default function FreelancerAssistant() {
                 }
                 isSidebarCollapsed={isSidebarCollapsed}
                 isPanelCollapsed={isPanelCollapsed || !showPanel}
+                panelMode="overlay"
             >
                 {isLoading ? (
                     <div

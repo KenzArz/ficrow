@@ -77,7 +77,7 @@ export function FreelancerJobChat({
     }
 
     return (
-        <section className="flex flex-col gap-3 rounded-card border border-border-default bg-surface-elevated p-5">
+        <section className="flex min-h-[420px] flex-1 flex-col gap-3 rounded-card border border-border-default bg-surface-elevated p-5">
             <div className="flex flex-col gap-1">
                 <h3 className="font-heading text-body font-semibold text-text-primary">
                     Hubungi Klien
@@ -89,7 +89,7 @@ export function FreelancerJobChat({
 
             <div
                 ref={listRef}
-                className="flex max-h-64 min-h-32 flex-col gap-3 overflow-y-auto rounded-sm bg-surface-page bg-cover bg-center p-3"
+                className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-sm bg-surface-page bg-cover bg-center p-3"
                 style={{
                     backgroundImage: "url('/images/background-chat.webp')",
                 }}

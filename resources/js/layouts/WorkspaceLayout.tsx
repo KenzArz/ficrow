@@ -7,6 +7,7 @@ type WorkspaceLayoutProps = {
     panel?: ReactNode;
     isSidebarCollapsed?: boolean;
     isPanelCollapsed?: boolean;
+    panelMode?: 'docked' | 'overlay';
 };
 
 export default function WorkspaceLayout({
@@ -15,6 +16,7 @@ export default function WorkspaceLayout({
     panel = null,
     isSidebarCollapsed = false,
     isPanelCollapsed = false,
+    panelMode = 'docked',
 }: WorkspaceLayoutProps) {
     const user = useRequireAuth();
 
@@ -23,7 +25,7 @@ export default function WorkspaceLayout({
     }
 
     return (
-        <div className="flex h-screen w-full overflow-hidden bg-surface-page text-text-primary">
+        <div className="relative flex h-screen w-full overflow-hidden bg-surface-page text-text-primary">
             {!isSidebarCollapsed && (
                 <aside className="h-full w-workspace-sidebar shrink-0 overflow-hidden border-r border-border-default bg-surface-elevated">
                     {sidebar}
@@ -34,11 +36,24 @@ export default function WorkspaceLayout({
                 {children}
             </main>
 
-            {!isPanelCollapsed && (
-                <aside className="h-full w-workspace-panel shrink-0 overflow-hidden border-l border-border-default bg-surface-raised">
-                    {panel}
-                </aside>
-            )}
+            {!isPanelCollapsed &&
+                panel &&
+                (panelMode === 'overlay' ? (
+                    <aside
+                        className="absolute inset-y-0 right-0 z-20 flex flex-col overflow-hidden border-l border-border-default bg-surface-raised shadow-2xl"
+                        style={{
+                            left: isSidebarCollapsed
+                                ? 0
+                                : 'var(--layout-workspace-sidebar-width)',
+                        }}
+                    >
+                        {panel}
+                    </aside>
+                ) : (
+                    <aside className="h-full w-workspace-panel shrink-0 overflow-hidden border-l border-border-default bg-surface-raised">
+                        {panel}
+                    </aside>
+                ))}
         </div>
     );
 }
