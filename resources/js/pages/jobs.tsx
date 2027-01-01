@@ -1,41 +1,82 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import { JobCard } from '@/components/jobs/JobCard';
-import { ApplicationStatusBadge } from '@/components/jobs/JobStatusBadge';
+import { WorkerApplicationCard } from '@/components/jobs/WorkerApplicationCard';
+import { WorkerJobsSidebar } from '@/components/jobs/WorkerJobsSidebar';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useAuth } from '@/context/AuthContext';
 import MainLayout from '@/layouts/MainLayout';
-import { formatCurrency, formatRelativeTime } from '@/lib/format';
-import { job as jobRoute, room as roomRoute } from '@/routes';
+import { cn } from '@/lib/utils';
 import {
     cancelApplication,
     getApplications,
+    getFreelancers,
     getJobPosts,
+    getUsers,
 } from '@/services/dataService';
-import type { AppUser, JobApplication, JobPost } from '@/types/models';
+import type {
+    AppUser,
+    ApplicationStatus,
+    Freelancer,
+    JobApplication,
+    JobPost,
+} from '@/types/models';
 
-async function loadLowonganPageData(
-    user: AppUser,
-): Promise<{ jobs: JobPost[]; applications: JobApplication[] }> {
-    const jobsRequest =
-        user.role === 'Klien'
-            ? getJobPosts({ clientId: user.id })
-            : getJobPosts();
-    const applicationsRequest =
-        user.role === 'Klien'
-            ? getApplications({ actorId: user.id, role: 'Klien' })
-            : getApplications({ actorId: user.id, role: 'Freelancer' });
-    const [jobItems, applicationsResult] = await Promise.all([
-        jobsRequest,
-        applicationsRequest,
-    ]);
+type StatusFilter = 'Semua' | ApplicationStatus;
+
+type LowonganPageData = {
+    jobs: JobPost[];
+    applications: JobApplication[];
+    users: AppUser[];
+    freelancers: Freelancer[];
+};
+
+const statusTabs: Array<{ value: StatusFilter; label: string }> = [
+    { value: 'Semua', label: 'Semua' },
+    { value: 'Terkirim', label: 'Terkirim' },
+    { value: 'Diterima', label: 'Diterima' },
+    { value: 'Ditolak', label: 'Ditolak' },
+    { value: 'Dibatalkan', label: 'Dibatalkan' },
+];
+
+async function loadLowonganPageData(user: AppUser): Promise<LowonganPageData> {
+    if (user.role === 'Klien') {
+        const [jobItems, applicationsResult] = await Promise.all([
+            getJobPosts({ clientId: user.id }),
+            getApplications({ actorId: user.id, role: 'Klien' }),
+        ]);
+
+        if (!applicationsResult.success) {
+            throw new Error(applicationsResult.error.message);
+        }
+
+        return {
+            jobs: jobItems,
+            applications: applicationsResult.data,
+            users: [],
+            freelancers: [],
+        };
+    }
+
+    const [jobItems, applicationsResult, userItems, freelancerItems] =
+        await Promise.all([
+            getJobPosts(),
+            getApplications({ actorId: user.id, role: 'Freelancer' }),
+            getUsers(),
+            getFreelancers(),
+        ]);
 
     if (!applicationsResult.success) {
         throw new Error(applicationsResult.error.message);
     }
 
-    return { jobs: jobItems, applications: applicationsResult.data };
+    return {
+        jobs: jobItems,
+        applications: applicationsResult.data,
+        users: userItems,
+        freelancers: freelancerItems,
+    };
 }
 
 function EmptyState({
@@ -57,13 +98,36 @@ function EmptyState({
     );
 }
 
+function ErrorState({
+    message,
+    onRetry,
+}: {
+    message: string;
+    onRetry: () => void;
+}) {
+    return (
+        <div
+            role="alert"
+            className="flex flex-col items-start gap-3 rounded-card bg-surface-elevated p-6"
+        >
+            <p className="text-small text-semantic-error-shade">{message}</p>
+            <Button variant="outlineNeutral" size="sm" onClick={onRetry}>
+                Coba lagi
+            </Button>
+        </div>
+    );
+}
+
 export default function Jobs() {
     const { user } = useAuth();
     const [jobs, setJobs] = useState<JobPost[]>([]);
     const [applications, setApplications] = useState<JobApplication[]>([]);
+    const [users, setUsers] = useState<AppUser[]>([]);
+    const [freelancers, setFreelancers] = useState<Freelancer[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [actionError, setActionError] = useState<string | null>(null);
+    const [statusFilter, setStatusFilter] = useState<StatusFilter>('Semua');
     const [pendingCancel, setPendingCancel] = useState<JobApplication | null>(
         null,
     );
@@ -87,6 +151,8 @@ export default function Jobs() {
 
                 setJobs(data.jobs);
                 setApplications(data.applications);
+                setUsers(data.users);
+                setFreelancers(data.freelancers);
             })
             .catch((loadError: unknown) => {
                 if (!active) {
@@ -120,6 +186,31 @@ export default function Jobs() {
 
     const isClient = user.role === 'Klien';
     const jobsById = new Map(jobs.map((job) => [job.id, job] as const));
+    const usersById = new Map(users.map((item) => [item.id, item] as const));
+    const freelancer = freelancers.find((item) => item.id === user.id);
+    const applicationsByJobId = new Map(
+        applications.map((application) => [application.jobId, application]),
+    );
+    const openJobs = jobs
+        .filter((job) => job.status === 'Terbuka')
+        .sort(
+            (first, second) =>
+                Date.parse(first.closesAt) - Date.parse(second.closesAt),
+        );
+    const filteredApplications =
+        statusFilter === 'Semua'
+            ? applications
+            : applications.filter(
+                  (application) => application.status === statusFilter,
+              );
+
+    function getStatusCount(status: StatusFilter): number {
+        return status === 'Semua'
+            ? applications.length
+            : applications.filter(
+                  (application) => application.status === status,
+              ).length;
+    }
 
     async function handleCancel(): Promise<void> {
         if (!user || !pendingCancel || processing) {
@@ -145,156 +236,194 @@ export default function Jobs() {
             <Head title="Lowongan" />
             <MainLayout>
                 <div className="pt-10 pb-16">
-                    <h1 className="mb-6 font-heading text-h4 font-semibold text-text-primary">
-                        {isClient
-                            ? `Lowongan anda (${jobs.length})`
-                            : `Lamaran anda (${applications.length})`}
-                    </h1>
+                    {isClient ? (
+                        <>
+                            <h1 className="mb-6 font-heading text-h4 font-semibold text-text-primary">
+                                Lowongan anda ({jobs.length})
+                            </h1>
 
-                    {actionError && (
-                        <p
-                            role="alert"
-                            className="mb-4 rounded-card border border-semantic-error-base/40 bg-semantic-error-tint px-4 py-3 text-small text-semantic-error-shade"
-                        >
-                            {actionError}
-                        </p>
-                    )}
-
-                    {isLoading ? (
-                        <p
-                            role="status"
-                            className="text-small text-text-secondary"
-                        >
-                            Memuat data...
-                        </p>
-                    ) : error ? (
-                        <div
-                            role="alert"
-                            className="flex flex-col items-start gap-3 rounded-card bg-surface-elevated p-6"
-                        >
-                            <p className="text-small text-semantic-error-shade">
-                                {error}
-                            </p>
-                            <Button
-                                variant="outlineNeutral"
-                                size="sm"
-                                onClick={() =>
-                                    setReloadKey((value) => value + 1)
-                                }
-                            >
-                                Coba lagi
-                            </Button>
-                        </div>
-                    ) : isClient ? (
-                        jobs.length === 0 ? (
-                            <EmptyState
-                                title="Belum ada lowongan"
-                                description="Buka lowongan dari brief yang sudah lengkap melalui Asisten."
-                            />
-                        ) : (
-                            <div className="grid grid-cols-1 gap-x-project-grid-gap gap-y-project-row-gap md:grid-cols-2 xl:grid-cols-3">
-                                {jobs.map((job) => (
-                                    <JobCard
-                                        key={job.id}
-                                        job={job}
-                                        meta={`${applications.filter((application) => application.jobId === job.id).length} pelamar`}
-                                    />
-                                ))}
-                            </div>
-                        )
-                    ) : applications.length === 0 ? (
-                        <EmptyState
-                            title="Belum ada lamaran"
-                            description="Cari lowongan yang sedang buka melalui Asisten, lalu lamar dari halaman detail lowongan."
-                        />
+                            {isLoading ? (
+                                <p
+                                    role="status"
+                                    className="text-small text-text-secondary"
+                                >
+                                    Memuat data...
+                                </p>
+                            ) : error ? (
+                                <ErrorState
+                                    message={error}
+                                    onRetry={() =>
+                                        setReloadKey((value) => value + 1)
+                                    }
+                                />
+                            ) : jobs.length === 0 ? (
+                                <EmptyState
+                                    title="Belum ada lowongan"
+                                    description="Buka lowongan dari brief yang sudah lengkap melalui Asisten."
+                                />
+                            ) : (
+                                <div className="grid grid-cols-1 gap-x-project-grid-gap gap-y-project-row-gap md:grid-cols-2 xl:grid-cols-3">
+                                    {jobs.map((job) => (
+                                        <JobCard
+                                            key={job.id}
+                                            job={job}
+                                            meta={`${applications.filter((application) => application.jobId === job.id).length} pelamar`}
+                                        />
+                                    ))}
+                                </div>
+                            )}
+                        </>
                     ) : (
-                        <div className="flex flex-col gap-4">
-                            {applications.map((application) => {
-                                const job = jobsById.get(application.jobId);
+                        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+                            <div className="flex min-w-0 flex-col gap-6">
+                                <div className="flex flex-col gap-1">
+                                    <div className="flex flex-wrap items-center gap-3">
+                                        <h1 className="font-heading text-h4 font-semibold text-text-primary">
+                                            Lamaran Anda
+                                        </h1>
+                                        <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-pill bg-surface-elevated px-2 text-caption font-medium text-text-secondary">
+                                            {applications.length}
+                                        </span>
+                                    </div>
+                                    <p className="text-small text-text-secondary">
+                                        Pantau status lamaran dan lanjutkan
+                                        komunikasi dengan klien.
+                                    </p>
+                                </div>
 
-                                if (!job) {
-                                    return null;
-                                }
-
-                                return (
-                                    <article
-                                        key={application.id}
-                                        className="flex flex-col gap-4 rounded-card bg-surface-elevated p-5 md:flex-row md:items-center md:justify-between"
+                                {actionError && (
+                                    <p
+                                        role="alert"
+                                        className="rounded-card border border-semantic-error-base/40 bg-semantic-error-tint px-4 py-3 text-small text-semantic-error-shade"
                                     >
-                                        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                                            <span className="text-small text-text-secondary">
-                                                {job.category}
-                                            </span>
-                                            <Link
-                                                href={jobRoute.url(job.id)}
-                                                className="truncate text-body font-medium text-text-primary hover:underline focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
-                                            >
-                                                {job.title}
-                                            </Link>
-                                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-text-secondary">
-                                                <span>
-                                                    Harga diajukan{' '}
-                                                    <span className="font-medium text-text-primary">
-                                                        {formatCurrency(
-                                                            application.proposedAmount,
+                                        {actionError}
+                                    </p>
+                                )}
+
+                                {isLoading ? (
+                                    <p
+                                        role="status"
+                                        className="text-small text-text-secondary"
+                                    >
+                                        Memuat data...
+                                    </p>
+                                ) : error ? (
+                                    <ErrorState
+                                        message={error}
+                                        onRetry={() =>
+                                            setReloadKey((value) => value + 1)
+                                        }
+                                    />
+                                ) : (
+                                    <>
+                                        <div
+                                            role="tablist"
+                                            aria-label="Filter status lamaran"
+                                            className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border-default"
+                                        >
+                                            {statusTabs.map((tab) => {
+                                                const active =
+                                                    statusFilter === tab.value;
+
+                                                return (
+                                                    <button
+                                                        key={tab.value}
+                                                        type="button"
+                                                        role="tab"
+                                                        aria-selected={active}
+                                                        onClick={() =>
+                                                            setStatusFilter(
+                                                                tab.value,
+                                                            )
+                                                        }
+                                                        className={cn(
+                                                            'inline-flex h-10 items-center gap-1.5 border-b-2 text-small font-medium transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:outline-none focus-visible:ring-inset',
+                                                            active
+                                                                ? 'border-base-turquoise text-text-primary'
+                                                                : 'border-transparent text-text-secondary hover:text-text-primary',
                                                         )}
-                                                    </span>
-                                                </span>
-                                                <span>
-                                                    Dikirim{' '}
-                                                    {formatRelativeTime(
-                                                        application.createdAt,
-                                                    )}
-                                                </span>
-                                            </div>
+                                                    >
+                                                        {tab.label}
+                                                        <span className="text-caption font-normal text-text-muted">
+                                                            (
+                                                            {getStatusCount(
+                                                                tab.value,
+                                                            )}
+                                                            )
+                                                        </span>
+                                                    </button>
+                                                );
+                                            })}
                                         </div>
 
-                                        <div className="flex shrink-0 items-center gap-2">
-                                            <ApplicationStatusBadge
-                                                status={application.status}
-                                                size="sm"
+                                        {filteredApplications.length === 0 ? (
+                                            <EmptyState
+                                                title="Belum ada lamaran"
+                                                description={
+                                                    statusFilter === 'Semua'
+                                                        ? 'Cari lowongan yang sedang buka melalui Asisten, lalu lamar dari halaman detail lowongan.'
+                                                        : `Belum ada lamaran dengan status ${statusFilter}.`
+                                                }
                                             />
-                                            {application.status ===
-                                                'Terkirim' && (
-                                                <Button
-                                                    variant="outlineNeutral"
-                                                    size="sm"
-                                                    disabled={processing}
-                                                    onClick={() => {
-                                                        setActionError(null);
-                                                        setPendingCancel(
-                                                            application,
+                                        ) : (
+                                            <div className="flex flex-col gap-4">
+                                                {filteredApplications.map(
+                                                    (application) => {
+                                                        const job =
+                                                            jobsById.get(
+                                                                application.jobId,
+                                                            );
+
+                                                        if (!job) {
+                                                            return null;
+                                                        }
+
+                                                        return (
+                                                            <WorkerApplicationCard
+                                                                key={
+                                                                    application.id
+                                                                }
+                                                                application={
+                                                                    application
+                                                                }
+                                                                job={job}
+                                                                client={usersById.get(
+                                                                    job.clientId,
+                                                                )}
+                                                                disabled={
+                                                                    processing
+                                                                }
+                                                                onCancel={() => {
+                                                                    setActionError(
+                                                                        null,
+                                                                    );
+                                                                    setPendingCancel(
+                                                                        application,
+                                                                    );
+                                                                }}
+                                                            />
                                                         );
-                                                    }}
-                                                >
-                                                    Batalkan
-                                                </Button>
-                                            )}
-                                            {application.status ===
-                                                'Diterima' &&
-                                                application.roomId && (
-                                                    <Button
-                                                        variant="secondary"
-                                                        size="sm"
-                                                        onClick={() => {
-                                                            if (
-                                                                application.roomId
-                                                            ) {
-                                                                router.visit(
-                                                                    roomRoute.url(
-                                                                        application.roomId,
-                                                                    ),
-                                                                );
-                                                            }
-                                                        }}
-                                                    >
-                                                        Buka Room
-                                                    </Button>
+                                                    },
                                                 )}
-                                        </div>
-                                    </article>
-                                );
-                            })}
+                                            </div>
+                                        )}
+                                    </>
+                                )}
+                            </div>
+
+                            {!isLoading && !error && (
+                                <aside aria-label="Informasi lowongan">
+                                    <WorkerJobsSidebar
+                                        user={user}
+                                        freelancer={freelancer}
+                                        openJobs={openJobs}
+                                        usersById={usersById}
+                                        applicationsByJobId={
+                                            applicationsByJobId
+                                        }
+                                    />
+                                </aside>
+                            )}
                         </div>
                     )}
                 </div>

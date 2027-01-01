@@ -1,14 +1,16 @@
 import { CalendarDays, CircleDollarSign, Clock } from 'lucide-react';
 import { SkillPills } from '@/components/assistant/SkillPills';
 import { JobStatusBadge } from '@/components/jobs/JobStatusBadge';
+import { Avatar } from '@/components/ui/Avatar';
 import { formatCurrency, formatDate, formatDurationDays } from '@/lib/format';
-import type { JobPost } from '@/types/models';
+import type { AppUser, JobPost } from '@/types/models';
 
 type JobSummaryCardProps = {
     job: JobPost;
+    client?: AppUser;
 };
 
-export function JobSummaryCard({ job }: JobSummaryCardProps) {
+export function JobSummaryCard({ job, client }: JobSummaryCardProps) {
     return (
         <article className="flex flex-col gap-4 rounded-card bg-surface-elevated p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -19,6 +21,22 @@ export function JobSummaryCard({ job }: JobSummaryCardProps) {
                     <h1 className="font-heading text-h4 font-semibold text-text-primary">
                         {job.title}
                     </h1>
+                    {client && (
+                        <div className="mt-1 flex items-center gap-2 text-small text-text-secondary">
+                            <Avatar
+                                src={client.avatarUrl}
+                                alt=""
+                                name={client.fullName}
+                                size="xs"
+                            />
+                            <span>
+                                Diposting oleh{' '}
+                                <span className="font-medium text-text-primary">
+                                    {client.fullName}
+                                </span>
+                            </span>
+                        </div>
+                    )}
                 </div>
                 <JobStatusBadge status={job.status} />
             </div>

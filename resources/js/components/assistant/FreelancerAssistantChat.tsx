@@ -2,6 +2,7 @@ import {
     ArrowUp,
     MessageCircleDashed,
     PanelLeftOpen,
+    PanelRightOpen,
     Plus,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -9,16 +10,18 @@ import type { FormEvent, KeyboardEvent } from 'react';
 import { ChatMessage } from '@/components/assistant/ChatMessage';
 import { IconButton } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
-import type { AppUser, FreelancerChat, JobPost, Message } from '@/types/models';
+import type { AppUser, FreelancerChat, Message } from '@/types/models';
 
 type FreelancerAssistantChatProps = {
     chat: FreelancerChat | null;
     messages: Message[];
     currentUser: AppUser;
-    jobsById: Map<string, JobPost>;
     isSidebarCollapsed: boolean;
+    hasPanel?: boolean;
+    isPanelCollapsed?: boolean;
     error?: string | null;
     onExpandSidebar: () => void;
+    onExpandPanel?: () => void;
     onSend: (content: string) => Promise<void>;
 };
 
@@ -26,10 +29,12 @@ export function FreelancerAssistantChat({
     chat,
     messages,
     currentUser,
-    jobsById,
     isSidebarCollapsed,
+    hasPanel = false,
+    isPanelCollapsed = false,
     error = null,
     onExpandSidebar,
+    onExpandPanel,
     onSend,
 }: FreelancerAssistantChatProps) {
     const [text, setText] = useState('');
@@ -86,23 +91,39 @@ export function FreelancerAssistantChat({
 
     return (
         <div className="flex h-full min-h-0 flex-col">
-            <header className="flex h-workspace-header shrink-0 items-center gap-3 border-b border-border-default px-5">
-                {isSidebarCollapsed && (
+            <header className="flex h-workspace-header shrink-0 items-center justify-between gap-4 border-b border-border-default px-5">
+                <div className="flex min-w-0 items-center gap-3">
+                    {isSidebarCollapsed && (
+                        <IconButton
+                            aria-label="Buka sidebar"
+                            size="sm"
+                            onClick={onExpandSidebar}
+                        >
+                            <PanelLeftOpen
+                                aria-hidden="true"
+                                className="size-5"
+                                strokeWidth={1.75}
+                            />
+                        </IconButton>
+                    )}
+                    <h1 className="truncate text-h5 font-medium text-text-primary">
+                        {chat?.title ?? 'Asisten Lowongan'}
+                    </h1>
+                </div>
+
+                {hasPanel && isPanelCollapsed && onExpandPanel && (
                     <IconButton
-                        aria-label="Buka sidebar"
+                        aria-label="Buka panel"
                         size="sm"
-                        onClick={onExpandSidebar}
+                        onClick={onExpandPanel}
                     >
-                        <PanelLeftOpen
+                        <PanelRightOpen
                             aria-hidden="true"
                             className="size-5"
                             strokeWidth={1.75}
                         />
                     </IconButton>
                 )}
-                <h1 className="truncate text-h5 font-medium text-text-primary">
-                    {chat?.title ?? 'Asisten Lowongan'}
-                </h1>
             </header>
 
             {chat === null ? (
@@ -144,7 +165,6 @@ export function FreelancerAssistantChat({
                                         message.senderType === 'user' &&
                                         message.senderId === currentUser.id
                                     }
-                                    jobsById={jobsById}
                                 />
                             ))
                         )}

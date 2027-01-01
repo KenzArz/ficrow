@@ -15,6 +15,18 @@ const applicationStatusTones: Record<ApplicationStatus, StatusTone> = {
     Dibatalkan: 'neutral',
 };
 
+export function getApplicationCardClassName(status: ApplicationStatus): string {
+    if (status === 'Diterima') {
+        return 'border-semantic-success-base/50 bg-semantic-success-tint/30';
+    }
+
+    if (status === 'Ditolak' || status === 'Dibatalkan') {
+        return 'border-border-default bg-surface-page';
+    }
+
+    return 'border-border-default bg-surface-elevated';
+}
+
 type BadgeProps = {
     size?: 'sm' | 'md';
     className?: string;

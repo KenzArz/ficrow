@@ -5,12 +5,16 @@ import { ApplicantComparisonDialog } from '@/components/jobs/ApplicantComparison
 import { ApplyJobDialog } from '@/components/jobs/ApplyJobDialog';
 import { JobApplicantList } from '@/components/jobs/JobApplicantList';
 import { JobSummaryCard } from '@/components/jobs/JobSummaryCard';
-import { ApplicationStatusBadge } from '@/components/jobs/JobStatusBadge';
+import {
+    ApplicationStatusBadge,
+    getApplicationCardClassName,
+} from '@/components/jobs/JobStatusBadge';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useAuth } from '@/context/AuthContext';
 import MainLayout from '@/layouts/MainLayout';
 import { formatCurrency, formatDateTime } from '@/lib/format';
+import { cn } from '@/lib/utils';
 import { jobs as jobsRoute, room as roomRoute } from '@/routes';
 import {
     acceptApplication,
@@ -99,11 +103,13 @@ async function loadJobPageData(
         };
     }
 
+    const users = await getUsers();
+
     return {
         status: 'ok',
         job: jobResult.data,
         applications: applicationsResult.data,
-        users: [],
+        users,
         freelancers: [],
     };
 }
@@ -391,7 +397,14 @@ export default function JobPage() {
                     {backLink}
 
                     <div className="flex flex-col gap-6">
-                        <JobSummaryCard job={job} />
+                        <JobSummaryCard
+                            job={job}
+                            client={
+                                isClient
+                                    ? undefined
+                                    : usersById.get(job.clientId)
+                            }
+                        />
 
                         {actionError && (
                             <p
@@ -448,7 +461,16 @@ export default function JobPage() {
                                 </section>
                             </>
                         ) : (
-                            <section className="rounded-card bg-surface-elevated p-6">
+                            <section
+                                className={cn(
+                                    'rounded-card border p-6',
+                                    ownApplication
+                                        ? getApplicationCardClassName(
+                                              ownApplication.status,
+                                          )
+                                        : 'border-border-default bg-surface-elevated',
+                                )}
+                            >
                                 {ownApplication ? (
                                     <div className="flex flex-col gap-3">
                                         <div className="flex flex-wrap items-center justify-between gap-3">

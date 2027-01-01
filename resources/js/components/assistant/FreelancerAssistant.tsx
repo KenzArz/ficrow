@@ -2,6 +2,7 @@ import { Head, router, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import { FreelancerAssistantChat } from '@/components/assistant/FreelancerAssistantChat';
 import { FreelancerAssistantSidebar } from '@/components/assistant/FreelancerAssistantSidebar';
+import { FreelancerJobPanel } from '@/components/assistant/FreelancerJobPanel';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/AuthContext';
 import WorkspaceLayout from '@/layouts/WorkspaceLayout';
@@ -9,13 +10,21 @@ import { assistant } from '@/routes';
 import { searchOpenJobs } from '@/services/aiService';
 import {
     createFreelancerChat,
+    getApplications,
     getFreelancerChatById,
     getFreelancerChats,
     getJobPosts,
     getMessages,
+    getUsers,
     sendMessage,
 } from '@/services/dataService';
-import type { FreelancerChat, JobPost, Message } from '@/types/models';
+import type {
+    AppUser,
+    FreelancerChat,
+    JobApplication,
+    JobPost,
+    Message,
+} from '@/types/models';
 
 export default function FreelancerAssistant() {
     const { url } = usePage();
@@ -28,12 +37,15 @@ export default function FreelancerAssistant() {
     const [chat, setChat] = useState<FreelancerChat | null>(null);
     const [messages, setMessages] = useState<Message[]>([]);
     const [jobs, setJobs] = useState<JobPost[]>([]);
+    const [users, setUsers] = useState<AppUser[]>([]);
+    const [applications, setApplications] = useState<JobApplication[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [chatError, setChatError] = useState<string | null>(null);
     const [actionError, setActionError] = useState<string | null>(null);
     const [isCreatingChat, setIsCreatingChat] = useState(false);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+    const [isPanelCollapsed, setIsPanelCollapsed] = useState(false);
     const [reloadKey, setReloadKey] = useState(0);
 
     useEffect(() => {
@@ -50,20 +62,33 @@ export default function FreelancerAssistant() {
         setActionError(null);
         setChat(null);
         setMessages([]);
+        setIsPanelCollapsed(false);
 
         async function load(): Promise<void> {
             try {
-                const [chatItems, jobItems] = await Promise.all([
-                    getFreelancerChats(actor.id),
-                    getJobPosts(),
-                ]);
+                const [chatItems, jobItems, userItems, applicationsResult] =
+                    await Promise.all([
+                        getFreelancerChats(actor.id),
+                        getJobPosts(),
+                        getUsers(),
+                        getApplications({
+                            actorId: actor.id,
+                            role: 'Freelancer',
+                        }),
+                    ]);
 
                 if (!active) {
                     return;
                 }
 
+                if (!applicationsResult.success) {
+                    throw new Error(applicationsResult.error.message);
+                }
+
                 setChats(chatItems);
                 setJobs(jobItems);
+                setUsers(userItems);
+                setApplications(applicationsResult.data);
 
                 if (chatId) {
                     const chatItem = await getFreelancerChatById(
@@ -123,6 +148,17 @@ export default function FreelancerAssistant() {
     }
 
     const jobsById = new Map(jobs.map((job) => [job.id, job] as const));
+    const usersById = new Map(users.map((item) => [item.id, item] as const));
+    const applicationsByJobId = new Map(
+        applications.map((application) => [application.jobId, application]),
+    );
+    const latestAiMessage = [...messages]
+        .reverse()
+        .find((message) => message.senderType === 'ai');
+    const recommendedJobs = (latestAiMessage?.jobIds ?? [])
+        .map((jobId) => jobsById.get(jobId))
+        .filter((job): job is JobPost => Boolean(job));
+    const showPanel = chat !== null && messages.length > 0;
 
     async function handleNewChat(): Promise<void> {
         if (!user || isCreatingChat) {
@@ -190,10 +226,11 @@ export default function FreelancerAssistant() {
                         : undefined;
                 aiContent =
                     matchedJobs.length > 0
-                        ? `Saya menemukan ${matchedJobs.length} lowongan yang sedang terbuka.`
+                        ? `Saya menemukan ${matchedJobs.length} lowongan yang sedang terbuka. Daftarnya tersedia di panel kanan.`
                         : 'Belum ada lowongan terbuka yang cocok dengan pencarian Anda.';
 
                 if (matchedJobs.length > 0) {
+                    setIsPanelCollapsed(false);
                     setJobs((current) => {
                         const next = new Map(
                             current.map((job) => [job.id, job] as const),
@@ -247,8 +284,18 @@ export default function FreelancerAssistant() {
                         onNewChat={() => void handleNewChat()}
                     />
                 }
+                panel={
+                    showPanel ? (
+                        <FreelancerJobPanel
+                            jobs={recommendedJobs}
+                            usersById={usersById}
+                            applicationsByJobId={applicationsByJobId}
+                            onCollapse={() => setIsPanelCollapsed(true)}
+                        />
+                    ) : undefined
+                }
                 isSidebarCollapsed={isSidebarCollapsed}
-                isPanelCollapsed
+                isPanelCollapsed={isPanelCollapsed || !showPanel}
             >
                 {isLoading ? (
                     <div
@@ -297,10 +344,12 @@ export default function FreelancerAssistant() {
                         chat={chat}
                         messages={messages}
                         currentUser={user}
-                        jobsById={jobsById}
                         isSidebarCollapsed={isSidebarCollapsed}
+                        hasPanel={showPanel}
+                        isPanelCollapsed={isPanelCollapsed}
                         error={actionError}
                         onExpandSidebar={() => setIsSidebarCollapsed(false)}
+                        onExpandPanel={() => setIsPanelCollapsed(false)}
                         onSend={handleSend}
                     />
                 )}
