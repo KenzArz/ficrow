@@ -269,7 +269,7 @@ export function JobChatSidebar({
                     className="min-h-0 flex-1 overflow-y-auto bg-surface-page bg-cover bg-center px-3 py-4"
                     style={{
                         backgroundImage:
-                            "linear-gradient(rgba(21, 28, 34, 0.5), rgba(21, 28, 34, 0.5)), url('/images/background-chat.webp')",
+                            "linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/images/background-chat.webp')",
                     }}
                 >
                     <div className="flex flex-col gap-3">
