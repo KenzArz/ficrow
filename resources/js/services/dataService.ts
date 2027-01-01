@@ -2,7 +2,10 @@ import briefsJson from '@/data/briefs.json';
 import candidatesJson from '@/data/candidates.json';
 import contractsJson from '@/data/contracts.json';
 import deliverablesJson from '@/data/deliverables.json';
+import freelancerChatsJson from '@/data/freelancerChats.json';
 import freelancersJson from '@/data/freelancers.json';
+import jobApplicationsJson from '@/data/jobApplications.json';
+import jobPostsJson from '@/data/jobPosts.json';
 import messagesJson from '@/data/messages.json';
 import offersJson from '@/data/offers.json';
 import paymentsJson from '@/data/payments.json';
@@ -10,7 +13,19 @@ import projectsJson from '@/data/projects.json';
 import roomsJson from '@/data/rooms.json';
 import tasksJson from '@/data/tasks.json';
 import usersJson from '@/data/users.json';
+import { getBriefProgress } from '@/lib/brief';
+import {
+    addDaysToDateString,
+    getEffectiveApplicationStatus,
+    getEffectiveJobStatus,
+    getJakartaDateString,
+    getJobSnapshot,
+    parseClosesAtInput,
+    validateApplicationInput,
+    validateJobPostInput,
+} from '@/lib/job';
 import { getKanbanProgress, nextTaskCode } from '@/lib/kanban';
+import { projectCoverImage } from '@/lib/media';
 import type {
     AppUser,
     Brief,
@@ -19,6 +34,9 @@ import type {
     Contract,
     Deliverable,
     Freelancer,
+    FreelancerChat,
+    JobApplication,
+    JobPost,
     KanbanTask,
     Message,
     MessageSenderType,
@@ -31,7 +49,9 @@ import type {
     TaskLink,
     TaskPriority,
     TaskStatus,
+    UserRole,
 } from '@/types/models';
+import type { ServiceError, ServiceResult } from '@/types/service';
 
 export const DEFAULT_BRIEF_ID = '4c8e128f-57b3-450c-9356-f590aadfca77';
 
@@ -47,6 +67,9 @@ let contracts = contractsJson as unknown as Contract[];
 let tasks = tasksJson as unknown as KanbanTask[];
 let deliverables = deliverablesJson as unknown as Deliverable[];
 let payments = paymentsJson as unknown as ProjectPayment[];
+let jobPosts = jobPostsJson as unknown as JobPost[];
+let jobApplications = jobApplicationsJson as unknown as JobApplication[];
+let freelancerChats = freelancerChatsJson as unknown as FreelancerChat[];
 
 function copy<T>(value: T): T {
     return structuredClone(value);
@@ -199,6 +222,7 @@ export async function getRooms(filters?: { userId?: string }): Promise<Room[]> {
 export async function getMessages(filters: {
     roomId?: string;
     briefId?: string;
+    chatId?: string;
 }): Promise<Message[]> {
     return copy(
         messages
@@ -211,12 +235,57 @@ export async function getMessages(filters: {
                     return false;
                 }
 
+                if (filters.chatId && message.chatId !== filters.chatId) {
+                    return false;
+                }
+
                 return true;
             })
             .sort((first, second) =>
                 first.createdAt.localeCompare(second.createdAt),
             ),
     );
+}
+
+export async function getFreelancerChats(
+    freelancerId: string,
+): Promise<FreelancerChat[]> {
+    return copy(
+        freelancerChats
+            .filter((chat) => chat.freelancerId === freelancerId)
+            .sort((first, second) =>
+                second.updatedAt.localeCompare(first.updatedAt),
+            ),
+    );
+}
+
+export async function getFreelancerChatById(
+    chatId: string,
+    freelancerId: string,
+): Promise<FreelancerChat | null> {
+    return copy(
+        freelancerChats.find(
+            (chat) => chat.id === chatId && chat.freelancerId === freelancerId,
+        ) ?? null,
+    );
+}
+
+export async function createFreelancerChat(input: {
+    freelancerId: string;
+    title?: string;
+}): Promise<FreelancerChat> {
+    const createdAt = new Date().toISOString();
+    const chat: FreelancerChat = {
+        id: crypto.randomUUID(),
+        freelancerId: input.freelancerId,
+        title: input.title?.trim() || 'Chat Baru',
+        createdAt,
+        updatedAt: createdAt,
+    };
+
+    freelancerChats = [...freelancerChats, chat];
+
+    return copy(chat);
 }
 
 export async function getContracts(): Promise<Contract[]> {
@@ -392,22 +461,26 @@ export async function acceptOffer(
 export async function sendMessage(input: {
     roomId?: string | null;
     briefId?: string | null;
+    chatId?: string | null;
     senderType: MessageSenderType;
     senderId: string | null;
     content: string;
     imageUrl?: string | null;
     candidateId?: string | null;
+    jobIds?: string[];
 }): Promise<Message> {
     const createdAt = new Date().toISOString();
     const message: Message = {
         id: crypto.randomUUID(),
         roomId: input.roomId ?? null,
         briefId: input.briefId ?? null,
+        chatId: input.chatId ?? null,
         senderType: input.senderType,
         senderId: input.senderId,
         content: input.content,
         imageUrl: input.imageUrl ?? null,
         candidateId: input.candidateId ?? null,
+        ...(input.jobIds !== undefined ? { jobIds: input.jobIds } : {}),
         createdAt,
     };
 
@@ -419,6 +492,21 @@ export async function sendMessage(input: {
                 ? { ...room, lastMessageAt: createdAt }
                 : room,
         );
+    }
+
+    if (message.chatId) {
+        freelancerChats = freelancerChats.map((chat) => {
+            if (chat.id !== message.chatId) {
+                return chat;
+            }
+
+            const title =
+                chat.title === 'Chat Baru' && input.senderType === 'user'
+                    ? input.content.trim().slice(0, 60) || chat.title
+                    : chat.title;
+
+            return { ...chat, title, updatedAt: createdAt };
+        });
     }
 
     return copy(message);
@@ -608,6 +696,529 @@ export async function toggleTaskChecklistItem(
     );
 
     return updateTask(taskId, { checklist });
+}
+
+function serviceFailure<T>(
+    code: ServiceError['code'],
+    message: string,
+    details?: Record<string, string>,
+): ServiceResult<T> {
+    return {
+        success: false,
+        error: details ? { code, message, details } : { code, message },
+    };
+}
+
+export async function getJobPosts(
+    filters?: { clientId?: string },
+    now: Date = new Date(),
+): Promise<JobPost[]> {
+    return copy(
+        jobPosts
+            .filter(
+                (job) =>
+                    !filters?.clientId || job.clientId === filters.clientId,
+            )
+            .map((job) => ({
+                ...job,
+                status: getEffectiveJobStatus(job, now),
+            }))
+            .sort((first, second) =>
+                second.createdAt.localeCompare(first.createdAt),
+            ),
+    );
+}
+
+export async function getJobPostById(
+    jobId: string,
+    actor: { userId: string; role: UserRole },
+    now: Date = new Date(),
+): Promise<ServiceResult<JobPost>> {
+    const job = jobPosts.find((item) => item.id === jobId);
+
+    if (!job) {
+        return serviceFailure('NOT_FOUND', 'Lowongan tidak ditemukan.');
+    }
+
+    if (actor.role === 'Klien' && job.clientId !== actor.userId) {
+        return serviceFailure(
+            'FORBIDDEN',
+            'Klien tidak memiliki akses ke lowongan ini.',
+        );
+    }
+
+    return {
+        success: true,
+        data: copy({
+            ...job,
+            status: getEffectiveJobStatus(job, now),
+        }),
+    };
+}
+
+export async function createJobPost(
+    input: {
+        briefId: string;
+        clientId: string;
+        budget: number;
+        durationDays: number;
+        closesAt: string;
+    },
+    now: Date = new Date(),
+): Promise<ServiceResult<JobPost>> {
+    const brief = briefs.find((item) => item.id === input.briefId);
+
+    if (!brief) {
+        return serviceFailure('NOT_FOUND', 'Brief tidak ditemukan.');
+    }
+
+    if (brief.clientId !== input.clientId) {
+        return serviceFailure(
+            'FORBIDDEN',
+            'Klien tidak memiliki akses ke brief ini.',
+        );
+    }
+
+    if (getBriefProgress(brief) < 7) {
+        return serviceFailure('VALIDATION_FAILED', 'Brief belum lengkap.', {
+            brief: 'Lengkapi seluruh bagian brief sebelum membuka lowongan.',
+        });
+    }
+
+    const errors = validateJobPostInput(input, now);
+
+    if (Object.keys(errors).length > 0) {
+        return serviceFailure(
+            'VALIDATION_FAILED',
+            'Data lowongan tidak valid.',
+            errors,
+        );
+    }
+
+    const closesAt = parseClosesAtInput(input.closesAt);
+
+    if (!closesAt) {
+        return serviceFailure(
+            'VALIDATION_FAILED',
+            'Data lowongan tidak valid.',
+            { closesAt: 'Batas lamaran harus berupa tanggal yang valid.' },
+        );
+    }
+
+    const snapshot = getJobSnapshot(brief);
+    const job: JobPost = {
+        id: crypto.randomUUID(),
+        briefId: brief.id,
+        clientId: brief.clientId,
+        ...snapshot,
+        budget: input.budget,
+        durationDays: input.durationDays,
+        closesAt,
+        status: 'Terbuka',
+        createdAt: now.toISOString(),
+    };
+
+    jobPosts = [...jobPosts, job];
+
+    return { success: true, data: copy(job) };
+}
+
+export async function closeJobPost(
+    jobId: string,
+    clientId: string,
+    now: Date = new Date(),
+): Promise<ServiceResult<JobPost>> {
+    const job = jobPosts.find((item) => item.id === jobId);
+
+    if (!job) {
+        return serviceFailure('NOT_FOUND', 'Lowongan tidak ditemukan.');
+    }
+
+    if (job.clientId !== clientId) {
+        return serviceFailure(
+            'FORBIDDEN',
+            'Klien tidak memiliki akses ke lowongan ini.',
+        );
+    }
+
+    const effectiveStatus = getEffectiveJobStatus(job, now);
+
+    if (effectiveStatus !== 'Terbuka') {
+        const message =
+            effectiveStatus === 'Terisi'
+                ? 'Lowongan sudah terisi.'
+                : 'Lowongan sudah ditutup.';
+
+        return serviceFailure('CONFLICT', message);
+    }
+
+    const updated: JobPost = { ...job, status: 'Ditutup' };
+    jobPosts = jobPosts.map((item) => (item.id === jobId ? updated : item));
+
+    return { success: true, data: copy(updated) };
+}
+
+export async function getApplications(
+    input: {
+        actorId: string;
+        role: UserRole;
+        jobId?: string;
+    },
+    now: Date = new Date(),
+): Promise<ServiceResult<JobApplication[]>> {
+    if (input.jobId) {
+        const job = jobPosts.find((item) => item.id === input.jobId);
+
+        if (!job) {
+            return serviceFailure('NOT_FOUND', 'Lowongan tidak ditemukan.');
+        }
+
+        if (input.role === 'Klien' && job.clientId !== input.actorId) {
+            return serviceFailure(
+                'FORBIDDEN',
+                'Klien tidak memiliki akses ke lowongan ini.',
+            );
+        }
+    }
+
+    const ownedJobIds = new Set(
+        jobPosts
+            .filter((job) => job.clientId === input.actorId)
+            .map((job) => job.id),
+    );
+
+    const applications = jobApplications
+        .filter((application) => {
+            if (input.jobId && application.jobId !== input.jobId) {
+                return false;
+            }
+
+            if (input.role === 'Klien') {
+                return ownedJobIds.has(application.jobId);
+            }
+
+            return application.freelancerId === input.actorId;
+        })
+        .map((application) => ({
+            ...application,
+            status: getEffectiveApplicationStatus(application, now),
+        }))
+        .sort((first, second) =>
+            second.createdAt.localeCompare(first.createdAt),
+        );
+
+    return { success: true, data: copy(applications) };
+}
+
+export async function createApplication(
+    input: {
+        jobId: string;
+        freelancerId: string;
+        proposedAmount: number;
+        message: string;
+    },
+    now: Date = new Date(),
+): Promise<ServiceResult<JobApplication>> {
+    const job = jobPosts.find((item) => item.id === input.jobId);
+
+    if (!job) {
+        return serviceFailure('NOT_FOUND', 'Lowongan tidak ditemukan.');
+    }
+
+    const freelancer = users.find((item) => item.id === input.freelancerId);
+
+    if (!freelancer) {
+        return serviceFailure('NOT_FOUND', 'Pengguna tidak ditemukan.');
+    }
+
+    if (freelancer.role !== 'Freelancer') {
+        return serviceFailure(
+            'FORBIDDEN',
+            'Hanya freelancer yang dapat melamar lowongan.',
+        );
+    }
+
+    const effectiveStatus = getEffectiveJobStatus(job, now);
+
+    if (effectiveStatus !== 'Terbuka') {
+        const message =
+            effectiveStatus === 'Terisi'
+                ? 'Lowongan sudah terisi.'
+                : 'Lowongan sudah ditutup.';
+
+        return serviceFailure('CONFLICT', message);
+    }
+
+    const alreadyApplied = jobApplications.some(
+        (application) =>
+            application.jobId === input.jobId &&
+            application.freelancerId === input.freelancerId,
+    );
+
+    if (alreadyApplied) {
+        return serviceFailure(
+            'CONFLICT',
+            'Anda sudah pernah melamar lowongan ini.',
+        );
+    }
+
+    const errors = validateApplicationInput(input);
+
+    if (Object.keys(errors).length > 0) {
+        return serviceFailure(
+            'VALIDATION_FAILED',
+            'Data lamaran tidak valid.',
+            errors,
+        );
+    }
+
+    const application: JobApplication = {
+        id: crypto.randomUUID(),
+        jobId: job.id,
+        freelancerId: freelancer.id,
+        proposedAmount: input.proposedAmount,
+        message: input.message.trim(),
+        status: 'Terkirim',
+        roomId: null,
+        createdAt: now.toISOString(),
+    };
+
+    jobApplications = [...jobApplications, application];
+
+    return { success: true, data: copy(application) };
+}
+
+export async function cancelApplication(
+    applicationId: string,
+    freelancerId: string,
+    now: Date = new Date(),
+): Promise<ServiceResult<JobApplication>> {
+    const application = jobApplications.find(
+        (item) => item.id === applicationId,
+    );
+
+    if (!application) {
+        return serviceFailure('NOT_FOUND', 'Lamaran tidak ditemukan.');
+    }
+
+    if (application.freelancerId !== freelancerId) {
+        return serviceFailure(
+            'FORBIDDEN',
+            'Freelancer tidak memiliki akses ke lamaran ini.',
+        );
+    }
+
+    if (getEffectiveApplicationStatus(application, now) !== 'Terkirim') {
+        return serviceFailure('CONFLICT', 'Lamaran tidak dapat dibatalkan.');
+    }
+
+    const updated: JobApplication = {
+        ...application,
+        status: 'Dibatalkan',
+    };
+    jobApplications = jobApplications.map((item) =>
+        item.id === applicationId ? updated : item,
+    );
+
+    return { success: true, data: copy(updated) };
+}
+
+export async function rejectApplication(
+    applicationId: string,
+    clientId: string,
+    now: Date = new Date(),
+): Promise<ServiceResult<JobApplication>> {
+    const application = jobApplications.find(
+        (item) => item.id === applicationId,
+    );
+
+    if (!application) {
+        return serviceFailure('NOT_FOUND', 'Lamaran tidak ditemukan.');
+    }
+
+    const job = jobPosts.find((item) => item.id === application.jobId);
+
+    if (!job) {
+        return serviceFailure('NOT_FOUND', 'Lowongan tidak ditemukan.');
+    }
+
+    if (job.clientId !== clientId) {
+        return serviceFailure(
+            'FORBIDDEN',
+            'Klien tidak memiliki akses ke lamaran ini.',
+        );
+    }
+
+    const jobStatus = getEffectiveJobStatus(job, now);
+
+    if (jobStatus !== 'Terbuka') {
+        const message =
+            jobStatus === 'Terisi'
+                ? 'Lowongan sudah terisi.'
+                : 'Lowongan sudah ditutup.';
+
+        return serviceFailure('CONFLICT', message);
+    }
+
+    if (getEffectiveApplicationStatus(application, now) !== 'Terkirim') {
+        return serviceFailure('CONFLICT', 'Lamaran tidak dapat ditolak.');
+    }
+
+    const updated: JobApplication = {
+        ...application,
+        status: 'Ditolak',
+    };
+    jobApplications = jobApplications.map((item) =>
+        item.id === applicationId ? updated : item,
+    );
+
+    return { success: true, data: copy(updated) };
+}
+
+export async function acceptApplication(
+    applicationId: string,
+    clientId: string,
+    now: Date = new Date(),
+): Promise<
+    ServiceResult<{
+        application: JobApplication;
+        room: Room;
+        project: Project;
+    }>
+> {
+    const application = jobApplications.find(
+        (item) => item.id === applicationId,
+    );
+
+    if (!application) {
+        return serviceFailure('NOT_FOUND', 'Lamaran tidak ditemukan.');
+    }
+
+    const job = jobPosts.find((item) => item.id === application.jobId);
+
+    if (!job) {
+        return serviceFailure('NOT_FOUND', 'Lowongan tidak ditemukan.');
+    }
+
+    if (job.clientId !== clientId) {
+        return serviceFailure(
+            'FORBIDDEN',
+            'Klien tidak memiliki akses ke lamaran ini.',
+        );
+    }
+
+    const jobStatus = getEffectiveJobStatus(job, now);
+
+    if (jobStatus !== 'Terbuka') {
+        const message =
+            jobStatus === 'Terisi'
+                ? 'Lowongan sudah terisi.'
+                : 'Lowongan sudah ditutup.';
+
+        return serviceFailure('CONFLICT', message);
+    }
+
+    if (getEffectiveApplicationStatus(application, now) !== 'Terkirim') {
+        return serviceFailure('CONFLICT', 'Lamaran tidak dapat diterima.');
+    }
+
+    const nowIso = now.toISOString();
+    let project = projects.find(
+        (item) =>
+            item.briefId === job.briefId &&
+            item.clientId === job.clientId &&
+            item.freelancerId === application.freelancerId,
+    );
+
+    if (!project) {
+        project = {
+            id: crypto.randomUUID(),
+            briefId: job.briefId,
+            clientId: job.clientId,
+            freelancerId: application.freelancerId,
+            title: job.title,
+            category: job.category,
+            status: 'Berjalan',
+            deadline: addDaysToDateString(
+                getJakartaDateString(now),
+                job.durationDays,
+            ),
+            progress: null,
+            taskTotal: null,
+            coverImageUrl: projectCoverImage.url,
+            createdAt: nowIso,
+            updatedAt: nowIso,
+        };
+        projects = [...projects, project];
+    }
+
+    const existingRoom = rooms.find(
+        (item) =>
+            item.id === application.roomId ||
+            item.projectId === project.id ||
+            (item.clientId === job.clientId &&
+                item.freelancerId === application.freelancerId &&
+                item.projectTitle === job.title),
+    );
+
+    if (existingRoom && existingRoom.projectId === null) {
+        const linkedRoom: Room = { ...existingRoom, projectId: project.id };
+        rooms = rooms.map((item) =>
+            item.id === existingRoom.id ? linkedRoom : item,
+        );
+    }
+
+    let room =
+        existingRoom && existingRoom.projectId === null
+            ? { ...existingRoom, projectId: project.id }
+            : existingRoom;
+
+    if (!room) {
+        room = {
+            id: crypto.randomUUID(),
+            projectId: project.id,
+            clientId: job.clientId,
+            freelancerId: application.freelancerId,
+            projectTitle: job.title,
+            unreadCount: 0,
+            createdAt: nowIso,
+            lastMessageAt: nowIso,
+        };
+        rooms = [...rooms, room];
+    }
+
+    const acceptedApplication: JobApplication = {
+        ...application,
+        status: 'Diterima',
+        roomId: room.id,
+    };
+    jobApplications = jobApplications.map((item) => {
+        if (item.jobId !== job.id) {
+            return item;
+        }
+
+        if (item.id === application.id) {
+            return acceptedApplication;
+        }
+
+        if (item.status === 'Terkirim') {
+            return { ...item, status: 'Ditolak' };
+        }
+
+        return item;
+    });
+
+    const updatedJob: JobPost = { ...job, status: 'Terisi' };
+    jobPosts = jobPosts.map((item) => (item.id === job.id ? updatedJob : item));
+
+    return {
+        success: true,
+        data: copy({
+            application: acceptedApplication,
+            room,
+            project,
+        }),
+    };
 }
 
 export async function payProjectFinal(
