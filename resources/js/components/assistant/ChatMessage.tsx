@@ -1,14 +1,21 @@
 import { AiAvatar } from '@/components/assistant/AiAvatar';
 import { CandidateAttachmentCard } from '@/components/assistant/CandidateAttachmentCard';
+import { JobCard } from '@/components/jobs/JobCard';
 import { Avatar } from '@/components/ui/Avatar';
 import { cn } from '@/lib/utils';
-import type { AppUser, CandidateAttachment, Message } from '@/types/models';
+import type {
+    AppUser,
+    CandidateAttachment,
+    JobPost,
+    Message,
+} from '@/types/models';
 
 type ChatMessageProps = {
     message: Message;
     isOwn: boolean;
     sender?: AppUser;
     attachment?: CandidateAttachment;
+    jobsById?: Map<string, JobPost>;
 };
 
 export function ChatMessage({
@@ -16,8 +23,31 @@ export function ChatMessage({
     isOwn,
     sender,
     attachment,
+    jobsById,
 }: ChatMessageProps) {
     if (message.senderType === 'ai') {
+        const linkedJobs = (message.jobIds ?? [])
+            .map((jobId) => jobsById?.get(jobId))
+            .filter((job): job is JobPost => Boolean(job));
+
+        if (linkedJobs.length > 0) {
+            return (
+                <div className="flex items-start gap-3">
+                    <AiAvatar />
+                    <div className="flex max-w-[85%] min-w-0 flex-1 flex-col gap-3">
+                        <p className="pt-0.5 text-small whitespace-pre-wrap text-text-primary">
+                            {message.content}
+                        </p>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            {linkedJobs.map((job) => (
+                                <JobCard key={job.id} job={job} />
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
         return (
             <div className="flex items-start gap-3">
                 <AiAvatar />
