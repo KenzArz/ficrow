@@ -5,12 +5,35 @@ import type { FormEvent } from 'react';
 import { IconButton } from '@/components/ui/IconButton';
 import { heroImages } from '@/lib/media';
 import { assistant } from '@/routes';
+import type { UserRole } from '@/types/models';
 
-const suggestions = [
-    'Landing page produk',
-    'Video promo 30 dtk',
-    'Desain feed IG',
-];
+const heroCopy: Record<
+    UserRole,
+    {
+        suggestions: string[];
+        placeholder: string;
+        inputLabel: string;
+    }
+> = {
+    Klien: {
+        suggestions: [
+            'Landing page produk',
+            'Video promo 30 dtk',
+            'Desain feed IG',
+        ],
+        placeholder: 'Ceritakan proyekmu, mis. web UMKM kopi...',
+        inputLabel: 'Ceritakan proyekmu',
+    },
+    Freelancer: {
+        suggestions: [
+            'Lowongan desain grafis',
+            'Website UMKM',
+            'Video branding',
+        ],
+        placeholder: 'Ceritakan proyek yang kamu cari, mis. desain feed IG...',
+        inputLabel: 'Ceritakan proyek yang kamu cari',
+    },
+};
 
 function getHeroImage(userId: string) {
     const index =
@@ -22,10 +45,17 @@ function getHeroImage(userId: string) {
     return heroImages[index];
 }
 
-export function DashboardHero({ userId }: { userId: string }) {
+export function DashboardHero({
+    userId,
+    role = 'Klien',
+}: {
+    userId: string;
+    role?: UserRole;
+}) {
     const [prompt, setPrompt] = useState('');
     const hero = getHeroImage(userId);
     const assistantUrl = assistant.url();
+    const { suggestions, placeholder, inputLabel } = heroCopy[role];
 
     function openAssistant(text?: string): void {
         const value = (text ?? prompt).trim();
@@ -54,7 +84,8 @@ export function DashboardHero({ userId }: { userId: string }) {
 
             <div className="relative z-10 flex h-full flex-col items-center justify-center px-6">
                 <h2 className="text-center font-heading text-h2 font-medium text-text-primary">
-                    Mau bikin <span className="italic">proyek</span>
+                    {role === 'Klien' ? 'Mau bikin' : 'Mau cari'}{' '}
+                    <span className="italic">proyek</span>
                     <br />
                     apa hari ini?
                 </h2>
@@ -74,8 +105,8 @@ export function DashboardHero({ userId }: { userId: string }) {
                         type="text"
                         value={prompt}
                         onChange={(event) => setPrompt(event.target.value)}
-                        placeholder="Ceritakan proyekmu, mis. web UMKM kopi..."
-                        aria-label="Ceritakan proyekmu"
+                        placeholder={placeholder}
+                        aria-label={inputLabel}
                         className="min-w-0 flex-1 bg-transparent text-body text-text-on-inverse placeholder:text-text-muted focus:outline-none"
                     />
                     <button

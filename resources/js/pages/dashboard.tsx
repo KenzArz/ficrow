@@ -108,23 +108,17 @@ export default function Dashboard() {
             <Head title="Dashboard" />
             <MainLayout>
                 <div className="pt-6 pb-14">
-                    <h1
-                        className={
-                            isClient
-                                ? 'mb-5 font-heading text-h4 font-semibold text-text-primary'
-                                : 'mb-7 font-heading text-h4 font-semibold text-text-primary'
-                        }
-                    >
+                    <h1 className="mb-5 font-heading text-h4 font-semibold text-text-primary">
                         Selamat datang kembali, {user.preferredName}
                     </h1>
 
-                    {isClient && <DashboardHero userId={user.id} />}
+                    <DashboardHero userId={user.id} role={user.role} />
 
-                    <section className={isClient ? 'mt-8' : undefined}>
+                    <section className="mt-8">
                         <h2 className="mb-5 font-heading text-h4 font-semibold text-text-primary">
                             {isClient
                                 ? `Tawaran Terkirim (${visibleOffers.length})`
-                                : 'Tawaran Masuk'}
+                                : `Tawaran Masuk (${visibleOffers.length})`}
                         </h2>
 
                         <div className="flex flex-col gap-4">

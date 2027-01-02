@@ -37,6 +37,7 @@ export default function FreelancerAssistant() {
     const parsedUrl = new URL(url, 'http://localhost');
     const pathParts = parsedUrl.pathname.split('/').filter(Boolean);
     const chatId = pathParts[0] === 'asisten' ? (pathParts[1] ?? null) : null;
+    const initialPrompt = parsedUrl.searchParams.get('prompt') ?? '';
 
     const [chats, setChats] = useState<FreelancerChat[]>([]);
     const [chat, setChat] = useState<FreelancerChat | null>(null);
@@ -436,6 +437,7 @@ export default function FreelancerAssistant() {
                         chat={chat}
                         messages={messages}
                         currentUser={user}
+                        initialPrompt={initialPrompt}
                         isSidebarCollapsed={isSidebarCollapsed}
                         hasPanel={showPanel}
                         isPanelCollapsed={isPanelCollapsed}

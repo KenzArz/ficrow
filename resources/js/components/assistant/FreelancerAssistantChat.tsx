@@ -16,6 +16,7 @@ type FreelancerAssistantChatProps = {
     chat: FreelancerChat | null;
     messages: Message[];
     currentUser: AppUser;
+    initialPrompt?: string;
     isSidebarCollapsed: boolean;
     hasPanel?: boolean;
     isPanelCollapsed?: boolean;
@@ -29,6 +30,7 @@ export function FreelancerAssistantChat({
     chat,
     messages,
     currentUser,
+    initialPrompt = '',
     isSidebarCollapsed,
     hasPanel = false,
     isPanelCollapsed = false,
@@ -37,7 +39,7 @@ export function FreelancerAssistantChat({
     onExpandPanel,
     onSend,
 }: FreelancerAssistantChatProps) {
-    const [text, setText] = useState('');
+    const [text, setText] = useState(initialPrompt);
     const [sending, setSending] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const endRef = useRef<HTMLDivElement>(null);
