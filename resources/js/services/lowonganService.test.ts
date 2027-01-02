@@ -7,6 +7,7 @@ import {
     createApplication,
     createFreelancerChat,
     createJobPost,
+    createJobRoom,
     getApplications,
     getFreelancerChatById,
     getFreelancerChats,
@@ -176,6 +177,111 @@ describe('lowongan dataService', () => {
         expect(wrongRoleChats.success).toBe(false);
         if (!wrongRoleChats.success) {
             expect(wrongRoleChats.error.code).toBe('FORBIDDEN');
+        }
+    });
+
+    it('creates or reuses a project and room from a job chat', async () => {
+        const forbiddenClient = await createJobRoom(
+            {
+                jobId: uxJobId,
+                freelancerId: sinta,
+                actorId: rafi,
+                actorRole: 'Klien',
+            },
+            now,
+        );
+        expect(forbiddenClient.success).toBe(false);
+        if (!forbiddenClient.success) {
+            expect(forbiddenClient.error.code).toBe('FORBIDDEN');
+        }
+
+        const forbiddenFreelancer = await createJobRoom(
+            {
+                jobId: uxJobId,
+                freelancerId: sinta,
+                actorId: nadia,
+                actorRole: 'Freelancer',
+            },
+            now,
+        );
+        expect(forbiddenFreelancer.success).toBe(false);
+        if (!forbiddenFreelancer.success) {
+            expect(forbiddenFreelancer.error.code).toBe('FORBIDDEN');
+        }
+
+        const invalidFreelancer = await createJobRoom(
+            {
+                jobId: uxJobId,
+                freelancerId: rafi,
+                actorId: amanda,
+                actorRole: 'Klien',
+            },
+            now,
+        );
+        expect(invalidFreelancer.success).toBe(false);
+        if (!invalidFreelancer.success) {
+            expect(invalidFreelancer.error.code).toBe('VALIDATION_FAILED');
+        }
+
+        const missingJob = await createJobRoom(
+            {
+                jobId: '00000000-0000-4000-8000-000000000000',
+                freelancerId: sinta,
+                actorId: amanda,
+                actorRole: 'Klien',
+            },
+            now,
+        );
+        expect(missingJob.success).toBe(false);
+        if (!missingJob.success) {
+            expect(missingJob.error.code).toBe('NOT_FOUND');
+        }
+
+        const created = await createJobRoom(
+            {
+                jobId: uxJobId,
+                freelancerId: sinta,
+                actorId: amanda,
+                actorRole: 'Klien',
+            },
+            now,
+        );
+        expect(created.success).toBe(true);
+
+        if (!created.success) {
+            return;
+        }
+
+        expect(created.data.project).toMatchObject({
+            briefId: '20f14535-cf2c-491a-a2d8-fbced1e839e5',
+            clientId: amanda,
+            freelancerId: sinta,
+            title: 'Redesain UI/UX Portfolio',
+            status: 'Negosiasi',
+            deadline: '2027-01-15',
+        });
+        expect(created.data.room).toMatchObject({
+            projectId: created.data.project.id,
+            clientId: amanda,
+            freelancerId: sinta,
+            projectTitle: 'Redesain UI/UX Portfolio',
+        });
+        expect(await getProjectById(created.data.project.id)).not.toBeNull();
+        expect(await getRoomById(created.data.room.id)).not.toBeNull();
+
+        const reused = await createJobRoom(
+            {
+                jobId: uxJobId,
+                freelancerId: sinta,
+                actorId: sinta,
+                actorRole: 'Freelancer',
+            },
+            now,
+        );
+        expect(reused.success).toBe(true);
+        if (reused.success) {
+            expect(reused.data.room.id).toBe(created.data.room.id);
+            expect(reused.data.project.id).toBe(created.data.project.id);
         }
     });
 

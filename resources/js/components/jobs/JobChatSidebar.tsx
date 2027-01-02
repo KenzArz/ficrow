@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUp, MessageSquare } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
 import { Avatar } from '@/components/ui/Avatar';
+import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { formatRelativeTime } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -21,6 +22,7 @@ type JobChatSidebarProps = {
     selectedFreelancerId: string | null;
     onSelectFreelancer: (freelancerId: string | null) => void;
     onSend: (freelancerId: string, content: string) => Promise<string | null>;
+    onCreateRoom: (freelancerId: string) => Promise<string | null>;
 };
 
 export function JobChatSidebar({
@@ -32,11 +34,13 @@ export function JobChatSidebar({
     selectedFreelancerId,
     onSelectFreelancer,
     onSend,
+    onCreateRoom,
 }: JobChatSidebarProps) {
     const isClient = currentUser.role === 'Klien';
     const activeFreelancerId = isClient ? selectedFreelancerId : currentUser.id;
     const [text, setText] = useState('');
     const [sending, setSending] = useState(false);
+    const [creatingRoom, setCreatingRoom] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const endRef = useRef<HTMLDivElement>(null);
@@ -150,6 +154,25 @@ export function JobChatSidebar({
         }
     }
 
+    async function handleCreateRoom(): Promise<void> {
+        if (!activeFreelancerId || creatingRoom) {
+            return;
+        }
+
+        setCreatingRoom(true);
+        setError(null);
+
+        try {
+            const createError = await onCreateRoom(activeFreelancerId);
+
+            if (createError) {
+                setError(createError);
+            }
+        } finally {
+            setCreatingRoom(false);
+        }
+    }
+
     return (
         <div className="flex h-[540px] flex-col overflow-hidden rounded-card bg-surface-elevated">
             {showConversationList ? (
@@ -200,6 +223,15 @@ export function JobChatSidebar({
                             {isClient ? 'Freelancer' : 'Klien'}
                         </p>
                     </div>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        className="shrink-0"
+                        disabled={creatingRoom || activeFreelancerId === null}
+                        onClick={() => void handleCreateRoom()}
+                    >
+                        {creatingRoom ? 'Membuat...' : 'Buat Room'}
+                    </Button>
                 </header>
             )}
 

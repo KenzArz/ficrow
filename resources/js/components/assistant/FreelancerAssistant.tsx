@@ -6,11 +6,12 @@ import { FreelancerJobPanel } from '@/components/assistant/FreelancerJobPanel';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/AuthContext';
 import WorkspaceLayout from '@/layouts/WorkspaceLayout';
-import { assistant } from '@/routes';
+import { assistant, room as roomRoute } from '@/routes';
 import { searchOpenJobs } from '@/services/aiService';
 import {
     createApplication,
     createFreelancerChat,
+    createJobRoom,
     getApplications,
     getFreelancerChatById,
     getFreelancerChats,
@@ -227,6 +228,27 @@ export default function FreelancerAssistant() {
         return null;
     }
 
+    async function handleCreateRoom(jobId: string): Promise<string | null> {
+        if (!user) {
+            return 'Terjadi kesalahan.';
+        }
+
+        const result = await createJobRoom({
+            jobId,
+            freelancerId: user.id,
+            actorId: user.id,
+            actorRole: 'Freelancer',
+        });
+
+        if (!result.success) {
+            return result.error.message;
+        }
+
+        router.visit(roomRoute.url(result.data.room.id));
+
+        return null;
+    }
+
     async function handleNewChat(): Promise<void> {
         if (!user || isCreatingChat) {
             return;
@@ -366,6 +388,7 @@ export default function FreelancerAssistant() {
                             onBack={() => setSelectedJobId(null)}
                             onApply={handleApplyJob}
                             onSendJobChatMessage={handleSendJobChatMessage}
+                            onCreateRoom={handleCreateRoom}
                             onCollapse={() => setIsPanelCollapsed(true)}
                         />
                     ) : undefined

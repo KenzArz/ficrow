@@ -47,6 +47,7 @@ type FreelancerJobPanelProps = {
         jobId: string,
         content: string,
     ) => Promise<string | null>;
+    onCreateRoom: (jobId: string) => Promise<string | null>;
     onCollapse: () => void;
 };
 
@@ -64,6 +65,7 @@ export function FreelancerJobPanel({
     onBack,
     onApply,
     onSendJobChatMessage,
+    onCreateRoom,
     onCollapse,
 }: FreelancerJobPanelProps) {
     const selectedJob = selectedJobId
@@ -294,6 +296,9 @@ export function FreelancerJobPanel({
                                             selectedJob.id,
                                             content,
                                         )
+                                    }
+                                    onCreateRoom={() =>
+                                        onCreateRoom(selectedJob.id)
                                     }
                                 />
                             </div>

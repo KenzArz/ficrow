@@ -1363,6 +1363,124 @@ export async function sendJobChatMessage(
     return { success: true, data: copy(message) };
 }
 
+export async function createJobRoom(
+    input: {
+        jobId: string;
+        freelancerId: string;
+        actorId: string;
+        actorRole: UserRole;
+    },
+    now: Date = new Date(),
+): Promise<ServiceResult<{ room: Room; project: Project }>> {
+    const job = jobPosts.find((item) => item.id === input.jobId);
+
+    if (!job) {
+        return serviceFailure('NOT_FOUND', 'Lowongan tidak ditemukan.');
+    }
+
+    const freelancer = users.find((item) => item.id === input.freelancerId);
+
+    if (!freelancer) {
+        return serviceFailure('NOT_FOUND', 'Freelancer tidak ditemukan.');
+    }
+
+    if (freelancer.role !== 'Freelancer') {
+        return serviceFailure('VALIDATION_FAILED', 'Penerima tidak valid.', {
+            freelancerId: 'Penerima harus freelancer.',
+        });
+    }
+
+    if (input.actorRole === 'Klien') {
+        if (input.actorId !== job.clientId) {
+            return serviceFailure(
+                'FORBIDDEN',
+                'Klien tidak memiliki akses ke lowongan ini.',
+            );
+        }
+    } else if (
+        input.actorRole !== 'Freelancer' ||
+        input.actorId !== input.freelancerId
+    ) {
+        return serviceFailure(
+            'FORBIDDEN',
+            'Anda tidak memiliki akses ke percakapan ini.',
+        );
+    }
+
+    const nowIso = now.toISOString();
+    let project = projects.find(
+        (item) =>
+            item.briefId === job.briefId &&
+            item.clientId === job.clientId &&
+            item.freelancerId === input.freelancerId,
+    );
+
+    if (!project) {
+        project = {
+            id: crypto.randomUUID(),
+            briefId: job.briefId,
+            clientId: job.clientId,
+            freelancerId: input.freelancerId,
+            title: job.title,
+            category: job.category,
+            status: 'Negosiasi',
+            deadline: addDaysToDateString(
+                getJakartaDateString(now),
+                job.durationDays,
+            ),
+            progress: null,
+            taskTotal: null,
+            coverImageUrl: projectCoverImage.url,
+            createdAt: nowIso,
+            updatedAt: nowIso,
+        };
+        projects = [...projects, project];
+    }
+
+    const application = jobApplications.find(
+        (item) =>
+            item.jobId === job.id && item.freelancerId === input.freelancerId,
+    );
+    const existingRoom = rooms.find(
+        (item) =>
+            (application?.roomId !== null &&
+                application?.roomId !== undefined &&
+                item.id === application.roomId) ||
+            item.projectId === project.id ||
+            (item.clientId === job.clientId &&
+                item.freelancerId === input.freelancerId &&
+                item.projectTitle === job.title),
+    );
+    let room = existingRoom;
+
+    if (room) {
+        if (room.projectId === null) {
+            const linkedRoom: Room = { ...room, projectId: project.id };
+            rooms = rooms.map((item) =>
+                item.id === linkedRoom.id ? linkedRoom : item,
+            );
+            room = linkedRoom;
+        }
+    } else {
+        room = {
+            id: crypto.randomUUID(),
+            projectId: project.id,
+            clientId: job.clientId,
+            freelancerId: input.freelancerId,
+            projectTitle: job.title,
+            unreadCount: 0,
+            createdAt: nowIso,
+            lastMessageAt: nowIso,
+        };
+        rooms = [...rooms, room];
+    }
+
+    return {
+        success: true,
+        data: copy({ room, project }),
+    };
+}
+
 export async function payProjectFinal(
     projectId: string,
 ): Promise<ProjectPayment | null> {

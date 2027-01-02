@@ -14,6 +14,7 @@ import { jobs as jobsRoute, room as roomRoute } from '@/routes';
 import {
     acceptApplication,
     closeJobPost,
+    createJobRoom,
     getApplications,
     getFreelancers,
     getJobChatMessages,
@@ -382,6 +383,29 @@ export default function JobPage() {
         return null;
     }
 
+    async function handleCreateRoom(
+        freelancerId: string,
+    ): Promise<string | null> {
+        if (!user || !job) {
+            return 'Terjadi kesalahan.';
+        }
+
+        const result = await createJobRoom({
+            jobId: job.id,
+            freelancerId,
+            actorId: user.id,
+            actorRole: user.role,
+        });
+
+        if (!result.success) {
+            return result.error.message;
+        }
+
+        router.visit(roomRoute.url(result.data.room.id));
+
+        return null;
+    }
+
     const processing = processingId !== null;
     const backLink = (
         <Link
@@ -580,6 +604,7 @@ export default function JobPage() {
                                 selectedFreelancerId={selectedChatFreelancerId}
                                 onSelectFreelancer={setSelectedChatFreelancerId}
                                 onSend={handleSendChatMessage}
+                                onCreateRoom={handleCreateRoom}
                             />
                         </aside>
                     </div>

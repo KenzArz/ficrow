@@ -2,6 +2,7 @@ import { ArrowUp } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
 import { Avatar } from '@/components/ui/Avatar';
+import { Button } from '@/components/ui/Button';
 import { formatRelativeTime } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { AppUser, JobChatMessage } from '@/types/models';
@@ -12,6 +13,7 @@ type FreelancerJobChatProps = {
     messages: JobChatMessage[];
     currentUserId: string;
     onSend: (content: string) => Promise<string | null>;
+    onCreateRoom: () => Promise<string | null>;
 };
 
 export function FreelancerJobChat({
@@ -20,9 +22,11 @@ export function FreelancerJobChat({
     messages,
     currentUserId,
     onSend,
+    onCreateRoom,
 }: FreelancerJobChatProps) {
     const [text, setText] = useState('');
     const [sending, setSending] = useState(false);
+    const [creatingRoom, setCreatingRoom] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const listRef = useRef<HTMLDivElement>(null);
     const clientName = client?.fullName ?? 'Klien';
@@ -78,6 +82,25 @@ export function FreelancerJobChat({
         }
     }
 
+    async function handleCreateRoom(): Promise<void> {
+        if (creatingRoom) {
+            return;
+        }
+
+        setCreatingRoom(true);
+        setError(null);
+
+        try {
+            const createError = await onCreateRoom();
+
+            if (createError) {
+                setError(createError);
+            }
+        } finally {
+            setCreatingRoom(false);
+        }
+    }
+
     return (
         <div className="flex h-[540px] flex-col overflow-hidden rounded-card bg-surface-elevated">
             <header className="flex min-h-16 shrink-0 items-center gap-2 border-b border-border-default px-3 py-2">
@@ -97,6 +120,15 @@ export function FreelancerJobChat({
                         Klien
                     </p>
                 </div>
+                <Button
+                    variant="outline"
+                    size="sm"
+                    className="shrink-0"
+                    disabled={creatingRoom}
+                    onClick={() => void handleCreateRoom()}
+                >
+                    {creatingRoom ? 'Membuat...' : 'Buat Room'}
+                </Button>
             </header>
 
             <div
