@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import { useEffect, useId, useRef } from 'react';
 import { FreelancerApplyCard } from '@/components/assistant/FreelancerApplyCard';
-import { FreelancerJobChat } from '@/components/assistant/FreelancerJobChat';
+import { JobChatSidebar } from '@/components/jobs/JobChatSidebar';
 import { JobSummaryCard } from '@/components/jobs/JobSummaryCard';
 import { IconButton } from '@/components/ui/IconButton';
 import { useFocusTrap } from '@/lib/useFocusTrap';
@@ -17,7 +17,8 @@ type FreelancerJobDetailDialogProps = {
     client?: AppUser;
     application?: JobApplication;
     messages: JobChatMessage[];
-    currentUserId: string;
+    currentUser: AppUser;
+    usersById: Map<string, AppUser>;
     onApply: (jobId: string, proposedAmount: number) => Promise<string | null>;
     onSend: (jobId: string, content: string) => Promise<string | null>;
     onCreateRoom: (jobId: string) => Promise<string | null>;
@@ -29,7 +30,8 @@ export function FreelancerJobDetailDialog({
     client,
     application,
     messages,
-    currentUserId,
+    currentUser,
+    usersById,
     onApply,
     onSend,
     onCreateRoom,
@@ -69,9 +71,9 @@ export function FreelancerJobDetailDialog({
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
-                className="flex max-h-full w-full max-w-[960px] flex-col overflow-hidden rounded-card border border-border-default bg-surface-elevated"
+                className="flex max-h-full w-full max-w-[960px] flex-col overflow-hidden rounded-card border border-border-default bg-surface-page"
             >
-                <header className="flex shrink-0 items-center justify-between gap-4 border-b border-border-default px-5 py-3.5">
+                <header className="flex shrink-0 items-center justify-between gap-4 border-b border-border-default bg-surface-elevated px-5 py-3.5">
                     <div className="min-w-0">
                         <h2
                             id={titleId}
@@ -122,17 +124,16 @@ export function FreelancerJobDetailDialog({
                             )}
                         </div>
 
-                        <FreelancerJobChat
+                        <JobChatSidebar
                             key={`chat-${job.id}`}
-                            jobId={job.id}
-                            client={client}
+                            job={job}
+                            currentUser={currentUser}
                             messages={messages}
-                            currentUserId={currentUserId}
-                            canOpenRoom={
-                                application?.status === 'Diterima' &&
-                                Boolean(application.roomId)
-                            }
-                            onSend={(content) => onSend(job.id, content)}
+                            usersById={usersById}
+                            applications={application ? [application] : []}
+                            selectedFreelancerId={null}
+                            onSelectFreelancer={() => {}}
+                            onSend={(_, content) => onSend(job.id, content)}
                             onCreateRoom={() => onCreateRoom(job.id)}
                         />
                     </div>

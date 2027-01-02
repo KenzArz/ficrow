@@ -28,7 +28,7 @@ type FreelancerJobPanelProps = {
     usersById: Map<string, AppUser>;
     applicationsByJobId: Map<string, JobApplication>;
     jobChatMessages: JobChatMessage[];
-    currentUserId: string;
+    currentUser: AppUser;
     onApply: (jobId: string, proposedAmount: number) => Promise<string | null>;
     onSendJobChatMessage: (
         jobId: string,
@@ -43,7 +43,7 @@ export function FreelancerJobPanel({
     usersById,
     applicationsByJobId,
     jobChatMessages,
-    currentUserId,
+    currentUser,
     onApply,
     onSendJobChatMessage,
     onCreateRoom,
@@ -219,9 +219,10 @@ export function FreelancerJobPanel({
                     messages={jobChatMessages.filter(
                         (message) =>
                             message.jobId === selectedJob.id &&
-                            message.freelancerId === currentUserId,
+                            message.freelancerId === currentUser.id,
                     )}
-                    currentUserId={currentUserId}
+                    currentUser={currentUser}
+                    usersById={usersById}
                     onApply={onApply}
                     onSend={onSendJobChatMessage}
                     onCreateRoom={onCreateRoom}

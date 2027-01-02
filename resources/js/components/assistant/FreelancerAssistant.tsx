@@ -378,7 +378,7 @@ export default function FreelancerAssistant() {
                             usersById={usersById}
                             applicationsByJobId={applicationsByJobId}
                             jobChatMessages={jobChatMessages}
-                            currentUserId={user.id}
+                            currentUser={user}
                             onApply={handleApplyJob}
                             onSendJobChatMessage={handleSendJobChatMessage}
                             onCreateRoom={handleCreateRoom}
