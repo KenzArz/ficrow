@@ -28,6 +28,11 @@
                     "arguments": {}
                 }
             ]
+        },
+        {
+            "keywords": ["buka lowongan", "pasang lowongan", "lowongan"],
+            "message": "Brief Anda sudah lengkap. Anda bisa memilih Cari Kandidat untuk melihat rekomendasi freelancer, atau Buka Lowongan agar freelancer dapat mencari dan melamar proyek Anda. Buka Lowongan akan meminta budget, durasi, dan batas lamaran sebelum dikonfirmasi.",
+            "toolCalls": []
         }
     ]
 }

@@ -8,6 +8,8 @@ type ConfirmDialogProps = {
     description?: string;
     confirmLabel: string;
     cancelLabel?: string;
+    confirmDisabled?: boolean;
+    cancelDisabled?: boolean;
     onConfirm: () => void;
     onCancel: () => void;
 };
@@ -18,6 +20,8 @@ export function ConfirmDialog({
     description,
     confirmLabel,
     cancelLabel = 'Batal',
+    confirmDisabled = false,
+    cancelDisabled = false,
     onConfirm,
     onCancel,
 }: ConfirmDialogProps) {
@@ -86,6 +90,7 @@ export function ConfirmDialog({
                         variant="outlineNeutral"
                         size="sm"
                         autoFocus
+                        disabled={cancelDisabled}
                         onClick={onCancel}
                     >
                         {cancelLabel}
@@ -93,6 +98,7 @@ export function ConfirmDialog({
                     <Button
                         variant="primary"
                         size="sm"
+                        disabled={confirmDisabled}
                         onClick={onConfirm}
                     >
                         {confirmLabel}

@@ -3,9 +3,10 @@ import type { ReactNode } from 'react';
 import { IconButton } from '@/components/ui/IconButton';
 import { cn } from '@/lib/utils';
 
-export type RoomPanelTab = 'brief' | 'kontrak';
+export type RoomPanelTab = 'prd' | 'brief' | 'kontrak';
 
 const tabs: Array<{ id: RoomPanelTab; label: string }> = [
+    { id: 'prd', label: 'PRD' },
     { id: 'brief', label: 'Brief awal' },
     { id: 'kontrak', label: 'Kontrak' },
 ];

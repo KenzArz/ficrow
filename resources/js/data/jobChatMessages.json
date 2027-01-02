@@ -1,0 +1,56 @@
+[
+    {
+        "id": "e5f89372-1fa0-44e4-b7b2-b8e1dd654d7d",
+        "jobId": "43c8811b-30fb-472f-8a5c-c00fad2214b6",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "senderId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "content": "Halo Raika, terima kasih sudah melamar. Apakah estimasi 21 hari sudah termasuk revisi?",
+        "createdAt": "2026-12-31T10:00:00+07:00"
+    },
+    {
+        "id": "2fe96196-5b58-4ae0-b2ab-57be032f4899",
+        "jobId": "43c8811b-30fb-472f-8a5c-c00fad2214b6",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "senderId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "content": "Halo Pak Rafi, sudah termasuk 2 kali revisi minor. Untuk katalog produk bisa saya kerjakan bertahap.",
+        "createdAt": "2026-12-31T10:05:00+07:00"
+    },
+    {
+        "id": "cb046d04-7a74-4de0-b4ac-4d59f9c70a74",
+        "jobId": "43c8811b-30fb-472f-8a5c-c00fad2214b6",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "senderId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "content": "Baik, saya sedang membandingkan beberapa pelamar. Saya kabari perkembangannya.",
+        "createdAt": "2027-01-01T08:00:00+07:00"
+    },
+    {
+        "id": "c5a68d86-7029-4402-947d-5c3f9ed0d5ae",
+        "jobId": "43c8811b-30fb-472f-8a5c-c00fad2214b6",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "senderId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "content": "Halo Pak, saya juga bisa mengerjakan katalog produk dan dokumentasi UMKM. Silakan cek portofolio saya.",
+        "createdAt": "2027-01-01T09:00:00+07:00"
+    },
+    {
+        "id": "6c5a1482-9a88-4cff-afd3-43709060e7ef",
+        "jobId": "38b85336-8a33-47fd-96fc-a61d26eecf26",
+        "clientId": "9baabd7e-1f14-4d30-8364-a537f970992b",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "senderId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "content": "Halo Bu Amanda, saya tertarik dengan proyek redesain UI/UX portfolio ini. Boleh tahu apakah ada referensi gaya yang diinginkan?",
+        "createdAt": "2027-01-01T11:00:00+07:00"
+    },
+    {
+        "id": "bbb30770-408d-41d8-a736-d028318f316c",
+        "jobId": "38b85336-8a33-47fd-96fc-a61d26eecf26",
+        "clientId": "9baabd7e-1f14-4d30-8364-a537f970992b",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "senderId": "9baabd7e-1f14-4d30-8364-a537f970992b",
+        "content": "Halo Nadia, untuk gaya saya suka yang bersih dan minimalis. Boleh kirim contoh portofolio?",
+        "createdAt": "2027-01-01T11:10:00+07:00"
+    }
+]

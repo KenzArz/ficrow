@@ -1,9 +1,11 @@
 import { ArrowUp, PanelLeftOpen, PanelRightOpen, Plus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
+import { BriefCompleteOptions } from '@/components/assistant/BriefCompleteOptions';
 import { CandidateAttachmentCard } from '@/components/assistant/CandidateAttachmentCard';
 import { ChatMessage } from '@/components/assistant/ChatMessage';
 import { IconButton } from '@/components/ui/IconButton';
+import { getBriefProgress } from '@/lib/brief';
 import { cn } from '@/lib/utils';
 import type {
     AppUser,
@@ -25,6 +27,8 @@ type AssistantChatProps = {
     onExpandSidebar: () => void;
     onExpandPanel: () => void;
     onSend: (content: string) => Promise<void>;
+    onFindCandidates?: () => void;
+    onOpenCreateJob?: () => void;
 };
 
 export function AssistantChat({
@@ -40,6 +44,8 @@ export function AssistantChat({
     onExpandSidebar,
     onExpandPanel,
     onSend,
+    onFindCandidates,
+    onOpenCreateJob,
 }: AssistantChatProps) {
     const [text, setText] = useState(initialPrompt);
     const [sending, setSending] = useState(false);
@@ -132,7 +138,7 @@ export function AssistantChat({
             </header>
 
             <div className="flex-1 overflow-y-auto bg-surface-page">
-                <div className="flex flex-col gap-6 px-5 py-6">
+                <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-5 py-6">
                     {messages.map((message) => (
                         <ChatMessage
                             key={message.id}
@@ -153,13 +159,21 @@ export function AssistantChat({
                             }
                         />
                     ))}
+                    {getBriefProgress(brief) === 7 &&
+                        onFindCandidates &&
+                        onOpenCreateJob && (
+                            <BriefCompleteOptions
+                                onFindCandidates={onFindCandidates}
+                                onOpenCreateJob={onOpenCreateJob}
+                            />
+                        )}
                     <div ref={endRef} />
                 </div>
             </div>
 
             <form
                 onSubmit={(event) => void handleSubmit(event)}
-                className="shrink-0 px-6 pt-2 pb-10"
+                className="mx-auto w-full max-w-3xl shrink-0 px-5 pt-2 pb-10"
             >
                 <div className="flex min-h-chat-input flex-col gap-2 rounded-chat-input bg-surface-raised px-3 py-2 focus-within:ring-2 focus-within:ring-base-turquoise focus-within:ring-offset-2 focus-within:ring-offset-surface-page">
                     {attachment && (

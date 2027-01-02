@@ -16,11 +16,13 @@ import type { Brief, BriefDraft } from '@/types/models';
 type BriefDraftPanelProps = {
     brief: Brief;
     onBriefChange: (brief: Brief) => void;
+    onFinalize: () => void;
 };
 
 export function BriefDraftPanel({
     brief,
     onBriefChange,
+    onFinalize,
 }: BriefDraftPanelProps) {
     const [isEditing, setIsEditing] = useState(false);
     const [copied, setCopied] = useState(false);
@@ -269,7 +271,7 @@ export function BriefDraftPanel({
 
             {progress === 7 && (
                 <div className="sticky bottom-0 z-10 -mx-6 mt-6 -mb-8 flex justify-center border-t border-border-default bg-surface-raised px-6 py-4">
-                    <Button variant="secondary" size="md">
+                    <Button variant="secondary" size="md" onClick={onFinalize}>
                         Finalisasi Draft
                         <Check aria-hidden="true" className="size-4" />
                     </Button>

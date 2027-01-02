@@ -1,0 +1,23 @@
+[
+    {
+        "id": "c60deb33-e9b3-4ce2-b8ad-4c703151f584",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "title": "Cari lowongan web untuk UMKM",
+        "createdAt": "2026-12-31T14:00:00+07:00",
+        "updatedAt": "2026-12-31T14:01:00+07:00"
+    },
+    {
+        "id": "e12bba4b-e900-4fef-b40c-f2fd997a9fae",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "title": "Lowongan desain grafis",
+        "createdAt": "2027-01-01T09:15:00+07:00",
+        "updatedAt": "2027-01-01T09:16:00+07:00"
+    },
+    {
+        "id": "de9dcf43-f6d7-4581-8ee4-b64d0acf3764",
+        "freelancerId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "title": "Cari lowongan konten UMKM",
+        "createdAt": "2027-01-01T12:00:00+07:00",
+        "updatedAt": "2027-01-01T12:01:00+07:00"
+    }
+]

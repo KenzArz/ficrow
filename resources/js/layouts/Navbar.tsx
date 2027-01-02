@@ -7,8 +7,9 @@ import { CountBadge } from '@/components/ui/CountBadge';
 import { CreditsDialog } from '@/components/ui/CreditsDialog';
 import { DropdownMenu } from '@/components/ui/DropdownMenu';
 import { IconButton } from '@/components/ui/IconButton';
+import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
-import { assistant, dashboard, login, projects } from '@/routes';
+import { assistant, dashboard, jobs, login, projects } from '@/routes';
 import { DEFAULT_BRIEF_ID } from '@/services/dataService';
 
 type NavbarProps = {
@@ -29,11 +30,16 @@ export default function Navbar({
     onLogout,
 }: NavbarProps) {
     const { url } = usePage();
+    const { user } = useAuth();
     const [creditsOpen, setCreditsOpen] = useState(false);
     const path = url.split('?')[0];
     const dashboardUrl = dashboard.url();
     const assistantBaseUrl = assistant.url();
-    const assistantUrl = assistant.url(DEFAULT_BRIEF_ID);
+    const assistantUrl =
+        user?.role === 'Freelancer'
+            ? assistantBaseUrl
+            : assistant.url(DEFAULT_BRIEF_ID);
+    const jobsUrl = jobs.url();
     const projectsUrl = projects.url();
     const loginUrl = login.url();
 
@@ -57,6 +63,12 @@ export default function Navbar({
                     strokeWidth={1.75}
                 />
             ),
+        },
+        {
+            label: 'Lowongan',
+            href: jobsUrl,
+            active: path === jobsUrl || path.startsWith(`${jobsUrl}/`),
+            icon: null,
         },
         {
             label: 'Proyek',

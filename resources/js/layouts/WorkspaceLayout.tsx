@@ -34,7 +34,7 @@ export default function WorkspaceLayout({
                 {children}
             </main>
 
-            {!isPanelCollapsed && (
+            {!isPanelCollapsed && panel && (
                 <aside className="h-full w-workspace-panel shrink-0 overflow-hidden border-l border-border-default bg-surface-raised">
                     {panel}
                 </aside>

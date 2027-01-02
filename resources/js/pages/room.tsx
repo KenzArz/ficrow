@@ -5,6 +5,7 @@ import { RoomBriefPanel } from '@/components/room/RoomBriefPanel';
 import { RoomChat } from '@/components/room/RoomChat';
 import { RoomPanel } from '@/components/room/RoomPanel';
 import type { RoomPanelTab } from '@/components/room/RoomPanel';
+import { RoomPrdPanel } from '@/components/room/RoomPrdPanel';
 import { RoomSidebar } from '@/components/room/RoomSidebar';
 import { useAuth } from '@/context/AuthContext';
 import WorkspaceLayout from '@/layouts/WorkspaceLayout';
@@ -14,6 +15,7 @@ import {
     getMessages,
     getProjects,
     getRoomById,
+    getRoomPrdByRoomId,
     getRooms,
     getUsers,
     markRoomRead,
@@ -26,6 +28,7 @@ import type {
     Message,
     Project,
     Room,
+    RoomPrd,
 } from '@/types/models';
 
 export default function RoomPage() {
@@ -34,8 +37,11 @@ export default function RoomPage() {
     const parsedUrl = new URL(url, 'http://localhost');
     const pathParts = parsedUrl.pathname.split('/').filter(Boolean);
     const roomId = pathParts[0] === 'room' ? (pathParts[1] ?? null) : null;
+    const tabParam = parsedUrl.searchParams.get('tab');
     const initialTab: RoomPanelTab =
-        parsedUrl.searchParams.get('tab') === 'kontrak' ? 'kontrak' : 'brief';
+        tabParam === 'brief' || tabParam === 'kontrak' || tabParam === 'prd'
+            ? tabParam
+            : 'prd';
 
     const [rooms, setRooms] = useState<Room[]>([]);
     const [room, setRoom] = useState<Room | null>(null);
@@ -43,6 +49,7 @@ export default function RoomPage() {
     const [users, setUsers] = useState<AppUser[]>([]);
     const [project, setProject] = useState<Project | null>(null);
     const [brief, setBrief] = useState<Brief | null>(null);
+    const [roomPrd, setRoomPrd] = useState<RoomPrd | null>(null);
     const [contract, setContract] = useState<Contract | null>(null);
     const [activeTab, setActiveTab] = useState<RoomPanelTab>(initialTab);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -67,6 +74,7 @@ export default function RoomPage() {
             getContractByRoomId(roomId),
             getProjects(),
             getBriefs(),
+            getRoomPrdByRoomId(roomId),
         ]).then(
             ([
                 roomItem,
@@ -76,6 +84,7 @@ export default function RoomPage() {
                 contractItem,
                 projectItems,
                 briefItems,
+                prdItem,
             ]) => {
                 if (!active) {
                     return;
@@ -103,6 +112,7 @@ export default function RoomPage() {
                 setContract(contractItem);
                 setProject(roomProject);
                 setBrief(roomBrief);
+                setRoomPrd(prdItem);
 
                 if (roomItem) {
                     void markRoomRead(roomId);
@@ -161,6 +171,12 @@ export default function RoomPage() {
         });
 
         setMessages((current) => [...current, message]);
+
+        const updatedPrd = await getRoomPrdByRoomId(room.id);
+
+        if (updatedPrd) {
+            setRoomPrd(updatedPrd);
+        }
     }
 
     return (
@@ -181,7 +197,15 @@ export default function RoomPage() {
                         onTabChange={setActiveTab}
                         onCollapse={() => setIsPanelCollapsed(true)}
                     >
-                        {activeTab === 'brief' ? (
+                        {activeTab === 'prd' ? (
+                            roomPrd ? (
+                                <RoomPrdPanel prd={roomPrd} />
+                            ) : (
+                                <p className="px-6 py-6 text-small text-text-secondary">
+                                    Memuat PRD...
+                                </p>
+                            )
+                        ) : activeTab === 'brief' ? (
                             <RoomBriefPanel
                                 room={room}
                                 project={project}

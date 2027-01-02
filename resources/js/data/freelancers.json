@@ -66,5 +66,15 @@
             "Storyboard"
         ],
         "bio": "Membuat video branding dan konten promosi yang rapi, informatif, serta sesuai identitas merek."
+    },
+    {
+        "id": "01c3644c-174d-4754-9a99-d6ad5a0f33a7",
+        "title": "Content Creator",
+        "priceFrom": 350000,
+        "rating": 4.6,
+        "reviewCount": 8,
+        "projectCount": 5,
+        "skills": ["Content Planning", "Copywriting", "Desain Grafis", "Canva"],
+        "bio": "Membuat konten dan materi promosi yang konsisten untuk kebutuhan branding UMKM."
     }
 ]

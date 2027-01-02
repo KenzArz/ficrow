@@ -318,5 +318,77 @@
         "content": "Progres berjalan sesuai rencana. Saya akan kabari jika ada yang perlu dikonfirmasi.",
         "imageUrl": null,
         "createdAt": "2026-12-29T12:00:00+07:00"
+    },
+    {
+        "id": "2ecf78f0-4495-46b0-ae81-76b2bea7fd0f",
+        "roomId": null,
+        "briefId": null,
+        "chatId": "c60deb33-e9b3-4ce2-b8ad-4c703151f584",
+        "senderType": "user",
+        "senderId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "content": "Ada lowongan web development yang sedang terbuka?",
+        "imageUrl": null,
+        "createdAt": "2026-12-31T14:00:00+07:00"
+    },
+    {
+        "id": "fc24152c-b142-4651-b9b6-0c528d9fdf1c",
+        "roomId": null,
+        "briefId": null,
+        "chatId": "c60deb33-e9b3-4ce2-b8ad-4c703151f584",
+        "senderType": "ai",
+        "senderId": null,
+        "content": "Saya menemukan lowongan web development yang masih terbuka: Website Dokumentasi UMKM Kerajinan.",
+        "imageUrl": null,
+        "jobIds": ["43c8811b-30fb-472f-8a5c-c00fad2214b6"],
+        "createdAt": "2026-12-31T14:01:00+07:00"
+    },
+    {
+        "id": "f794d871-7ea9-4c21-8863-63240e74244e",
+        "roomId": null,
+        "briefId": null,
+        "chatId": "e12bba4b-e900-4fef-b40c-f2fd997a9fae",
+        "senderType": "user",
+        "senderId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "content": "carikan job desain grafis yang sedang buka",
+        "imageUrl": null,
+        "createdAt": "2027-01-01T09:15:00+07:00"
+    },
+    {
+        "id": "6cc1ad8f-dc35-49ea-963e-52855ef26cfa",
+        "roomId": null,
+        "briefId": null,
+        "chatId": "e12bba4b-e900-4fef-b40c-f2fd997a9fae",
+        "senderType": "ai",
+        "senderId": null,
+        "content": "Saya menemukan dua lowongan desain grafis yang masih terbuka: Redesain UI/UX Portfolio dan Company Profile UMKM Batik.",
+        "imageUrl": null,
+        "jobIds": [
+            "38b85336-8a33-47fd-96fc-a61d26eecf26",
+            "aecc4142-30a1-49bf-869f-71a71cd05f95"
+        ],
+        "createdAt": "2027-01-01T09:16:00+07:00"
+    },
+    {
+        "id": "97e02853-3f47-4540-929a-5e67c69bbbfa",
+        "roomId": null,
+        "briefId": null,
+        "chatId": "de9dcf43-f6d7-4581-8ee4-b64d0acf3764",
+        "senderType": "user",
+        "senderId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "content": "Ada lowongan konten media sosial yang sedang buka?",
+        "imageUrl": null,
+        "createdAt": "2027-01-01T12:00:00+07:00"
+    },
+    {
+        "id": "f7f8f0b4-eee4-4b87-86c4-82a8356af4a8",
+        "roomId": null,
+        "briefId": null,
+        "chatId": "de9dcf43-f6d7-4581-8ee4-b64d0acf3764",
+        "senderType": "ai",
+        "senderId": null,
+        "content": "Saya menemukan satu lowongan konten media sosial yang masih terbuka: Kampanye Konten Media Sosial UMKM Kopi Nusantara.",
+        "imageUrl": null,
+        "jobIds": ["92370d3c-4528-4a26-b5c4-21a84f73f6a5"],
+        "createdAt": "2027-01-01T12:01:00+07:00"
     }
 ]

@@ -8,9 +8,14 @@ const pillClass =
 type SkillPillsProps = {
     skills: string[];
     className?: string;
+    wrap?: boolean;
 };
 
-export function SkillPills({ skills, className }: SkillPillsProps) {
+export function SkillPills({
+    skills,
+    className,
+    wrap = false,
+}: SkillPillsProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const measureRef = useRef<HTMLDivElement>(null);
     const [visibleCount, setVisibleCount] = useState(() =>
@@ -18,6 +23,10 @@ export function SkillPills({ skills, className }: SkillPillsProps) {
     );
 
     useEffect(() => {
+        if (wrap) {
+            return;
+        }
+
         const container = containerRef.current;
         const measure = measureRef.current;
 
@@ -64,10 +73,22 @@ export function SkillPills({ skills, className }: SkillPillsProps) {
         observer.observe(container);
 
         return () => observer.disconnect();
-    }, [skills]);
+    }, [skills, wrap]);
 
     if (skills.length === 0) {
         return null;
+    }
+
+    if (wrap) {
+        return (
+            <div className={cn('flex flex-wrap items-center gap-2', className)}>
+                {skills.map((skill) => (
+                    <span key={skill} className={pillClass}>
+                        {skill}
+                    </span>
+                ))}
+            </div>
+        );
     }
 
     return (

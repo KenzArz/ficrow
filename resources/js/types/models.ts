@@ -114,6 +114,22 @@ export type Room = {
     lastMessageAt: string;
 };
 
+export type RoomPrdSection = {
+    title: string;
+    content: string | string[];
+};
+
+export type RoomPrd = {
+    id: string;
+    roomId: string;
+    briefId: string | null;
+    title: string;
+    category: string;
+    sections: RoomPrdSection[];
+    updatedAt: string;
+    updatedBy: 'ai';
+};
+
 export type MessageSenderType = 'user' | 'ai';
 
 export type Message = {
@@ -125,6 +141,8 @@ export type Message = {
     content: string;
     imageUrl: string | null;
     candidateId?: string | null;
+    chatId?: string | null;
+    jobIds?: string[];
     createdAt: string;
 };
 
@@ -237,4 +255,57 @@ export type ProjectPayment = {
     totalAmount: number;
     paidAmount: number;
     updatedAt: string;
+};
+
+export type JobStatus = 'Terbuka' | 'Ditutup' | 'Terisi';
+
+export type JobPost = {
+    id: string;
+    briefId: string;
+    clientId: string;
+    title: string;
+    category: string;
+    summary: string;
+    description?: string;
+    skills: string[];
+    budget: number;
+    durationDays: number;
+    closesAt: string;
+    status: JobStatus;
+    createdAt: string;
+};
+
+export type ApplicationStatus =
+    | 'Terkirim'
+    | 'Diterima'
+    | 'Ditolak'
+    | 'Dibatalkan';
+
+export type JobApplication = {
+    id: string;
+    jobId: string;
+    freelancerId: string;
+    proposedAmount: number;
+    message: string;
+    status: ApplicationStatus;
+    roomId: string | null;
+    createdAt: string;
+};
+
+export type FreelancerChat = {
+    id: string;
+    freelancerId: string;
+    title: string;
+    createdAt: string;
+    updatedAt: string;
+};
+
+export type JobChatMessage = {
+    id: string;
+    jobId: string;
+    clientId: string;
+    freelancerId: string;
+    senderId: string;
+    content: string;
+    createdAt: string;
 };
