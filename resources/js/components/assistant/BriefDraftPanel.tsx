@@ -10,7 +10,7 @@ import {
 } from '@/lib/brief';
 import type { BriefSectionKey } from '@/lib/brief';
 import { cn } from '@/lib/utils';
-import { updateBrief } from '@/services/dataService';
+import { finalizeBrief, updateBrief } from '@/services/dataService';
 import type { Brief, BriefDraft } from '@/types/models';
 
 type BriefDraftPanelProps = {
@@ -24,6 +24,7 @@ export function BriefDraftPanel({
 }: BriefDraftPanelProps) {
     const [isEditing, setIsEditing] = useState(false);
     const [copied, setCopied] = useState(false);
+    const [finalizing, setFinalizing] = useState(false);
     const [title, setTitle] = useState(brief.title);
     const [category, setCategory] = useState(brief.category);
     const [draft, setDraft] = useState<BriefDraft>(brief.draft);
@@ -108,6 +109,20 @@ export function BriefDraftPanel({
         }
 
         void saveBrief({ category: category.trim() });
+    }
+
+    async function handleFinalize(): Promise<void> {
+        if (finalizing || brief.status === 'finalized') {
+            return;
+        }
+
+        setFinalizing(true);
+        const updated = await finalizeBrief(brief.id);
+        setFinalizing(false);
+
+        if (updated) {
+            onBriefChange(updated);
+        }
     }
 
     return (
@@ -208,6 +223,20 @@ export function BriefDraftPanel({
                     const value = draft[section.key];
                     const filled = Boolean(value?.trim());
 
+                    async function handleFinalize(): Promise<void> {
+                        if (finalizing || brief.status === 'finalized') {
+                            return;
+                        }
+
+                        setFinalizing(true);
+                        const updated = await finalizeBrief(brief.id);
+                        setFinalizing(false);
+
+                        if (updated) {
+                            onBriefChange(updated);
+                        }
+                    }
+
                     return (
                         <section
                             key={section.key}
@@ -272,9 +301,15 @@ export function BriefDraftPanel({
                     <Button
                         variant="secondary"
                         size="md"
-                        className="pointer-events-auto"
+                        disabled={finalizing || brief.status === 'finalized'}
+                        onClick={() => void handleFinalize()}
+                        className="pointer-events-auto disabled:opacity-100"
                     >
-                        Finalisasi Draft
+                        {brief.status === 'finalized'
+                            ? 'Draft Terfinalisasi'
+                            : finalizing
+                              ? 'Memfinalisasi...'
+                              : 'Finalisasi Draft'}
                         <Check aria-hidden="true" className="size-4" />
                     </Button>
                 </div>

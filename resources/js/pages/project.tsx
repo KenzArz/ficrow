@@ -15,12 +15,13 @@ import { formatCompactCurrency } from '@/lib/format';
 import { getPaymentSummary, getProjectAccess } from '@/lib/kanban';
 import { projects as projectsRoute, room as roomRoute } from '@/routes';
 import {
+    approveDeliverable,
+    createTask,
     getDeliverablesByProjectId,
     getPaymentByProjectId,
     getProjectById,
     getProjects,
     getRooms,
-    createTask,
     getTasksByProjectId,
     getUsers,
     moveTask,
@@ -218,6 +219,25 @@ export default function ProjectPage() {
 
         if (updated) {
             setPayment(updated);
+            setProject((current) =>
+                current ? { ...current, status: 'Selesai' } : current,
+            );
+        }
+    }
+
+    async function handleApproveDeliverable(
+        deliverableId: string,
+    ): Promise<void> {
+        const result = await approveDeliverable(deliverableId);
+
+        if (result) {
+            setDeliverables((current) =>
+                current.map((item) =>
+                    item.id === deliverableId ? result.deliverable : item,
+                ),
+            );
+            setProject(result.project);
+            setSelectedDeliverable(result.deliverable);
         }
     }
 
@@ -283,6 +303,15 @@ export default function ProjectPage() {
                             onClose={() => setIsPanelCollapsed(true)}
                             onAskInChat={handleAskInChat}
                             onUpdateTask={handleUpdateTask}
+                            onTaskReplaced={(replaced) =>
+                                setTasks((current) =>
+                                    current.map((item) =>
+                                        item.id === replaced.id
+                                            ? replaced
+                                            : item,
+                                    ),
+                                )
+                            }
                         />
                     ) : null
                 }
@@ -334,6 +363,8 @@ export default function ProjectPage() {
             <DeliverableDialog
                 deliverable={selectedDeliverable}
                 coverImageUrl={project.coverImageUrl}
+                canApprove={isClient}
+                onApprove={handleApproveDeliverable}
                 onClose={() => setSelectedDeliverable(null)}
             />
 

@@ -1,4 +1,7 @@
 import aiResponsesJson from '@/data/aiResponses.json';
+import { calculateDaysRemaining } from '@/lib/format';
+import { apiJson, isBrowserRuntime } from '@/lib/http';
+import { getKanbanProgress } from '@/lib/kanban';
 import {
     createOffer,
     getBriefById,
@@ -9,8 +12,6 @@ import {
     getUsers,
     updateBrief,
 } from '@/services/dataService';
-import { calculateDaysRemaining } from '@/lib/format';
-import { getKanbanProgress } from '@/lib/kanban';
 import type {
     AiChatResponse,
     AiToolCall,
@@ -50,6 +51,23 @@ export async function sendAssistantMessage(input: {
     message: string;
     candidateId?: string | null;
 }): Promise<AiChatResponse> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<AiChatResponse>(
+            `/api/ai/briefs/${input.briefId}/chat`,
+            {
+                method: 'POST',
+                body: {
+                    message: input.message,
+                    candidateId: input.candidateId ?? null,
+                },
+            },
+        );
+
+        if (result.ok && result.data) {
+            return result.data;
+        }
+    }
+
     if (input.candidateId) {
         return {
             message:
@@ -82,6 +100,20 @@ export async function updateBriefDraft(input: {
     briefId: string;
     draft: Partial<BriefDraft>;
 }): Promise<AiToolResponse<{ brief: Brief }>> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<AiToolResponse<{ brief: Brief }>>(
+            `/api/ai/briefs/${input.briefId}/draft`,
+            {
+                method: 'POST',
+                body: { draft: input.draft },
+            },
+        );
+
+        if (result.data) {
+            return result.data;
+        }
+    }
+
     const brief = await getBriefById(input.briefId);
 
     if (!brief) {
@@ -172,6 +204,33 @@ export async function recommendFreelancers(input: {
         }>;
     }>
 > {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<
+            AiToolResponse<{
+                briefId: string;
+                freelancers: Array<{
+                    freelancerId: string;
+                    fullName: string;
+                    title: string;
+                    matchPercentage: number;
+                    matchReason: string;
+                    priceFrom: number;
+                    rating: number;
+                    reviewCount: number;
+                    projectCount: number;
+                    skills: string[];
+                }>;
+            }>
+        >(`/api/ai/briefs/${input.briefId}/recommend-freelancers`, {
+            method: 'POST',
+            body: { limit: input.limit ?? 4 },
+        });
+
+        if (result.data) {
+            return result.data;
+        }
+    }
+
     const brief = await getBriefById(input.briefId);
 
     if (!brief) {
@@ -251,6 +310,20 @@ export async function sendOffer(input: {
     durationDays: number;
     approvedByClient: boolean;
 }): Promise<AiToolResponse<{ offer: Offer }>> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<AiToolResponse<{ offer: Offer }>>(
+            '/api/ai/offers/send',
+            {
+                method: 'POST',
+                body: input,
+            },
+        );
+
+        if (result.data) {
+            return result.data;
+        }
+    }
+
     const brief = await getBriefById(input.briefId);
 
     if (!brief) {
@@ -347,6 +420,19 @@ export async function recommendBoardTasks(input: {
     projectId: string;
     now?: Date;
 }): Promise<AiToolResponse<BoardRecommendation>> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<AiToolResponse<BoardRecommendation>>(
+            `/api/ai/projects/${input.projectId}/board-recommendation`,
+            {
+                method: 'POST',
+            },
+        );
+
+        if (result.data) {
+            return result.data;
+        }
+    }
+
     const [project, tasks] = await Promise.all([
         getProjectById(input.projectId),
         getTasksByProjectId(input.projectId),

@@ -10,6 +10,7 @@ import projectsJson from '@/data/projects.json';
 import roomsJson from '@/data/rooms.json';
 import tasksJson from '@/data/tasks.json';
 import usersJson from '@/data/users.json';
+import { apiJson, apiUpload, isBrowserRuntime } from '@/lib/http';
 import { getKanbanProgress, nextTaskCode } from '@/lib/kanban';
 import type {
     AppUser,
@@ -69,14 +70,32 @@ function withTaskProgress(project: Project): Project {
 }
 
 export async function getUsers(): Promise<AppUser[]> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<AppUser[]>('/api/users');
+
+        return result.ok && result.data ? result.data : [];
+    }
+
     return copy(users);
 }
 
 export async function getFreelancers(): Promise<Freelancer[]> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Freelancer[]>('/api/freelancers');
+
+        return result.ok && result.data ? result.data : [];
+    }
+
     return copy(freelancers);
 }
 
 export async function getBriefs(): Promise<Brief[]> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Brief[]>('/api/briefs');
+
+        return result.ok && result.data ? result.data : [];
+    }
+
     return copy(
         [...briefs].sort((first, second) =>
             second.updatedAt.localeCompare(first.updatedAt),
@@ -84,11 +103,65 @@ export async function getBriefs(): Promise<Brief[]> {
     );
 }
 
+export async function createBrief(input?: {
+    title?: string;
+    category?: string;
+    summary?: string;
+}): Promise<Brief | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Brief>('/api/briefs', {
+            method: 'POST',
+            body: input ?? {},
+        });
+
+        return result.ok ? result.data : null;
+    }
+
+    const now = new Date().toISOString();
+    const created: Brief = {
+        id: crypto.randomUUID(),
+        title: input?.title ?? 'Brief Proyek Baru',
+        clientId: users[0]?.id ?? '',
+        category: input?.category ?? 'Umum',
+        status: 'draft',
+        finalizedAt: null,
+        draft: {
+            summary: input?.summary ?? null,
+            scope: null,
+            outOfScope: null,
+            audience: null,
+            estimate: null,
+            deliverables: null,
+            assets: null,
+        },
+        createdAt: now,
+        updatedAt: now,
+    };
+
+    briefs = [created, ...briefs];
+
+    return copy(created);
+}
+
 export async function getBriefById(briefId: string): Promise<Brief | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Brief>(`/api/briefs/${briefId}`);
+
+        return result.ok ? result.data : null;
+    }
+
     return copy(briefs.find((brief) => brief.id === briefId) ?? null);
 }
 
 export async function getCandidates(briefId: string): Promise<Candidate[]> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Candidate[]>(
+            `/api/briefs/${briefId}/candidates`,
+        );
+
+        return result.ok && result.data ? result.data : [];
+    }
+
     return copy(
         candidates.filter((candidate) => candidate.briefId === briefId),
     );
@@ -98,6 +171,25 @@ export async function getOffers(filters?: {
     clientId?: string;
     freelancerId?: string;
 }): Promise<Offer[]> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Offer[]>('/api/offers');
+        const list = result.ok && result.data ? result.data : [];
+
+        return list.filter((offer) => {
+            if (filters?.clientId && offer.clientId !== filters.clientId) {
+                return false;
+            }
+            if (
+                filters?.freelancerId &&
+                offer.freelancerId !== filters.freelancerId
+            ) {
+                return false;
+            }
+
+            return true;
+        });
+    }
+
     return copy(
         offers.filter((offer) => {
             if (filters?.clientId && offer.clientId !== filters.clientId) {
@@ -120,6 +212,25 @@ export async function getProjects(filters?: {
     clientId?: string;
     freelancerId?: string;
 }): Promise<Project[]> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Project[]>('/api/projects');
+        const list = result.ok && result.data ? result.data : [];
+
+        return list.filter((project) => {
+            if (filters?.clientId && project.clientId !== filters.clientId) {
+                return false;
+            }
+            if (
+                filters?.freelancerId &&
+                project.freelancerId !== filters.freelancerId
+            ) {
+                return false;
+            }
+
+            return true;
+        });
+    }
+
     return copy(
         projects
             .filter((project) => {
@@ -146,6 +257,12 @@ export async function getProjects(filters?: {
 export async function getProjectById(
     projectId: string,
 ): Promise<Project | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Project>(`/api/projects/${projectId}`);
+
+        return result.ok ? result.data : null;
+    }
+
     const project = projects.find((item) => item.id === projectId);
 
     return project ? copy(withTaskProgress(project)) : null;
@@ -154,12 +271,28 @@ export async function getProjectById(
 export async function getTasksByProjectId(
     projectId: string,
 ): Promise<KanbanTask[]> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<KanbanTask[]>(
+            `/api/projects/${projectId}/tasks`,
+        );
+
+        return result.ok && result.data ? result.data : [];
+    }
+
     return copy(tasks.filter((task) => task.projectId === projectId));
 }
 
 export async function getDeliverablesByProjectId(
     projectId: string,
 ): Promise<Deliverable[]> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Deliverable[]>(
+            `/api/projects/${projectId}/deliverables`,
+        );
+
+        return result.ok && result.data ? result.data : [];
+    }
+
     return copy(
         deliverables
             .filter((deliverable) => deliverable.projectId === projectId)
@@ -169,19 +302,56 @@ export async function getDeliverablesByProjectId(
     );
 }
 
+export async function approveDeliverable(
+    deliverableId: string,
+): Promise<{ deliverable: Deliverable; project: Project } | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<{
+            deliverable: Deliverable;
+            project: Project;
+        }>(`/api/deliverables/${deliverableId}/approve`, {
+            method: 'POST',
+        });
+
+        return result.ok ? result.data : null;
+    }
+
+    return null;
+}
+
 export async function getPaymentByProjectId(
     projectId: string,
 ): Promise<ProjectPayment | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<ProjectPayment | null>(
+            `/api/projects/${projectId}/payment`,
+        );
+
+        return result.ok ? result.data : null;
+    }
+
     return copy(
         payments.find((payment) => payment.projectId === projectId) ?? null,
     );
 }
 
 export async function getRoomById(roomId: string): Promise<Room | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Room>(`/api/rooms/${roomId}`);
+
+        return result.ok ? result.data : null;
+    }
+
     return copy(rooms.find((room) => room.id === roomId) ?? null);
 }
 
 export async function getRooms(filters?: { userId?: string }): Promise<Room[]> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Room[]>('/api/rooms');
+
+        return result.ok && result.data ? result.data : [];
+    }
+
     return copy(
         rooms.filter((room) => {
             if (!filters?.userId) {
@@ -200,6 +370,21 @@ export async function getMessages(filters: {
     roomId?: string;
     briefId?: string;
 }): Promise<Message[]> {
+    if (isBrowserRuntime()) {
+        const params = new URLSearchParams();
+        if (filters.roomId) {
+            params.set('roomId', filters.roomId);
+        }
+        if (filters.briefId) {
+            params.set('briefId', filters.briefId);
+        }
+        const result = await apiJson<Message[]>(
+            `/api/messages?${params.toString()}`,
+        );
+
+        return result.ok && result.data ? result.data : [];
+    }
+
     return copy(
         messages
             .filter((message) => {
@@ -220,12 +405,26 @@ export async function getMessages(filters: {
 }
 
 export async function getContracts(): Promise<Contract[]> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Contract[]>('/api/contracts');
+
+        return result.ok && result.data ? result.data : [];
+    }
+
     return copy(contracts);
 }
 
 export async function getContractByRoomId(
     roomId: string,
 ): Promise<Contract | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Contract | null>(
+            `/api/rooms/${roomId}/contract`,
+        );
+
+        return result.ok ? result.data : null;
+    }
+
     return copy(
         contracts.find((contract) => contract.roomId === roomId) ?? null,
     );
@@ -239,6 +438,15 @@ export async function updateBrief(
         draft?: Partial<BriefDraft>;
     },
 ): Promise<Brief | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Brief>(`/api/briefs/${briefId}`, {
+            method: 'PATCH',
+            body: patch,
+        });
+
+        return result.ok ? result.data : null;
+    }
+
     const brief = briefs.find((item) => item.id === briefId);
 
     if (!brief) {
@@ -261,9 +469,44 @@ export async function updateBrief(
     return copy(updated);
 }
 
+export async function finalizeBrief(briefId: string): Promise<Brief | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Brief>(`/api/briefs/${briefId}/finalize`, {
+            method: 'POST',
+        });
+
+        return result.ok ? result.data : null;
+    }
+
+    const brief = briefs.find((item) => item.id === briefId);
+    if (!brief) {
+        return null;
+    }
+
+    const updated: Brief = {
+        ...brief,
+        status: 'finalized',
+        finalizedAt: new Date().toISOString(),
+    };
+    briefs = briefs.map((item) => (item.id === briefId ? updated : item));
+
+    return copy(updated);
+}
+
 export async function selectCandidate(
     candidateId: string,
 ): Promise<Candidate | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Candidate>(
+            `/api/candidates/${candidateId}/select`,
+            {
+                method: 'POST',
+            },
+        );
+
+        return result.ok ? result.data : null;
+    }
+
     const selected = candidates.find(
         (candidate) => candidate.id === candidateId,
     );
@@ -292,6 +535,17 @@ export async function selectCandidate(
 export async function createOffer(
     input: Omit<Offer, 'id' | 'status' | 'sentAt' | 'respondedAt' | 'roomId'>,
 ): Promise<Offer> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Offer>('/api/offers', {
+            method: 'POST',
+            body: input,
+        });
+
+        if (result.ok && result.data) {
+            return result.data;
+        }
+    }
+
     const offer: Offer = {
         ...input,
         id: crypto.randomUUID(),
@@ -321,6 +575,23 @@ export async function updateOfferStatus(
     offerId: string,
     status: 'Diterima' | 'Ditolak',
 ): Promise<Offer | null> {
+    if (isBrowserRuntime()) {
+        if (status === 'Ditolak') {
+            const result = await apiJson<Offer>(
+                `/api/offers/${offerId}/reject`,
+                {
+                    method: 'POST',
+                },
+            );
+
+            return result.ok ? result.data : null;
+        }
+
+        const accepted = await acceptOffer(offerId);
+
+        return accepted?.offer ?? null;
+    }
+
     const offer = offers.find((item) => item.id === offerId);
 
     if (!offer) {
@@ -341,6 +612,17 @@ export async function updateOfferStatus(
 export async function acceptOffer(
     offerId: string,
 ): Promise<{ offer: Offer; room: Room } | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<{ offer: Offer; room: Room }>(
+            `/api/offers/${offerId}/accept`,
+            {
+                method: 'POST',
+            },
+        );
+
+        return result.ok ? result.data : null;
+    }
+
     const offer = offers.find((item) => item.id === offerId);
 
     if (!offer) {
@@ -398,6 +680,23 @@ export async function sendMessage(input: {
     imageUrl?: string | null;
     candidateId?: string | null;
 }): Promise<Message> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Message>('/api/messages', {
+            method: 'POST',
+            body: {
+                roomId: input.roomId ?? null,
+                briefId: input.briefId ?? null,
+                content: input.content,
+                imageUrl: input.imageUrl ?? null,
+                candidateId: input.candidateId ?? null,
+            },
+        });
+
+        if (result.ok && result.data) {
+            return result.data;
+        }
+    }
+
     const createdAt = new Date().toISOString();
     const message: Message = {
         id: crypto.randomUUID(),
@@ -425,6 +724,14 @@ export async function sendMessage(input: {
 }
 
 export async function markRoomRead(roomId: string): Promise<Room | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Room>(`/api/rooms/${roomId}/read`, {
+            method: 'POST',
+        });
+
+        return result.ok ? result.data : null;
+    }
+
     const room = rooms.find((item) => item.id === roomId);
 
     if (!room) {
@@ -443,6 +750,17 @@ export async function updateContract(
         Pick<Contract, 'clientApproved' | 'freelancerApproved' | 'status'>
     >,
 ): Promise<Contract | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<Contract>(
+            `/api/contracts/${contractId}/approve`,
+            {
+                method: 'POST',
+            },
+        );
+
+        return result.ok ? result.data : null;
+    }
+
     const contract = contracts.find((item) => item.id === contractId);
 
     if (!contract) {
@@ -465,6 +783,26 @@ export async function updateContract(
     return copy(updated);
 }
 
+export async function payContractDp(contractId: string): Promise<{
+    contract: Contract;
+    payment: ProjectPayment;
+    project: Project;
+} | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<{
+            contract: Contract;
+            payment: ProjectPayment;
+            project: Project;
+        }>(`/api/contracts/${contractId}/pay-dp`, {
+            method: 'POST',
+        });
+
+        return result.ok ? result.data : null;
+    }
+
+    return null;
+}
+
 export async function createTask(input: {
     projectId: string;
     title: string;
@@ -479,6 +817,28 @@ export async function createTask(input: {
     assigneeId: string;
     actorId?: string;
 }): Promise<KanbanTask | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<KanbanTask>(
+            `/api/projects/${input.projectId}/tasks`,
+            {
+                method: 'POST',
+                body: {
+                    title: input.title,
+                    description: input.description,
+                    status: input.status,
+                    priority: input.priority,
+                    dueDate: input.dueDate,
+                    labels: input.labels,
+                    checklist: input.checklist,
+                    links: input.links ?? [],
+                    attachments: input.attachments ?? [],
+                },
+            },
+        );
+
+        return result.ok ? result.data : null;
+    }
+
     const project = projects.find((item) => item.id === input.projectId);
 
     if (!project) {
@@ -552,6 +912,15 @@ export async function updateTask(
     >,
     actorId?: string,
 ): Promise<KanbanTask | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<KanbanTask>(`/api/tasks/${taskId}`, {
+            method: 'PATCH',
+            body: patch,
+        });
+
+        return result.ok ? result.data : null;
+    }
+
     const task = tasks.find((item) => item.id === taskId);
 
     if (!task) {
@@ -589,6 +958,15 @@ export async function moveTask(
     status: TaskStatus,
     actorId?: string,
 ): Promise<KanbanTask | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<KanbanTask>(`/api/tasks/${taskId}/move`, {
+            method: 'PATCH',
+            body: { status },
+        });
+
+        return result.ok ? result.data : null;
+    }
+
     return updateTask(taskId, { status }, actorId);
 }
 
@@ -597,6 +975,18 @@ export async function toggleTaskChecklistItem(
     itemId: string,
     done: boolean,
 ): Promise<KanbanTask | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<KanbanTask>(
+            `/api/tasks/${taskId}/checklist/${itemId}`,
+            {
+                method: 'PATCH',
+                body: { done },
+            },
+        );
+
+        return result.ok ? result.data : null;
+    }
+
     const task = tasks.find((item) => item.id === taskId);
 
     if (!task) {
@@ -610,9 +1000,58 @@ export async function toggleTaskChecklistItem(
     return updateTask(taskId, { checklist });
 }
 
+export async function uploadTaskAttachments(
+    taskId: string,
+    files: File[],
+): Promise<KanbanTask | null> {
+    if (!isBrowserRuntime() || files.length === 0) {
+        return null;
+    }
+
+    const formData = new FormData();
+    for (const file of files) {
+        formData.append('files[]', file);
+    }
+
+    const result = await apiUpload<{ task: KanbanTask }>(
+        `/api/tasks/${taskId}/attachments`,
+        formData,
+    );
+
+    return result.ok && result.data ? result.data.task : null;
+}
+
+export async function deleteTaskAttachment(
+    attachmentId: string,
+): Promise<KanbanTask | null> {
+    if (!isBrowserRuntime()) {
+        return null;
+    }
+
+    const result = await apiJson<{ task: KanbanTask }>(
+        `/api/attachments/${attachmentId}`,
+        {
+            method: 'DELETE',
+        },
+    );
+
+    return result.ok && result.data ? result.data.task : null;
+}
+
 export async function payProjectFinal(
     projectId: string,
 ): Promise<ProjectPayment | null> {
+    if (isBrowserRuntime()) {
+        const result = await apiJson<ProjectPayment>(
+            `/api/projects/${projectId}/payment/final`,
+            {
+                method: 'POST',
+            },
+        );
+
+        return result.ok ? result.data : null;
+    }
+
     const payment = payments.find((item) => item.projectId === projectId);
 
     if (!payment) {

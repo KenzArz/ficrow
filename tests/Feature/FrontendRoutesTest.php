@@ -1,9 +1,24 @@
 <?php
 
+use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-test('renders inertia pages', function (string $uri, string $component) {
-    $this->get($uri)
+test('redirects guests to login for protected inertia pages', function (string $uri) {
+    $this->get($uri)->assertRedirect(route('login'));
+})->with([
+    'dashboard' => ['/dashboard'],
+    'projects' => ['/proyek'],
+    'project' => ['/proyek/d53cca87-6540-45bd-ba67-5473fa47de71'],
+    'assistant' => ['/asisten'],
+    'room' => ['/room/bad7572b-3752-43a2-9f75-653abadcb3c5'],
+]);
+
+test('renders inertia pages for authenticated users', function (string $uri, string $component) {
+    $this->withoutVite();
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get($uri)
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page->component($component));
 })->with([
@@ -20,7 +35,9 @@ test('renders inertia pages', function (string $uri, string $component) {
 ]);
 
 test('rejects non-uuid-v4 ids', function (string $uri) {
-    $this->get($uri)->assertNotFound();
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->get($uri)->assertNotFound();
 })->with([
     'project with short id' => ['/proyek/proyek-1'],
     'project with non-v4 uuid' => ['/proyek/d53cca87-6540-1a89-ba67-5473fa47de71'],

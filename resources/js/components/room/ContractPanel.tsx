@@ -17,7 +17,7 @@ import {
     getContractPayments,
 } from '@/lib/contract';
 import { formatCurrency, formatDate } from '@/lib/format';
-import { updateContract } from '@/services/dataService';
+import { payContractDp, updateContract } from '@/services/dataService';
 import type { AppUser, Contract } from '@/types/models';
 
 type ContractPanelProps = {
@@ -37,11 +37,12 @@ export function ContractPanel({
 }: ContractPanelProps) {
     const [copied, setCopied] = useState(false);
     const [submitting, setSubmitting] = useState(false);
-    const [dpPaid, setDpPaid] = useState(false);
+    const [payingDp, setPayingDp] = useState(false);
+    const [dpPaid, setDpPaid] = useState(Boolean(contract?.dpPaid));
 
     useEffect(() => {
-        setDpPaid(false);
-    }, [contract?.id]);
+        setDpPaid(Boolean(contract?.dpPaid));
+    }, [contract?.id, contract?.dpPaid]);
 
     if (!contract || !client || !freelancer) {
         return null;
@@ -77,6 +78,21 @@ export function ContractPanel({
 
         if (updated) {
             onContractChange(updated);
+        }
+    }
+
+    async function handlePayDp(): Promise<void> {
+        if (!contract || !isClient || dpPaid || payingDp) {
+            return;
+        }
+
+        setPayingDp(true);
+        const result = await payContractDp(contract.id);
+        setPayingDp(false);
+
+        if (result) {
+            setDpPaid(true);
+            onContractChange(result.contract);
         }
     }
 
@@ -290,15 +306,25 @@ export function ContractPanel({
                         <Check aria-hidden="true" className="size-4" />
                         DP Dibayar
                     </Button>
+                ) : isClient ? (
+                    <Button
+                        variant="secondary"
+                        size="md"
+                        disabled={payingDp}
+                        className="pointer-events-auto"
+                        onClick={() => void handlePayDp()}
+                    >
+                        {payingDp ? 'Memproses DP...' : 'Bayar DP (40%)'}
+                        <ChevronRight aria-hidden="true" className="size-4" />
+                    </Button>
                 ) : (
                     <Button
                         variant="secondary"
                         size="md"
+                        disabled
                         className="pointer-events-auto"
-                        onClick={() => setDpPaid(true)}
                     >
-                        Bayar DP (40%)
-                        <ChevronRight aria-hidden="true" className="size-4" />
+                        Menunggu DP Klien
                     </Button>
                 )}
             </div>

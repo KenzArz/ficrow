@@ -1,67 +1,141 @@
 import { router } from '@inertiajs/react';
 import { createContext, use, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import { apiJson, isBrowserRuntime } from '@/lib/http';
 import { login } from '@/routes';
-import type { AppUser } from '@/types/models';
-
-const STORAGE_KEY = 'ficrow.session';
+import type { AppUser, UserRole } from '@/types/models';
 
 type AuthContextValue = {
     user: AppUser | null;
     isHydrated: boolean;
-    login: (user: AppUser) => void;
-    logout: () => void;
+    login: (user: AppUser) => Promise<boolean>;
+    loginWithCredentials: (
+        email: string,
+        password: string,
+    ) => Promise<{ ok: boolean; error?: string }>;
+    registerAccount: (input: {
+        fullName: string;
+        role: UserRole;
+        email: string;
+        password: string;
+        passwordConfirmation: string;
+    }) => Promise<{ ok: boolean; error?: string }>;
+    logout: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
-
-function readStoredUser(): AppUser | null {
-    if (typeof window === 'undefined') {
-        return null;
-    }
-
-    try {
-        const stored = window.localStorage.getItem(STORAGE_KEY);
-
-        if (!stored) {
-            return null;
-        }
-
-        const user = JSON.parse(stored) as Partial<AppUser>;
-
-        if (
-            typeof user.id === 'string' &&
-            typeof user.fullName === 'string' &&
-            typeof user.preferredName === 'string' &&
-            (user.role === 'Klien' || user.role === 'Freelancer') &&
-            typeof user.avatarUrl === 'string'
-        ) {
-            return user as AppUser;
-        }
-    } catch {
-        return null;
-    }
-
-    return null;
-}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<AppUser | null>(null);
     const [isHydrated, setIsHydrated] = useState(false);
 
     useEffect(() => {
-        setUser(readStoredUser());
-        setIsHydrated(true);
+        if (!isBrowserRuntime()) {
+            setIsHydrated(true);
+
+            return;
+        }
+
+        let active = true;
+
+        void apiJson<{ user: AppUser | null }>('/api/me').then((result) => {
+            if (!active) {
+                return;
+            }
+
+            setUser(result.ok && result.data ? result.data.user : null);
+            setIsHydrated(true);
+        });
+
+        return () => {
+            active = false;
+        };
     }, []);
 
-    function handleLogin(nextUser: AppUser): void {
-        setUser(nextUser);
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextUser));
+    async function handleLogin(nextUser: AppUser): Promise<boolean> {
+        if (!isBrowserRuntime()) {
+            setUser(nextUser);
+
+            return true;
+        }
+
+        const result = await apiJson<{ user: AppUser }>('/login', {
+            method: 'POST',
+            body: { user_id: nextUser.id },
+        });
+
+        if (result.ok && result.data?.user) {
+            setUser(result.data.user);
+
+            return true;
+        }
+
+        return false;
     }
 
-    function handleLogout(): void {
+    async function handleLoginWithCredentials(
+        email: string,
+        password: string,
+    ): Promise<{ ok: boolean; error?: string }> {
+        const result = await apiJson<{
+            user?: AppUser;
+            message?: string;
+        }>('/login', {
+            method: 'POST',
+            body: { email, password, remember: true },
+        });
+
+        if (result.ok && result.data?.user) {
+            setUser(result.data.user);
+
+            return { ok: true };
+        }
+
+        return {
+            ok: false,
+            error: result.data?.message ?? 'Email atau kata sandi tidak valid.',
+        };
+    }
+
+    async function handleRegisterAccount(input: {
+        fullName: string;
+        role: UserRole;
+        email: string;
+        password: string;
+        passwordConfirmation: string;
+    }): Promise<{ ok: boolean; error?: string }> {
+        const result = await apiJson<{
+            user?: AppUser;
+            message?: string;
+        }>('/register', {
+            method: 'POST',
+            body: {
+                full_name: input.fullName,
+                role: input.role,
+                email: input.email,
+                password: input.password,
+                password_confirmation: input.passwordConfirmation,
+            },
+        });
+
+        if (result.ok && result.data?.user) {
+            setUser(result.data.user);
+
+            return { ok: true };
+        }
+
+        return {
+            ok: false,
+            error: result.data?.message ?? 'Pendaftaran akun gagal.',
+        };
+    }
+
+    async function handleLogout(): Promise<void> {
+        if (isBrowserRuntime()) {
+            await apiJson('/logout', { method: 'POST' });
+        }
+
         setUser(null);
-        window.localStorage.removeItem(STORAGE_KEY);
     }
 
     return (
@@ -70,6 +144,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 user,
                 isHydrated,
                 login: handleLogin,
+                loginWithCredentials: handleLoginWithCredentials,
+                registerAccount: handleRegisterAccount,
                 logout: handleLogout,
             }}
         >
