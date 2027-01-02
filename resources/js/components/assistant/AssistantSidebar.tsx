@@ -87,7 +87,7 @@ export function AssistantSidebar({
                                 href={assistant.url(brief.id)}
                                 aria-current={active ? 'page' : undefined}
                                 className={cn(
-                                    'flex h-9 items-center gap-2 rounded-sm px-3 text-caption transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none',
+                                    'flex min-h-10 items-center gap-2 rounded-sm px-3 py-2 text-small transition-colors focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none',
                                     active
                                         ? 'bg-surface-overlay text-text-primary'
                                         : 'text-text-secondary hover:bg-surface-raised hover:text-text-primary',

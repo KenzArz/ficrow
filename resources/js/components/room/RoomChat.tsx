@@ -156,7 +156,7 @@ export function RoomChat({
             </div>
 
             <div className="shrink-0 px-6 pb-10">
-                <div className="mb-3 flex [scrollbar-width:none] gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                <div className="mb-3 flex flex-wrap gap-2">
                     {replySuggestions.map((suggestion) => (
                         <button
                             key={suggestion}

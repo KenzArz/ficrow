@@ -72,7 +72,7 @@ export function ProjectCard({ project, freelancer }: ProjectCardProps) {
                             name={freelancer.fullName}
                             size="xs"
                         />
-                        <span className="truncate text-h5 font-medium text-text-primary">
+                        <span className="truncate text-body font-medium text-text-primary">
                             {freelancer.fullName}
                         </span>
                     </div>
@@ -87,7 +87,7 @@ export function ProjectCard({ project, freelancer }: ProjectCardProps) {
                         </StatusBadge>
 
                         {showProgress && (
-                            <span className="inline-flex items-center gap-1.5 text-body font-medium text-text-primary">
+                            <span className="inline-flex items-center gap-1.5 text-small font-medium text-text-primary">
                                 <svg
                                     aria-hidden="true"
                                     viewBox="0 0 16 16"

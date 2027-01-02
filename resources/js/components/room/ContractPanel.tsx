@@ -268,13 +268,12 @@ export function ContractPanel({
                 </section>
             </div>
 
-            <div className="pointer-events-none sticky bottom-4 z-10 mt-6 flex justify-center">
+            <div className="sticky bottom-0 z-10 -mx-6 mt-6 -mb-6 flex justify-center border-t border-border-default bg-surface-raised px-6 py-4">
                 {waiting ? (
                     <Button
                         variant="secondary"
                         size="md"
                         disabled={currentUserApproved || submitting}
-                        className="pointer-events-auto"
                         onClick={() => void handleApprove()}
                     >
                         Setujui Kontrak
@@ -285,7 +284,7 @@ export function ContractPanel({
                         variant="secondary"
                         size="md"
                         disabled
-                        className="pointer-events-auto disabled:opacity-100"
+                        className="disabled:opacity-100"
                     >
                         <Check aria-hidden="true" className="size-4" />
                         DP Dibayar
@@ -294,7 +293,6 @@ export function ContractPanel({
                     <Button
                         variant="secondary"
                         size="md"
-                        className="pointer-events-auto"
                         onClick={() => setDpPaid(true)}
                     >
                         Bayar DP (40%)
