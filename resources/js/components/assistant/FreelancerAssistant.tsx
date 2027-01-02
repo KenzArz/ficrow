@@ -54,7 +54,6 @@ export default function FreelancerAssistant() {
     const [isCreatingChat, setIsCreatingChat] = useState(false);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isPanelCollapsed, setIsPanelCollapsed] = useState(false);
-    const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
     const [reloadKey, setReloadKey] = useState(0);
 
     useEffect(() => {
@@ -72,7 +71,6 @@ export default function FreelancerAssistant() {
         setChat(null);
         setMessages([]);
         setIsPanelCollapsed(false);
-        setSelectedJobId(null);
 
         async function load(): Promise<void> {
             try {
@@ -318,8 +316,6 @@ export default function FreelancerAssistant() {
                         ? `Saya menemukan ${matchedJobs.length} lowongan yang sedang terbuka. Daftarnya tersedia di panel kanan.`
                         : 'Belum ada lowongan terbuka yang cocok dengan pencarian Anda.';
 
-                setSelectedJobId(null);
-
                 if (matchedJobs.length > 0) {
                     setIsPanelCollapsed(false);
                     setJobs((current) => {
@@ -383,9 +379,6 @@ export default function FreelancerAssistant() {
                             applicationsByJobId={applicationsByJobId}
                             jobChatMessages={jobChatMessages}
                             currentUserId={user.id}
-                            selectedJobId={selectedJobId}
-                            onSelectJob={setSelectedJobId}
-                            onBack={() => setSelectedJobId(null)}
                             onApply={handleApplyJob}
                             onSendJobChatMessage={handleSendJobChatMessage}
                             onCreateRoom={handleCreateRoom}
@@ -395,7 +388,6 @@ export default function FreelancerAssistant() {
                 }
                 isSidebarCollapsed={isSidebarCollapsed}
                 isPanelCollapsed={isPanelCollapsed || !showPanel}
-                panelMode="split"
             >
                 {isLoading ? (
                     <div

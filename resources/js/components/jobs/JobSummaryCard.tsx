@@ -11,12 +11,14 @@ import {
     formatDateTime,
     formatDurationDays,
 } from '@/lib/format';
+import { cn } from '@/lib/utils';
 import type { AppUser, JobApplication, JobPost } from '@/types/models';
 
 type JobSummaryCardProps = {
     job: JobPost;
     client?: AppUser;
     application?: JobApplication;
+    compact?: boolean;
 };
 
 const detailItemClassName =
@@ -26,10 +28,16 @@ export function JobSummaryCard({
     job,
     client,
     application,
+    compact = false,
 }: JobSummaryCardProps) {
     return (
-        <article className="flex flex-col gap-4 rounded-card border border-border-default bg-surface-elevated p-5">
-            <div className="flex flex-col gap-3">
+        <article
+            className={cn(
+                'flex flex-col rounded-card border border-border-default bg-surface-elevated',
+                compact ? 'gap-3 p-4' : 'gap-4 p-5',
+            )}
+        >
+            <div className={cn('flex flex-col', compact ? 'gap-2' : 'gap-3')}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex h-6 items-center rounded-pill border border-border-strong bg-surface-raised px-2.5 text-caption text-text-secondary">
                         {job.category}
@@ -46,7 +54,12 @@ export function JobSummaryCard({
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                    <h1 className="font-heading text-h4 font-semibold text-text-primary">
+                    <h1
+                        className={cn(
+                            'font-heading font-semibold text-text-primary',
+                            compact ? 'text-h5' : 'text-h4',
+                        )}
+                    >
                         {job.title}
                     </h1>
                     {client && (
@@ -90,7 +103,14 @@ export function JobSummaryCard({
 
             {job.skills.length > 0 && <SkillPills skills={job.skills} wrap />}
 
-            <div className="grid grid-cols-1 gap-x-6 gap-y-2 rounded-sm bg-surface-page px-4 py-3 sm:grid-cols-2">
+            <div
+                className={cn(
+                    'grid grid-cols-1 rounded-sm bg-surface-page sm:grid-cols-2',
+                    compact
+                        ? 'gap-x-4 gap-y-1.5 px-3 py-2.5'
+                        : 'gap-x-6 gap-y-2 px-4 py-3',
+                )}
+            >
                 {application && (
                     <>
                         <div className={detailItemClassName}>
