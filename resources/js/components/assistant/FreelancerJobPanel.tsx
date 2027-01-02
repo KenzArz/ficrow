@@ -17,6 +17,7 @@ import {
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
+import { StatusBadge } from '@/components/ui/StatusBadge';
 import { formatCurrency, formatDate, formatDurationDays } from '@/lib/format';
 import { orderFreelancerAssistantJobs } from '@/lib/job';
 import { cn } from '@/lib/utils';
@@ -152,17 +153,20 @@ export function FreelancerJobPanel({
                                 application?.status === 'Diterima';
                             const isApplying =
                                 application?.status === 'Terkirim';
+                            const isViewed = viewedJobIds.includes(job.id);
+                            const isHighlighted =
+                                isAccepted ||
+                                isApplying ||
+                                (!application && isViewed);
 
                             return (
                                 <article
                                     key={job.id}
                                     className={cn(
-                                        'flex flex-col gap-3 rounded-card border p-4 transition-colors',
-                                        isAccepted
-                                            ? 'border-semantic-success-base/70 bg-semantic-success-tint/40 shadow-[0_12px_32px_-20px_var(--color-semantic-success-base)] ring-1 ring-semantic-success-base/20'
-                                            : isApplying
-                                              ? 'border-base-turquoise/70 bg-turquoise-900/25 shadow-[0_12px_32px_-20px_var(--color-base-turquoise)] ring-1 ring-base-turquoise/20'
-                                              : 'border-transparent bg-surface-elevated',
+                                        'flex flex-col gap-3 rounded-card border-l-4 bg-surface-elevated p-4 transition-colors',
+                                        isHighlighted
+                                            ? 'border-l-base-turquoise'
+                                            : 'border-l-transparent',
                                     )}
                                 >
                                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -170,12 +174,26 @@ export function FreelancerJobPanel({
                                             {job.category}
                                         </span>
                                         <div className="flex items-center gap-1.5">
-                                            {application && (
+                                            {application && !isApplying ? (
                                                 <ApplicationStatusBadge
                                                     status={application.status}
                                                     size="sm"
                                                 />
-                                            )}
+                                            ) : isApplying ? (
+                                                <StatusBadge
+                                                    tone="turquoise"
+                                                    size="sm"
+                                                >
+                                                    Sedang Dilamar
+                                                </StatusBadge>
+                                            ) : isViewed ? (
+                                                <StatusBadge
+                                                    tone="turquoise"
+                                                    size="sm"
+                                                >
+                                                    Sedang Dilihat
+                                                </StatusBadge>
+                                            ) : null}
                                             <JobStatusBadge
                                                 status={job.status}
                                                 size="sm"
