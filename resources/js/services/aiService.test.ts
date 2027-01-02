@@ -8,7 +8,13 @@ import {
     sendOffer,
     updateBriefDraft,
 } from './aiService';
-import { getBriefById, getTasksByProjectId } from './dataService';
+import {
+    acceptApplication,
+    getBriefById,
+    getJobPosts,
+    getMessages,
+    getTasksByProjectId,
+} from './dataService';
 
 const briefId = '4c8e128f-57b3-450c-9356-f590aadfca77';
 const partialBriefId = '0c9b33ae-2897-4eb9-98d5-293b7af90463';
@@ -343,5 +349,43 @@ describe('aiService', () => {
         });
 
         expect(approved.success).toBe(true);
+    });
+
+    it('excludes accepted jobs from new searches while keeping them in previous chats', async () => {
+        const now = new Date('2027-01-01T20:00:00+07:00');
+        const accepted = await acceptApplication(
+            '01bff3fc-2d2e-4240-9863-e47c2b9c0ff9',
+            clientId,
+            now,
+        );
+
+        expect(accepted.success).toBe(true);
+
+        const newSearch = await searchOpenJobs({ query: 'web', now });
+        expect(newSearch.success).toBe(true);
+        if (newSearch.success) {
+            expect(
+                newSearch.data.jobs.some(
+                    (job) => job.id === '43c8811b-30fb-472f-8a5c-c00fad2214b6',
+                ),
+            ).toBe(false);
+        }
+
+        const previousChatMessages = await getMessages({
+            chatId: 'c60deb33-e9b3-4ce2-b8ad-4c703151f584',
+        });
+        const previousAiMessage = previousChatMessages.find(
+            (message) => message.senderType === 'ai',
+        );
+        expect(previousAiMessage?.jobIds).toContain(
+            '43c8811b-30fb-472f-8a5c-c00fad2214b6',
+        );
+
+        const jobs = await getJobPosts(undefined, now);
+        expect(
+            jobs.find(
+                (job) => job.id === '43c8811b-30fb-472f-8a5c-c00fad2214b6',
+            )?.status,
+        ).toBe('Terisi');
     });
 });

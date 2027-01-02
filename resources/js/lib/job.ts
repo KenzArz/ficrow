@@ -315,6 +315,51 @@ export type JobSearchOptions = {
     now?: Date;
 };
 
+export function orderFreelancerAssistantJobs(
+    jobs: JobPost[],
+    applicationsByJobId: Map<string, JobApplication>,
+    viewedJobIds: string[] = [],
+): JobPost[] {
+    const viewedRank = new Map(
+        viewedJobIds.map((jobId, index) => [jobId, index] as const),
+    );
+    const originalRank = new Map(
+        jobs.map((job, index) => [job.id, index] as const),
+    );
+
+    return [...jobs].sort((first, second) => {
+        const firstApplication = applicationsByJobId.get(first.id);
+        const secondApplication = applicationsByJobId.get(second.id);
+        const firstAccepted = firstApplication?.status === 'Diterima';
+        const secondAccepted = secondApplication?.status === 'Diterima';
+
+        if (firstAccepted !== secondAccepted) {
+            return firstAccepted ? -1 : 1;
+        }
+
+        const firstViewed =
+            viewedRank.get(first.id) ?? Number.POSITIVE_INFINITY;
+        const secondViewed =
+            viewedRank.get(second.id) ?? Number.POSITIVE_INFINITY;
+
+        if (firstViewed !== secondViewed) {
+            return firstViewed - secondViewed;
+        }
+
+        const firstApplied = firstApplication?.status === 'Terkirim';
+        const secondApplied = secondApplication?.status === 'Terkirim';
+
+        if (firstApplied !== secondApplied) {
+            return firstApplied ? -1 : 1;
+        }
+
+        return (
+            (originalRank.get(first.id) ?? 0) -
+            (originalRank.get(second.id) ?? 0)
+        );
+    });
+}
+
 export function filterOpenJobs(
     jobs: JobPost[],
     options: JobSearchOptions,

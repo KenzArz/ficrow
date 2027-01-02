@@ -4,6 +4,7 @@ import {
     ChevronRight,
     CircleDollarSign,
     Clock,
+    MessageSquare,
     PanelRightClose,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -14,8 +15,11 @@ import {
     JobStatusBadge,
 } from '@/components/jobs/JobStatusBadge';
 import { Avatar } from '@/components/ui/Avatar';
+import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { formatCurrency, formatDate, formatDurationDays } from '@/lib/format';
+import { orderFreelancerAssistantJobs } from '@/lib/job';
+import { cn } from '@/lib/utils';
 import type {
     AppUser,
     JobApplication,
@@ -50,9 +54,46 @@ export function FreelancerJobPanel({
     onCollapse,
 }: FreelancerJobPanelProps) {
     const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
+    const [viewedJobIds, setViewedJobIds] = useState<string[]>([]);
+    const [openingRoomJobId, setOpeningRoomJobId] = useState<string | null>(
+        null,
+    );
+    const [roomError, setRoomError] = useState<string | null>(null);
     const selectedJob = selectedJobId
         ? (jobs.find((job) => job.id === selectedJobId) ?? null)
         : null;
+    const orderedJobs = orderFreelancerAssistantJobs(
+        jobs,
+        applicationsByJobId,
+        viewedJobIds,
+    );
+
+    function openJobDetail(jobId: string): void {
+        setViewedJobIds((current) => [
+            jobId,
+            ...current.filter((item) => item !== jobId),
+        ]);
+        setSelectedJobId(jobId);
+    }
+
+    async function handleOpenRoom(jobId: string): Promise<void> {
+        if (openingRoomJobId) {
+            return;
+        }
+
+        setOpeningRoomJobId(jobId);
+        setRoomError(null);
+
+        try {
+            const error = await onCreateRoom(jobId);
+
+            if (error) {
+                setRoomError(error);
+            }
+        } finally {
+            setOpeningRoomJobId(null);
+        }
+    }
 
     return (
         <div className="flex h-full min-h-0 flex-col">
@@ -96,14 +137,33 @@ export function FreelancerJobPanel({
                     </div>
                 ) : (
                     <div className="flex flex-col gap-4">
-                        {jobs.map((job) => {
+                        {roomError && (
+                            <p
+                                role="alert"
+                                className="rounded-card border border-semantic-error-base/40 bg-semantic-error-tint px-4 py-3 text-small text-semantic-error-shade"
+                            >
+                                {roomError}
+                            </p>
+                        )}
+                        {orderedJobs.map((job) => {
                             const client = usersById.get(job.clientId);
                             const application = applicationsByJobId.get(job.id);
+                            const isAccepted =
+                                application?.status === 'Diterima';
+                            const isApplying =
+                                application?.status === 'Terkirim';
 
                             return (
                                 <article
                                     key={job.id}
-                                    className="flex flex-col gap-3 rounded-card bg-surface-elevated p-4"
+                                    className={cn(
+                                        'flex flex-col gap-3 rounded-card border p-4 transition-colors',
+                                        isAccepted
+                                            ? 'border-semantic-success-base/70 bg-semantic-success-tint/40 shadow-[0_12px_32px_-20px_var(--color-semantic-success-base)] ring-1 ring-semantic-success-base/20'
+                                            : isApplying
+                                              ? 'border-base-turquoise/70 bg-turquoise-900/25 shadow-[0_12px_32px_-20px_var(--color-base-turquoise)] ring-1 ring-base-turquoise/20'
+                                              : 'border-transparent bg-surface-elevated',
+                                    )}
                                 >
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <span className="text-small text-text-secondary">
@@ -127,7 +187,7 @@ export function FreelancerJobPanel({
                                         <button
                                             type="button"
                                             onClick={() =>
-                                                setSelectedJobId(job.id)
+                                                openJobDetail(job.id)
                                             }
                                             className="self-start text-left font-heading text-body font-medium text-text-primary transition-colors hover:text-base-turquoise focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
                                         >
@@ -187,11 +247,32 @@ export function FreelancerJobPanel({
                                         </span>
                                     </div>
 
-                                    <div className="flex items-center justify-end">
+                                    <div className="flex flex-wrap items-center justify-end gap-2">
+                                        {isAccepted && (
+                                            <Button
+                                                variant="primary"
+                                                size="sm"
+                                                disabled={
+                                                    openingRoomJobId !== null
+                                                }
+                                                onClick={() =>
+                                                    void handleOpenRoom(job.id)
+                                                }
+                                            >
+                                                <MessageSquare
+                                                    aria-hidden="true"
+                                                    className="size-4"
+                                                    strokeWidth={1.75}
+                                                />
+                                                {openingRoomJobId === job.id
+                                                    ? 'Membuka...'
+                                                    : 'Buka Room'}
+                                            </Button>
+                                        )}
                                         <button
                                             type="button"
                                             onClick={() =>
-                                                setSelectedJobId(job.id)
+                                                openJobDetail(job.id)
                                             }
                                             className="inline-flex h-7 items-center justify-center gap-2 rounded-pill bg-surface-inverse px-3 text-small font-medium text-text-on-inverse transition-colors hover:bg-neutral-200 focus-visible:ring-2 focus-visible:ring-base-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-surface-elevated focus-visible:outline-none"
                                         >

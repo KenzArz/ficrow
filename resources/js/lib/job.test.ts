@@ -9,6 +9,7 @@ import {
     getJakartaDateString,
     getMatchingSkills,
     isClosesAtAfterToday,
+    orderFreelancerAssistantJobs,
     parseClosesAtInput,
     validateApplicationInput,
     validateJobPostInput,
@@ -203,5 +204,53 @@ describe('job utilities', () => {
         expect(
             filterOpenJobs(jobs, { query: '', minBudget: 2000000, now }),
         ).toEqual([]);
+    });
+
+    it('orders freelancer assistant jobs by accepted, viewed, and applied state', () => {
+        const jobs = ['first', 'second', 'third', 'accepted'].map((id) => ({
+            ...baseJob,
+            id,
+            title: id,
+        }));
+        const baseApplication: JobApplication = {
+            id: 'application',
+            jobId: 'third',
+            freelancerId: 'freelancer',
+            proposedAmount: 1000000,
+            message: '',
+            status: 'Terkirim',
+            roomId: null,
+            createdAt: '2026-12-31T09:00:00+07:00',
+        };
+        const applications = new Map<string, JobApplication>([
+            ['third', baseApplication],
+            [
+                'accepted',
+                {
+                    ...baseApplication,
+                    id: 'accepted-application',
+                    jobId: 'accepted',
+                    status: 'Diterima',
+                    roomId: 'room',
+                },
+            ],
+        ]);
+
+        expect(
+            orderFreelancerAssistantJobs(jobs, applications).map(
+                (job) => job.id,
+            ),
+        ).toEqual(['accepted', 'third', 'first', 'second']);
+        expect(
+            orderFreelancerAssistantJobs(jobs, applications, ['second']).map(
+                (job) => job.id,
+            ),
+        ).toEqual(['accepted', 'second', 'third', 'first']);
+        expect(
+            orderFreelancerAssistantJobs(jobs, applications, [
+                'third',
+                'second',
+            ]).map((job) => job.id),
+        ).toEqual(['accepted', 'third', 'second', 'first']);
     });
 });
