@@ -48,5 +48,65 @@
         "unreadCount": 1,
         "createdAt": "2026-12-28T11:00:00+07:00",
         "lastMessageAt": "2026-12-29T19:15:00+07:00"
+    },
+    {
+        "id": "86d42dce-43ba-4c03-85c3-b2cfd25c1161",
+        "projectId": "35db408d-759b-4ffe-a3f6-ceea847b5d86",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "projectTitle": "Analisis Data Penjualan",
+        "unreadCount": 0,
+        "createdAt": "2026-12-29T12:00:00+07:00",
+        "lastMessageAt": "2026-12-29T19:00:00+07:00"
+    },
+    {
+        "id": "1f3acf4a-4934-41e3-b37f-d74177884cb2",
+        "projectId": "e9a848f9-15ba-48a3-8866-e431a8438515",
+        "clientId": "9baabd7e-1f14-4d30-8364-a537f970992b",
+        "freelancerId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "projectTitle": "Landing Page Produk Kopi",
+        "unreadCount": 0,
+        "createdAt": "2026-12-20T10:00:00+07:00",
+        "lastMessageAt": "2026-12-29T20:00:00+07:00"
+    },
+    {
+        "id": "31028d89-b8b2-4918-a220-d612750ca997",
+        "projectId": "13de75df-2e3f-4a09-9621-ffb4727c2908",
+        "clientId": "9baabd7e-1f14-4d30-8364-a537f970992b",
+        "freelancerId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "projectTitle": "Konten Feed Instagram",
+        "unreadCount": 0,
+        "createdAt": "2026-12-18T09:00:00+07:00",
+        "lastMessageAt": "2026-12-29T21:00:00+07:00"
+    },
+    {
+        "id": "fa91a7a8-49cd-4f05-b06e-96d9d7d92452",
+        "projectId": "f7de756e-3e54-4005-af1d-b73a0064c259",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "projectTitle": "Website Katalog Batik Digital",
+        "unreadCount": 0,
+        "createdAt": "2026-12-21T10:00:00+07:00",
+        "lastMessageAt": "2026-12-29T14:00:00+07:00"
+    },
+    {
+        "id": "1f713056-8d8d-4900-93fd-c9a97d0d294c",
+        "projectId": "e0e216ff-c5f6-46aa-9e27-a2d2c3d87905",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "projectTitle": "Desain Kemasan Produk UMKM",
+        "unreadCount": 0,
+        "createdAt": "2026-12-22T09:00:00+07:00",
+        "lastMessageAt": "2026-12-29T13:00:00+07:00"
+    },
+    {
+        "id": "b5d9a907-4015-4ff5-ae5b-88b0e50412ab",
+        "projectId": "4c53f1c1-90c0-4fff-afb1-35af5771d8b2",
+        "clientId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "freelancerId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "projectTitle": "Konten Promosi Media Sosial",
+        "unreadCount": 0,
+        "createdAt": "2026-12-19T08:00:00+07:00",
+        "lastMessageAt": "2026-12-29T12:00:00+07:00"
     }
 ]
