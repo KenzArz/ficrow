@@ -200,6 +200,126 @@
         "createdAt": "2026-12-29T19:15:00+07:00"
     },
     {
+        "id": "01956e19-ffd2-41d1-9a59-1d6dc2b84b66",
+        "roomId": "86d42dce-43ba-4c03-85c3-b2cfd25c1161",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "content": "Halo, bagaimana progres proyek Analisis Data Penjualan?",
+        "imageUrl": null,
+        "createdAt": "2026-12-29T12:00:00+07:00"
+    },
+    {
+        "id": "8b217dd4-51f8-4758-bae6-4ef6e88bb3aa",
+        "roomId": "86d42dce-43ba-4c03-85c3-b2cfd25c1161",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "content": "Progres berjalan sesuai rencana. Saya akan kabari jika ada yang perlu dikonfirmasi.",
+        "imageUrl": null,
+        "createdAt": "2026-12-29T19:00:00+07:00"
+    },
+    {
+        "id": "c21aa979-ac8c-4bf2-b51d-c01caeb7f070",
+        "roomId": "1f3acf4a-4934-41e3-b37f-d74177884cb2",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "9baabd7e-1f14-4d30-8364-a537f970992b",
+        "content": "Halo, bagaimana progres proyek Landing Page Produk Kopi?",
+        "imageUrl": null,
+        "createdAt": "2026-12-20T10:00:00+07:00"
+    },
+    {
+        "id": "a5c50bd9-f7a7-4922-9581-7ff10fe1af9a",
+        "roomId": "1f3acf4a-4934-41e3-b37f-d74177884cb2",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "beef7e0b-72c7-46bd-a443-3080c4f66cb0",
+        "content": "Progres berjalan sesuai rencana. Saya akan kabari jika ada yang perlu dikonfirmasi.",
+        "imageUrl": null,
+        "createdAt": "2026-12-29T20:00:00+07:00"
+    },
+    {
+        "id": "389699f2-2a55-4ed2-b758-139a654d056a",
+        "roomId": "31028d89-b8b2-4918-a220-d612750ca997",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "9baabd7e-1f14-4d30-8364-a537f970992b",
+        "content": "Halo, bagaimana progres proyek Konten Feed Instagram?",
+        "imageUrl": null,
+        "createdAt": "2026-12-18T09:00:00+07:00"
+    },
+    {
+        "id": "ce12036c-397a-4e00-9443-8f293953e2cc",
+        "roomId": "31028d89-b8b2-4918-a220-d612750ca997",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "content": "Progres berjalan sesuai rencana. Saya akan kabari jika ada yang perlu dikonfirmasi.",
+        "imageUrl": null,
+        "createdAt": "2026-12-29T21:00:00+07:00"
+    },
+    {
+        "id": "d7ec1b14-65ce-47d1-acb8-f02edcd55aa8",
+        "roomId": "fa91a7a8-49cd-4f05-b06e-96d9d7d92452",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "content": "Halo, bagaimana progres proyek Website Katalog Batik Digital?",
+        "imageUrl": null,
+        "createdAt": "2026-12-21T10:00:00+07:00"
+    },
+    {
+        "id": "5b29cf1a-7d2e-4b3b-80c9-08bfacdd11ea",
+        "roomId": "fa91a7a8-49cd-4f05-b06e-96d9d7d92452",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "ad8f1cdb-2c08-4ac3-9e71-82ed35f99b5f",
+        "content": "Progres berjalan sesuai rencana. Saya akan kabari jika ada yang perlu dikonfirmasi.",
+        "imageUrl": null,
+        "createdAt": "2026-12-29T14:00:00+07:00"
+    },
+    {
+        "id": "21b450d5-b86d-43a4-8a6b-ba6585d38aa5",
+        "roomId": "1f713056-8d8d-4900-93fd-c9a97d0d294c",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "content": "Halo, bagaimana progres proyek Desain Kemasan Produk UMKM?",
+        "imageUrl": null,
+        "createdAt": "2026-12-22T09:00:00+07:00"
+    },
+    {
+        "id": "b0c7035d-6ae5-4423-98c6-ce1d1c941319",
+        "roomId": "1f713056-8d8d-4900-93fd-c9a97d0d294c",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "610269ad-b07e-4a8c-a199-dd5fc6ffeedb",
+        "content": "Progres berjalan sesuai rencana. Saya akan kabari jika ada yang perlu dikonfirmasi.",
+        "imageUrl": null,
+        "createdAt": "2026-12-29T13:00:00+07:00"
+    },
+    {
+        "id": "8110ce5e-e5c3-43ae-af59-01d006dd7f12",
+        "roomId": "b5d9a907-4015-4ff5-ae5b-88b0e50412ab",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "d759ad96-e04e-4e74-838d-69a85d32dd61",
+        "content": "Halo, bagaimana progres proyek Konten Promosi Media Sosial?",
+        "imageUrl": null,
+        "createdAt": "2026-12-19T08:00:00+07:00"
+    },
+    {
+        "id": "d5626e76-e924-4a34-836a-769ac3f205f2",
+        "roomId": "b5d9a907-4015-4ff5-ae5b-88b0e50412ab",
+        "briefId": null,
+        "senderType": "user",
+        "senderId": "4f95df87-5078-4c6a-bd6c-a64c59477b4d",
+        "content": "Progres berjalan sesuai rencana. Saya akan kabari jika ada yang perlu dikonfirmasi.",
+        "imageUrl": null,
+        "createdAt": "2026-12-29T12:00:00+07:00"
+    },
+    {
         "id": "2ecf78f0-4495-46b0-ae81-76b2bea7fd0f",
         "roomId": null,
         "briefId": null,
