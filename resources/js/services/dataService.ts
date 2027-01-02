@@ -28,6 +28,7 @@ import {
 } from '@/lib/job';
 import { getKanbanProgress, nextTaskCode } from '@/lib/kanban';
 import { projectCoverImage } from '@/lib/media';
+import { buildRoomPrdSections } from '@/lib/roomPrd';
 import type {
     AppUser,
     Brief,
@@ -47,6 +48,7 @@ import type {
     Project,
     ProjectPayment,
     Room,
+    RoomPrd,
     TaskAttachment,
     TaskChecklistItem,
     TaskLink,
@@ -74,6 +76,7 @@ let jobPosts = jobPostsJson as unknown as JobPost[];
 let jobApplications = jobApplicationsJson as unknown as JobApplication[];
 let jobChatMessages = jobChatMessagesJson as unknown as JobChatMessage[];
 let freelancerChats = freelancerChatsJson as unknown as FreelancerChat[];
+let roomPrds: RoomPrd[] = [];
 
 function copy<T>(value: T): T {
     return structuredClone(value);
@@ -93,6 +96,59 @@ function withTaskProgress(project: Project): Project {
         progress: progress.done,
         taskTotal: progress.total,
     };
+}
+
+function buildRoomPrd(roomId: string, now: Date = new Date()): RoomPrd | null {
+    const room = rooms.find((item) => item.id === roomId);
+
+    if (!room) {
+        return null;
+    }
+
+    const project = room.projectId
+        ? (projects.find((item) => item.id === room.projectId) ?? null)
+        : null;
+    const brief = project?.briefId
+        ? (briefs.find((item) => item.id === project.briefId) ?? null)
+        : null;
+    const usersById = new Map(users.map((item) => [item.id, item] as const));
+    const sections = buildRoomPrdSections({
+        brief,
+        project,
+        messages: messages.filter((message) => message.roomId === room.id),
+        usersById,
+    });
+    const title = brief?.title ?? project?.title ?? room.projectTitle;
+    const category = brief?.category ?? project?.category ?? 'Umum';
+    const briefId = brief?.id ?? null;
+    const existing = roomPrds.find((item) => item.roomId === room.id);
+
+    if (
+        existing &&
+        existing.title === title &&
+        existing.category === category &&
+        existing.briefId === briefId &&
+        JSON.stringify(existing.sections) === JSON.stringify(sections)
+    ) {
+        return copy(existing);
+    }
+
+    const prd: RoomPrd = {
+        id: existing?.id ?? crypto.randomUUID(),
+        roomId: room.id,
+        briefId,
+        title,
+        category,
+        sections,
+        updatedAt: now.toISOString(),
+        updatedBy: 'ai',
+    };
+
+    roomPrds = existing
+        ? roomPrds.map((item) => (item.id === existing.id ? prd : item))
+        : [...roomPrds, prd];
+
+    return copy(prd);
 }
 
 export async function getUsers(): Promise<AppUser[]> {
@@ -206,6 +262,13 @@ export async function getPaymentByProjectId(
 
 export async function getRoomById(roomId: string): Promise<Room | null> {
     return copy(rooms.find((room) => room.id === roomId) ?? null);
+}
+
+export async function getRoomPrdByRoomId(
+    roomId: string,
+    now: Date = new Date(),
+): Promise<RoomPrd | null> {
+    return buildRoomPrd(roomId, now);
 }
 
 export async function getRooms(filters?: { userId?: string }): Promise<Room[]> {
@@ -496,6 +559,7 @@ export async function sendMessage(input: {
                 ? { ...room, lastMessageAt: createdAt }
                 : room,
         );
+        buildRoomPrd(message.roomId, new Date(createdAt));
     }
 
     if (message.chatId) {
@@ -1191,6 +1255,29 @@ export async function acceptApplication(
         rooms = [...rooms, room];
     }
 
+    const hasAiGreeting = messages.some(
+        (item) => item.roomId === room.id && item.senderType === 'ai',
+    );
+
+    if (!hasAiGreeting) {
+        messages = [
+            ...messages,
+            {
+                id: crypto.randomUUID(),
+                roomId: room.id,
+                briefId: null,
+                senderType: 'ai',
+                senderId: null,
+                content:
+                    'Room ini dikelola AI. Saya sudah menyusun PRD awal dari brief klien dan lowongan ini. Tinjau pratinjaunya di tab PRD pada panel kanan.',
+                imageUrl: null,
+                createdAt: nowIso,
+            },
+        ];
+    }
+
+    buildRoomPrd(room.id, now);
+
     const acceptedApplication: JobApplication = {
         ...application,
         status: 'Diterima',
@@ -1407,6 +1494,21 @@ export async function createJobRoom(
         );
     }
 
+    const application = jobApplications.find(
+        (item) =>
+            item.jobId === job.id && item.freelancerId === input.freelancerId,
+    );
+
+    if (
+        !application ||
+        getEffectiveApplicationStatus(application, now) !== 'Diterima'
+    ) {
+        return serviceFailure(
+            'CONFLICT',
+            'Room hanya dapat dibuat setelah lamaran freelancer diterima.',
+        );
+    }
+
     const nowIso = now.toISOString();
     let project = projects.find(
         (item) =>
@@ -1423,7 +1525,7 @@ export async function createJobRoom(
             freelancerId: input.freelancerId,
             title: job.title,
             category: job.category,
-            status: 'Negosiasi',
+            status: 'Berjalan',
             deadline: addDaysToDateString(
                 getJakartaDateString(now),
                 job.durationDays,
@@ -1437,15 +1539,9 @@ export async function createJobRoom(
         projects = [...projects, project];
     }
 
-    const application = jobApplications.find(
-        (item) =>
-            item.jobId === job.id && item.freelancerId === input.freelancerId,
-    );
     const existingRoom = rooms.find(
         (item) =>
-            (application?.roomId !== null &&
-                application?.roomId !== undefined &&
-                item.id === application.roomId) ||
+            (application.roomId !== null && item.id === application.roomId) ||
             item.projectId === project.id ||
             (item.clientId === job.clientId &&
                 item.freelancerId === input.freelancerId &&
@@ -1474,6 +1570,8 @@ export async function createJobRoom(
         };
         rooms = [...rooms, room];
     }
+
+    buildRoomPrd(room.id, now);
 
     return {
         success: true,

@@ -12,6 +12,7 @@ type FreelancerJobChatProps = {
     client?: AppUser;
     messages: JobChatMessage[];
     currentUserId: string;
+    canOpenRoom: boolean;
     onSend: (content: string) => Promise<string | null>;
     onCreateRoom: () => Promise<string | null>;
 };
@@ -21,6 +22,7 @@ export function FreelancerJobChat({
     client,
     messages,
     currentUserId,
+    canOpenRoom,
     onSend,
     onCreateRoom,
 }: FreelancerJobChatProps) {
@@ -120,15 +122,17 @@ export function FreelancerJobChat({
                         Klien
                     </p>
                 </div>
-                <Button
-                    variant="outline"
-                    size="sm"
-                    className="shrink-0"
-                    disabled={creatingRoom}
-                    onClick={() => void handleCreateRoom()}
-                >
-                    {creatingRoom ? 'Membuat...' : 'Buat Room'}
-                </Button>
+                {canOpenRoom && (
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        className="shrink-0"
+                        disabled={creatingRoom}
+                        onClick={() => void handleCreateRoom()}
+                    >
+                        {creatingRoom ? 'Membuka...' : 'Buka Room'}
+                    </Button>
+                )}
             </header>
 
             <div

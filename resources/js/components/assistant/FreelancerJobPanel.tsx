@@ -291,6 +291,10 @@ export function FreelancerJobPanel({
                                     client={client}
                                     messages={selectedJobMessages}
                                     currentUserId={currentUserId}
+                                    canOpenRoom={
+                                        application?.status === 'Diterima' &&
+                                        Boolean(application.roomId)
+                                    }
                                     onSend={(content) =>
                                         onSendJobChatMessage(
                                             selectedJob.id,

@@ -1,9 +1,11 @@
+import { router } from '@inertiajs/react';
 import { MessageSquare, Star } from 'lucide-react';
 import { SkillPills } from '@/components/assistant/SkillPills';
 import { ApplicationStatusBadge } from '@/components/jobs/JobStatusBadge';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { formatCurrency, formatRelativeTime } from '@/lib/format';
+import { room as roomRoute } from '@/routes';
 import type { AppUser, Freelancer, JobApplication } from '@/types/models';
 
 type JobApplicantListProps = {
@@ -122,6 +124,29 @@ export function JobApplicantList({
                                         Chat
                                     </Button>
                                 )}
+                                {application.status === 'Diterima' &&
+                                    application.roomId && (
+                                        <Button
+                                            variant="primary"
+                                            size="sm"
+                                            onClick={() => {
+                                                if (application.roomId) {
+                                                    router.visit(
+                                                        roomRoute.url(
+                                                            application.roomId,
+                                                        ),
+                                                    );
+                                                }
+                                            }}
+                                        >
+                                            <MessageSquare
+                                                aria-hidden="true"
+                                                className="size-4"
+                                                strokeWidth={1.75}
+                                            />
+                                            Buka Room
+                                        </Button>
+                                    )}
                                 {canAct && (
                                     <>
                                         <Button

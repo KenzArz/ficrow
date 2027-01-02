@@ -103,6 +103,14 @@ export function JobChatSidebar({
           )
         : [];
     const showConversationList = isClient && activeFreelancerId === null;
+    const acceptedApplication = activeFreelancerId
+        ? applications.find(
+              (application) =>
+                  application.freelancerId === activeFreelancerId &&
+                  application.status === 'Diterima' &&
+                  application.roomId !== null,
+          )
+        : undefined;
 
     useEffect(() => {
         setText('');
@@ -223,15 +231,19 @@ export function JobChatSidebar({
                             {isClient ? 'Freelancer' : 'Klien'}
                         </p>
                     </div>
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        className="shrink-0"
-                        disabled={creatingRoom || activeFreelancerId === null}
-                        onClick={() => void handleCreateRoom()}
-                    >
-                        {creatingRoom ? 'Membuat...' : 'Buat Room'}
-                    </Button>
+                    {acceptedApplication && (
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            className="shrink-0"
+                            disabled={
+                                creatingRoom || activeFreelancerId === null
+                            }
+                            onClick={() => void handleCreateRoom()}
+                        >
+                            {creatingRoom ? 'Membuka...' : 'Buka Room'}
+                        </Button>
+                    )}
                 </header>
             )}
 

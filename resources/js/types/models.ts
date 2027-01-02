@@ -114,6 +114,22 @@ export type Room = {
     lastMessageAt: string;
 };
 
+export type RoomPrdSection = {
+    title: string;
+    content: string | string[];
+};
+
+export type RoomPrd = {
+    id: string;
+    roomId: string;
+    briefId: string | null;
+    title: string;
+    category: string;
+    sections: RoomPrdSection[];
+    updatedAt: string;
+    updatedBy: 'ai';
+};
+
 export type MessageSenderType = 'user' | 'ai';
 
 export type Message = {

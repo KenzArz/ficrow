@@ -1,3 +1,4 @@
+import { AiAvatar } from '@/components/assistant/AiAvatar';
 import { Avatar } from '@/components/ui/Avatar';
 import { cn } from '@/lib/utils';
 import type { AppUser, Message } from '@/types/models';
@@ -17,14 +18,19 @@ export function RoomChatMessage({
         <div
             className={cn('flex', isOwn ? 'justify-end' : 'items-start gap-3')}
         >
-            {!isOwn && sender && (
-                <Avatar
-                    src={sender.avatarUrl}
-                    alt=""
-                    name={sender.fullName}
-                    size="xs"
-                />
-            )}
+            {!isOwn &&
+                (message.senderType === 'ai' ? (
+                    <AiAvatar />
+                ) : (
+                    sender && (
+                        <Avatar
+                            src={sender.avatarUrl}
+                            alt=""
+                            name={sender.fullName}
+                            size="xs"
+                        />
+                    )
+                ))}
             <div
                 className={cn(
                     'max-w-[80%] rounded-card px-4 py-2.5 text-small text-text-primary',

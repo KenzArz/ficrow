@@ -18,6 +18,7 @@ import {
     getMessages,
     getProjectById,
     getRoomById,
+    getRoomPrdByRoomId,
     rejectApplication,
     sendJobChatMessage,
     sendMessage,
@@ -38,6 +39,7 @@ const uxJobId = '38b85336-8a33-47fd-96fc-a61d26eecf26';
 const batikJobId = 'aecc4142-30a1-49bf-869f-71a71cd05f95';
 const closedJobId = '0fe94628-0792-4f41-97a5-19480f3b762d';
 const dataJobId = '7765c927-76e9-4731-a0c8-8119321dd442';
+const restaurantJobId = '78197140-8a78-4c5e-950e-91f108254d05';
 
 describe('lowongan dataService', () => {
     it('provides a freelancer dummy account with no applications', async () => {
@@ -180,12 +182,12 @@ describe('lowongan dataService', () => {
         }
     });
 
-    it('creates or reuses a project and room from a job chat', async () => {
+    it('creates or reuses a project and room only after an application is accepted', async () => {
         const forbiddenClient = await createJobRoom(
             {
-                jobId: uxJobId,
-                freelancerId: sinta,
-                actorId: rafi,
+                jobId: restaurantJobId,
+                freelancerId: abdul,
+                actorId: amanda,
                 actorRole: 'Klien',
             },
             now,
@@ -197,8 +199,8 @@ describe('lowongan dataService', () => {
 
         const forbiddenFreelancer = await createJobRoom(
             {
-                jobId: uxJobId,
-                freelancerId: sinta,
+                jobId: restaurantJobId,
+                freelancerId: abdul,
                 actorId: nadia,
                 actorRole: 'Freelancer',
             },
@@ -211,9 +213,9 @@ describe('lowongan dataService', () => {
 
         const invalidFreelancer = await createJobRoom(
             {
-                jobId: uxJobId,
+                jobId: restaurantJobId,
                 freelancerId: rafi,
-                actorId: amanda,
+                actorId: rafi,
                 actorRole: 'Klien',
             },
             now,
@@ -237,7 +239,7 @@ describe('lowongan dataService', () => {
             expect(missingJob.error.code).toBe('NOT_FOUND');
         }
 
-        const created = await createJobRoom(
+        const pendingClient = await createJobRoom(
             {
                 jobId: uxJobId,
                 freelancerId: sinta,
@@ -246,30 +248,12 @@ describe('lowongan dataService', () => {
             },
             now,
         );
-        expect(created.success).toBe(true);
-
-        if (!created.success) {
-            return;
+        expect(pendingClient.success).toBe(false);
+        if (!pendingClient.success) {
+            expect(pendingClient.error.code).toBe('CONFLICT');
         }
 
-        expect(created.data.project).toMatchObject({
-            briefId: '20f14535-cf2c-491a-a2d8-fbced1e839e5',
-            clientId: amanda,
-            freelancerId: sinta,
-            title: 'Redesain UI/UX Portfolio',
-            status: 'Negosiasi',
-            deadline: '2027-01-15',
-        });
-        expect(created.data.room).toMatchObject({
-            projectId: created.data.project.id,
-            clientId: amanda,
-            freelancerId: sinta,
-            projectTitle: 'Redesain UI/UX Portfolio',
-        });
-        expect(await getProjectById(created.data.project.id)).not.toBeNull();
-        expect(await getRoomById(created.data.room.id)).not.toBeNull();
-
-        const reused = await createJobRoom(
+        const pendingFreelancer = await createJobRoom(
             {
                 jobId: uxJobId,
                 freelancerId: sinta,
@@ -278,10 +262,61 @@ describe('lowongan dataService', () => {
             },
             now,
         );
+        expect(pendingFreelancer.success).toBe(false);
+        if (!pendingFreelancer.success) {
+            expect(pendingFreelancer.error.code).toBe('CONFLICT');
+        }
+
+        const accepted = await createJobRoom(
+            {
+                jobId: restaurantJobId,
+                freelancerId: abdul,
+                actorId: rafi,
+                actorRole: 'Klien',
+            },
+            now,
+        );
+        expect(accepted.success).toBe(true);
+
+        if (!accepted.success) {
+            return;
+        }
+
+        expect(accepted.data.project.id).toBe(
+            '2b67fa85-ad5d-488d-a735-dd87171fb83f',
+        );
+        expect(accepted.data.room.id).toBe(
+            'ddd5cd36-a6e5-4b2b-aaa3-f827ceff224d',
+        );
+        expect(accepted.data.room.projectId).toBe(accepted.data.project.id);
+        expect(await getProjectById(accepted.data.project.id)).not.toBeNull();
+        expect(await getRoomById(accepted.data.room.id)).not.toBeNull();
+
+        const prd = await getRoomPrdByRoomId(accepted.data.room.id, now);
+        expect(prd).not.toBeNull();
+        if (prd) {
+            expect(prd.title).toBe('Web Restoran Nusantara');
+            expect(prd.updatedBy).toBe('ai');
+            expect(
+                prd.sections.some((section) =>
+                    section.title.includes('Catatan Diskusi Terbaru'),
+                ),
+            ).toBe(true);
+        }
+
+        const reused = await createJobRoom(
+            {
+                jobId: restaurantJobId,
+                freelancerId: abdul,
+                actorId: abdul,
+                actorRole: 'Freelancer',
+            },
+            now,
+        );
         expect(reused.success).toBe(true);
         if (reused.success) {
-            expect(reused.data.room.id).toBe(created.data.room.id);
-            expect(reused.data.project.id).toBe(created.data.project.id);
+            expect(reused.data.room.id).toBe(accepted.data.room.id);
+            expect(reused.data.project.id).toBe(accepted.data.project.id);
         }
     });
 
@@ -761,6 +796,62 @@ describe('lowongan dataService', () => {
         expect(accepted.data.room.projectId).toBe(accepted.data.project.id);
         expect(await getProjectById(accepted.data.project.id)).not.toBeNull();
         expect(await getRoomById(accepted.data.room.id)).not.toBeNull();
+
+        const acceptedRoomMessages = await getMessages({
+            roomId: accepted.data.room.id,
+        });
+        expect(
+            acceptedRoomMessages.some(
+                (item) =>
+                    item.senderType === 'ai' && item.content.includes('PRD'),
+            ),
+        ).toBe(true);
+
+        const acceptedRoomPrd = await getRoomPrdByRoomId(
+            accepted.data.room.id,
+            now,
+        );
+        expect(acceptedRoomPrd).not.toBeNull();
+        expect(
+            acceptedRoomPrd?.sections.some((section) =>
+                section.title.includes('Ruang Lingkup'),
+            ),
+        ).toBe(true);
+
+        const createdRoomFromAccepted = await createJobRoom(
+            {
+                jobId: webJobId,
+                freelancerId: abdul,
+                actorId: rafi,
+                actorRole: 'Klien',
+            },
+            now,
+        );
+        expect(createdRoomFromAccepted.success).toBe(true);
+        if (createdRoomFromAccepted.success) {
+            expect(createdRoomFromAccepted.data.room.id).toBe(
+                accepted.data.room.id,
+            );
+            expect(createdRoomFromAccepted.data.project.id).toBe(
+                accepted.data.project.id,
+            );
+        }
+
+        await sendMessage({
+            roomId: accepted.data.room.id,
+            senderType: 'user',
+            senderId: rafi,
+            content: 'Mohon tambahkan halaman testimoni pelanggan.',
+        });
+        const updatedRoomPrd = await getRoomPrdByRoomId(
+            accepted.data.room.id,
+            now,
+        );
+        const notes = updatedRoomPrd?.sections.at(-1)?.content;
+        expect(
+            Array.isArray(notes) &&
+                notes.some((note) => note.includes('testimoni pelanggan')),
+        ).toBe(true);
 
         const job = await getJobPostById(
             webJobId,
