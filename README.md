@@ -30,7 +30,7 @@ Platform marketplace freelancer dengan perantara AI. Klien menceritakan kebutuha
 1. Clone repositori:
 
 ```bash
-git clone https://github.com/AbdulHalim26/ficrow.git
+git clone https://github.com/KenzArz/ficrow.git
 cd ficrow
 ```
 
