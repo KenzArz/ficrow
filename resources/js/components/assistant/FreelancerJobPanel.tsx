@@ -1,4 +1,3 @@
-import { router } from '@inertiajs/react';
 import {
     ArrowLeft,
     Briefcase,
@@ -25,7 +24,6 @@ import {
     formatDateTime,
     formatDurationDays,
 } from '@/lib/format';
-import { room as roomRoute } from '@/routes';
 import type {
     AppUser,
     JobApplication,
@@ -234,29 +232,6 @@ export function FreelancerJobPanel({
                                             </>
                                         )}
                                     </div>
-
-                                    {application?.status === 'Diterima' &&
-                                        application.roomId && (
-                                            <div className="flex justify-end">
-                                                <Button
-                                                    variant="primary"
-                                                    size="md"
-                                                    onClick={() => {
-                                                        if (
-                                                            application.roomId
-                                                        ) {
-                                                            router.visit(
-                                                                roomRoute.url(
-                                                                    application.roomId,
-                                                                ),
-                                                            );
-                                                        }
-                                                    }}
-                                                >
-                                                    Buka Room
-                                                </Button>
-                                            </div>
-                                        )}
                                 </section>
 
                                 {!application &&

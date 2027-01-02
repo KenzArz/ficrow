@@ -552,25 +552,6 @@ export default function JobPage() {
                                         />
                                     </section>
                                 </>
-                            ) : ownApplication?.status === 'Diterima' &&
-                              ownApplication.roomId ? (
-                                <div className="flex flex-wrap items-center justify-end gap-2">
-                                    <Button
-                                        variant="primary"
-                                        size="md"
-                                        onClick={() => {
-                                            if (ownApplication.roomId) {
-                                                router.visit(
-                                                    roomRoute.url(
-                                                        ownApplication.roomId,
-                                                    ),
-                                                );
-                                            }
-                                        }}
-                                    >
-                                        Buka Room
-                                    </Button>
-                                </div>
                             ) : !ownApplication && job.status === 'Terbuka' ? (
                                 <div className="flex flex-wrap items-center justify-end gap-2">
                                     <Button
